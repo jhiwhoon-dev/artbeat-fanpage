@@ -2,7 +2,9 @@
   {
     "youtube_id": "iKdF-hlncaY",
     "title": "no hands but the hips #Jin #Jongmin",
-    "covered_group": [],
+    "covered_group": [
+      "Waka Flocka Flame"
+    ],
     "content_series": [],
     "tagged_members": [
       "won-jin",
@@ -52,8 +54,12 @@
   {
     "youtube_id": "Qm6IjTp5ZWw",
     "title": "춤보다 의자 옮기는게 힘들어요ㅋ큐 #백화요란 #하은 #Haeun",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "RESCENE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "yun-haeun"
     ],
@@ -75,8 +81,12 @@
   {
     "youtube_id": "fKKlHvb13YU",
     "title": "으른여자의 백화요란이란 #백화요란 #세영 #Seyoung",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "RESCENE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "ha-seyoung"
     ],
@@ -98,8 +108,12 @@
   {
     "youtube_id": "PJYbuL7TV_k",
     "title": "오늘 뭔가 비밀요원🖤 #백화요란 #아영 #Ayeong",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "RESCENE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "ji-ayeong"
     ],
@@ -121,11 +135,14 @@
   {
     "youtube_id": "zL0Dh6OZmwY",
     "title": "다죽자 파트 여기도 있어요~! #백화요란 #선우 #Seonu",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "RESCENE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "lee-seonu",
-      "choi-sunwoo"
+      "lee-seonu"
     ],
     "ads": [],
     "sponsors": [],
@@ -145,8 +162,12 @@
   {
     "youtube_id": "NwZ3uXxeUYU",
     "title": "몸에 딱 붙는 안무라는게 이런거? #백화요란 #정희 #Jeonghee",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "RESCENE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "lee-jeonghee"
     ],
@@ -172,21 +193,46 @@
       "RESCENE"
     ],
     "content_series": [
-      "AB PRACTICE"
+      "AB PRACTICE::2026y"
     ],
     "tagged_members": [
-      "yun-haeun",
-      "ha-seyoung",
-      "ji-ayeong",
       "lee-jeonghee",
       "lee-seonu",
-      "choi-sunwoo"
+      "ha-seyoung",
+      "ji-ayeong",
+      "yun-haeun"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "ji-ayeong",
+        "covered_group": "RESCENE",
+        "covered_member": "원이"
+      },
+      {
+        "member_id": "lee-jeonghee",
+        "covered_group": "RESCENE",
+        "covered_member": "리브"
+      },
+      {
+        "member_id": "ha-seyoung",
+        "covered_group": "RESCENE",
+        "covered_member": "미나미"
+      },
+      {
+        "member_id": "lee-seonu",
+        "covered_group": "RESCENE",
+        "covered_member": "메이"
+      },
+      {
+        "member_id": "yun-haeun",
+        "covered_group": "RESCENE",
+        "covered_member": "제나"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-11-27",
     "content_type": "video",
@@ -230,8 +276,7 @@
     "tagged_members": [
       "yun-haeun",
       "yeo-gawoo",
-      "lee-seonu",
-      "choi-sunwoo"
+      "lee-seonu"
     ],
     "ads": [],
     "sponsors": [],
@@ -251,9 +296,19 @@
   {
     "youtube_id": "4eiQ-fZjuCQ",
     "title": "다죽자는거 맞지?🖤 #백화요란 #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "RESCENE"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "lee-jeonghee",
+      "lee-seonu",
+      "ha-seyoung",
+      "ji-ayeong",
+      "yun-haeun"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -272,9 +327,19 @@
   {
     "youtube_id": "g77kRREliHg",
     "title": "백화요란 뜻 아는 사람? #InsideOut #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "RESCENE"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "lee-jeonghee",
+      "lee-seonu",
+      "ha-seyoung",
+      "ji-ayeong",
+      "yun-haeun"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -297,22 +362,46 @@
       "RESCENE"
     ],
     "content_series": [
-      "여기서요?"
+      "여기서요?::2026y"
     ],
     "tagged_members": [
-      "yun-haeun",
-      "ha-seyoung",
-      "ji-ayeong",
-      "kim-chan",
       "lee-jeonghee",
       "lee-seonu",
-      "choi-sunwoo"
+      "ha-seyoung",
+      "ji-ayeong",
+      "yun-haeun"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "ji-ayeong",
+        "covered_group": "RESCENE",
+        "covered_member": "원이"
+      },
+      {
+        "member_id": "lee-jeonghee",
+        "covered_group": "RESCENE",
+        "covered_member": "리브"
+      },
+      {
+        "member_id": "ha-seyoung",
+        "covered_group": "RESCENE",
+        "covered_member": "미나미"
+      },
+      {
+        "member_id": "lee-seonu",
+        "covered_group": "RESCENE",
+        "covered_member": "메이"
+      },
+      {
+        "member_id": "yun-haeun",
+        "covered_group": "RESCENE",
+        "covered_member": "제나"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-11-26",
     "content_type": "video",
@@ -332,8 +421,7 @@
     "content_series": [],
     "tagged_members": [
       "baek-seoyoon",
-      "cho-eunseo",
-      "kim-eunseo"
+      "cho-eunseo"
     ],
     "ads": [],
     "sponsors": [],
@@ -353,9 +441,19 @@
   {
     "youtube_id": "KgtiUSeUnAA",
     "title": "드루와~ 다죽자🖤 #백화요란 #릴레이댄스 #relaydance",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "RESCENE"
+    ],
+    "content_series": [
+      "릴레이 댄스::2026y"
+    ],
+    "tagged_members": [
+      "lee-jeonghee",
+      "lee-seonu",
+      "ha-seyoung",
+      "ji-ayeong",
+      "yun-haeun"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -374,7 +472,9 @@
   {
     "youtube_id": "yM7PfHSQs4k",
     "title": "Gee도 저희도 09년생… 어쩌면 좋아? 🤭 #gee #시윤 #소은 #Siyun #Soeun",
-    "covered_group": [],
+    "covered_group": [
+      "소녀시대"
+    ],
     "content_series": [],
     "tagged_members": [
       "kim-soeun",
@@ -398,11 +498,14 @@
   {
     "youtube_id": "fvbQLlSDLA0",
     "title": "감각도 마비 충격 그 자체⚡️ #NEON #유빈 #Yubin",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "A2O LITE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "oh-yubin",
-      "lee-yoobin"
+      "oh-yubin"
     ],
     "ads": [],
     "sponsors": [],
@@ -422,11 +525,14 @@
   {
     "youtube_id": "-qI-EUOjCdI",
     "title": "고수는 평범한 동작을 잘 함😜 #NEON #선우 #Seonu",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "A2O LITE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "lee-seonu",
-      "choi-sunwoo"
+      "lee-seonu"
     ],
     "ads": [],
     "sponsors": [],
@@ -446,10 +552,13 @@
   {
     "youtube_id": "rqc3R7xjOS0",
     "title": "뭘 보고 놀란거야? #NEON #지나 #Jina",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "A2O LITE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "won-jin",
       "baek-jina"
     ],
     "ads": [],
@@ -470,8 +579,12 @@
   {
     "youtube_id": "WYa_SjQKnqI",
     "title": "점점 다양한 컨셉 도전하는 햄찌🐹 #NEON #윤아 #Yuna",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "A2O LITE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "cho-yuna"
     ],
@@ -493,8 +606,12 @@
   {
     "youtube_id": "C0mJMDgkTKY",
     "title": "시리 아니고 세리?🤣 #NEON #세인 #Sein",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "A2O LITE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "jang-sein"
     ],
@@ -516,8 +633,12 @@
   {
     "youtube_id": "lDXtSZzYYMo",
     "title": "댄브 제대로 보여드릴게요 #NEON #결경 #Gyeolgyeong",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "A2O LITE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "jeong-gyeolgyeong"
     ],
@@ -539,10 +660,13 @@
   {
     "youtube_id": "EdWMvcoP_9U",
     "title": "달라진 NEW GEN🔥 #NEON #예진 #Yejin",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "A2O LITE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "won-jin",
       "kang-yejin"
     ],
     "ads": [],
@@ -563,8 +687,12 @@
   {
     "youtube_id": "b6VVz6--H9M",
     "title": "느껴진다.. 핫걸의 아우라가✨ #NEON #가우 #Gawoo",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "A2O LITE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "yeo-gawoo"
     ],
@@ -586,8 +714,12 @@
   {
     "youtube_id": "hr37_ZAYWrA",
     "title": "분석중📐 #NEON #하은 #Haeun",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "A2O LITE"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "yun-haeun"
     ],
@@ -610,30 +742,73 @@
     "youtube_id": "l62l66Ntl5I",
     "title": "A2O LITE - NEON | Dance Practice",
     "covered_group": [
-      "키"
+      "A2O LITE"
     ],
     "content_series": [
-      "AB PRACTICE"
+      "AB PRACTICE::2026y"
     ],
     "tagged_members": [
-      "won-jin",
+      "kang-yejin",
+      "cho-yuna",
+      "lee-seonu",
+      "jang-sein",
+      "baek-jina",
+      "jeong-gyeolgyeong",
       "yun-haeun",
       "oh-yubin",
-      "kang-yejin",
-      "jang-sein",
-      "jeong-gyeolgyeong",
-      "baek-jina",
-      "cho-yuna",
-      "yeo-gawoo",
-      "lee-yoobin",
-      "lee-seonu",
-      "choi-sunwoo"
+      "yeo-gawoo"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "kang-yejin",
+        "covered_group": "A2O LITE",
+        "covered_member": "라다"
+      },
+      {
+        "member_id": "cho-yuna",
+        "covered_group": "A2O LITE",
+        "covered_member": "메르시"
+      },
+      {
+        "member_id": "lee-seonu",
+        "covered_group": "A2O LITE",
+        "covered_member": "보라"
+      },
+      {
+        "member_id": "jang-sein",
+        "covered_group": "A2O LITE",
+        "covered_member": "시리"
+      },
+      {
+        "member_id": "baek-jina",
+        "covered_group": "A2O LITE",
+        "covered_member": "아윤"
+      },
+      {
+        "member_id": "jeong-gyeolgyeong",
+        "covered_group": "A2O LITE",
+        "covered_member": "아이찡"
+      },
+      {
+        "member_id": "yun-haeun",
+        "covered_group": "A2O LITE",
+        "covered_member": "영"
+      },
+      {
+        "member_id": "oh-yubin",
+        "covered_group": "A2O LITE",
+        "covered_member": "오아"
+      },
+      {
+        "member_id": "yeo-gawoo",
+        "covered_group": "A2O LITE",
+        "covered_member": "히메키"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-11-24",
     "content_type": "video",
