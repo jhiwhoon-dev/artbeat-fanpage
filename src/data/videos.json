@@ -2,9 +2,22 @@
   {
     "youtube_id": "2sjGrrd590k",
     "title": "마지막에 환호 나올만 하다? #UP #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "ATEEZ"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "seo-hanseung",
+      "lee-garam",
+      "chae-yunsu",
+      "park-munsu",
+      "lee-jongmin",
+      "kim-hojun",
+      "lee-jookhang",
+      "won-jin"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -23,9 +36,22 @@
   {
     "youtube_id": "vsfVF9aNJ_A",
     "title": "무릎 박살나고 시작하는 안무 #UP #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "ATEEZ"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "seo-hanseung",
+      "lee-garam",
+      "chae-yunsu",
+      "park-munsu",
+      "lee-jongmin",
+      "kim-hojun",
+      "lee-jookhang",
+      "won-jin"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -48,27 +74,64 @@
       "ATEEZ"
     ],
     "content_series": [
-      "여기서요?"
+      "여기서요?::2026y"
     ],
     "tagged_members": [
-      "park-munsu",
-      "kim-hojun",
-      "won-jin",
-      "kim-mingi",
-      "chae-yunsu",
-      "lee-garam",
-      "kim-chan",
-      "lee-jongmin",
       "seo-hanseung",
+      "lee-garam",
+      "chae-yunsu",
+      "park-munsu",
+      "lee-jongmin",
+      "kim-hojun",
       "lee-jookhang",
-      "yunsu",
-      "min"
+      "won-jin"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "seo-hanseung",
+        "covered_group": "ATEEZ",
+        "covered_member": "민기"
+      },
+      {
+        "member_id": "lee-garam",
+        "covered_group": "ATEEZ",
+        "covered_member": "산"
+      },
+      {
+        "member_id": "chae-yunsu",
+        "covered_group": "ATEEZ",
+        "covered_member": "성화"
+      },
+      {
+        "member_id": "park-munsu",
+        "covered_group": "ATEEZ",
+        "covered_member": "여상"
+      },
+      {
+        "member_id": "lee-jongmin",
+        "covered_group": "ATEEZ",
+        "covered_member": "우영"
+      },
+      {
+        "member_id": "kim-hojun",
+        "covered_group": "ATEEZ",
+        "covered_member": "윤호"
+      },
+      {
+        "member_id": "lee-jookhang",
+        "covered_group": "ATEEZ",
+        "covered_member": "종호"
+      },
+      {
+        "member_id": "won-jin",
+        "covered_group": "ATEEZ",
+        "covered_member": "홍중"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-11-30",
     "content_type": "video",
@@ -106,9 +169,22 @@
   {
     "youtube_id": "1vXlVz-n9UU",
     "title": "터져 온몸에 진동이 risin' up #UP #릴레이댄스 #relaydance",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "ATEEZ"
+    ],
+    "content_series": [
+      "릴레이 댄스::2026y"
+    ],
+    "tagged_members": [
+      "seo-hanseung",
+      "lee-garam",
+      "chae-yunsu",
+      "park-munsu",
+      "lee-jongmin",
+      "kim-hojun",
+      "lee-jookhang",
+      "won-jin"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
