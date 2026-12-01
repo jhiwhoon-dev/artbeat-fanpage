@@ -5,7 +5,9 @@
     "covered_group": [
       "ATEEZ"
     ],
-    "content_series": [],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "seo-hanseung"
     ],
@@ -27,11 +29,14 @@
   {
     "youtube_id": "MNI6KA5ap04",
     "title": "뒤로 보냈다고 화난거 아니죠?ㄷㄷ #UP #윤수 #Yunsu",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "ATEEZ"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "chae-yunsu",
-      "yunsu"
+      "chae-yunsu"
     ],
     "ads": [],
     "sponsors": [],
@@ -51,8 +56,12 @@
   {
     "youtube_id": "q1DO9iSPi4A",
     "title": "저점매수 타이밍입니다 #UP #문수 #Munsu",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "ATEEZ"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "park-munsu"
     ],
@@ -74,8 +83,12 @@
   {
     "youtube_id": "Avsq_6h9DlI",
     "title": "최애가 자꾸 가려져요ㅠㅠ #UP #진 #Jin",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "ATEEZ"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "won-jin"
     ],
@@ -101,14 +114,64 @@
       "ATEEZ"
     ],
     "content_series": [
-      "AB PRACTICE"
+      "AB PRACTICE::2026y"
     ],
-    "tagged_members": [],
+    "tagged_members": [
+      "seo-hanseung",
+      "lee-garam",
+      "chae-yunsu",
+      "park-munsu",
+      "lee-jongmin",
+      "kim-hojun",
+      "lee-jookhang",
+      "won-jin"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "seo-hanseung",
+        "covered_group": "ATEEZ",
+        "covered_member": "민기"
+      },
+      {
+        "member_id": "lee-garam",
+        "covered_group": "ATEEZ",
+        "covered_member": "산"
+      },
+      {
+        "member_id": "chae-yunsu",
+        "covered_group": "ATEEZ",
+        "covered_member": "성화"
+      },
+      {
+        "member_id": "park-munsu",
+        "covered_group": "ATEEZ",
+        "covered_member": "여상"
+      },
+      {
+        "member_id": "lee-jongmin",
+        "covered_group": "ATEEZ",
+        "covered_member": "우영"
+      },
+      {
+        "member_id": "kim-hojun",
+        "covered_group": "ATEEZ",
+        "covered_member": "윤호"
+      },
+      {
+        "member_id": "lee-jookhang",
+        "covered_group": "ATEEZ",
+        "covered_member": "종호"
+      },
+      {
+        "member_id": "won-jin",
+        "covered_group": "ATEEZ",
+        "covered_member": "홍중"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-01",
     "content_type": "video",
