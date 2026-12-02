@@ -2,11 +2,14 @@
   {
     "youtube_id": "dbsgeJKlIpo",
     "title": "난 귀엽기만 한 남자가 아냐 #UP #종민 #Jongmin",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "ATEEZ"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "lee-jongmin",
-      "min"
+      "lee-jongmin"
     ],
     "ads": [],
     "sponsors": [],
@@ -26,8 +29,12 @@
   {
     "youtube_id": "IxnilfrQwT0",
     "title": "이정도면 다 부수자는건데.. #UP #가람 #Garam",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "ATEEZ"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "lee-garam"
     ],
@@ -49,8 +56,12 @@
   {
     "youtube_id": "5bqkyPslAdk",
     "title": "어디까지 점프하는거야?👀 #UP #호준 #Hojun",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "ATEEZ"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "kim-hojun"
     ],
