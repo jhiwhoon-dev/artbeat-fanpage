@@ -1,0 +1,192 @@
+---
+// MEMBERS 페이지 "리스트 보기"의 한 줄.
+// 카드(MemberCard)와 같은 .grid-item 안에 같이 들어가고, 어느 쪽을 보여줄지는 members.astro의 CSS(#grid.view-list)가 정함.
+// 활동 수치(act)는 members.astro에서 영상 목록을 한 번만 훑어 미리 계산해서 넘겨줌 (멤버마다 6천여 편을 다시 훑지 않도록).
+import MemberAvatar from './MemberAvatar.astro';
+import { cmp } from '../lib/trendChart.mjs';
+
+interface PeriodStat {
+  points: number[];                 // 그래프 점 (오래된 것 → 최근)
+  count: number;                    // 그 기간 출연 수
+  views: number;                    // 그 기간에 올라온 출연 작품들의 조회수 합계
+  trend: 'up' | 'down' | 'flat';    // 추세 (members.astro에서 계산)
+}
+interface Activity {
+  total: number;                    // 전체 출연 수
+  last: string | null;              // 마지막 출연 영상 게시일
+  periods: Record<string, PeriodStat>;
+}
+interface PeriodMeta { key: string; label: string; range: string; unitLabel: string }
+interface Props {
+  member: { id: string; name: string; name_en?: string | null; unit: string[]; photo_filename: string | null };
+  act: Activity;
+  periods: PeriodMeta[];   // 최근 3개월 / 최근 1년 / 전체 — 셋 다 그려 두고 members.astro의 CSS가 선택된 것만 보여줌
+  hideActivity?: boolean;  // 대표 등 활동 지표를 숨길 멤버
+  rank?: number | null;    // 기본 정렬 기준 순번 (정렬하면 브라우저에서 다시 매김)
+}
+
+const { member, act, periods, hideActivity = false, rank = null } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// 유닛 배지 색 (eloboard의 종족 배지처럼 유닛을 한눈에 구분하는 용도)
+// 값: [배경색, 글자색]. 글자색을 따로 안 정하면 어두운 글씨(#0e0e10).
+const UNIT_COLORS: Record<string, string | [string, string]> = {
+  'AB PROJECT': ['#ffffff', '#000000'], // 흰 배경 · 검정 글씨
+  'A2Be': '#4cc2ff',
+  'OVERFATE': '#a78bfa',
+  'TRY': '#facc15',
+  'METSUBOU': '#fb923c',
+  'VARIOUS': '#34d399',
+  'auditionee': '#8b8a8f',
+};
+const unit = member.unit[0] || '';
+const badgeLabel = unit === 'auditionee' ? '오디션' : unit || 'ARTBEAT';
+// 소속 유닛이 없으면 ARTBEAT 배지: 검은 배경 · 흰 글씨
+const badgeDef = UNIT_COLORS[unit] ?? ['#000000', '#ffffff'];
+const [badgeBg, badgeInk] = Array.isArray(badgeDef) ? badgeDef : [badgeDef, '#0e0e10'];
+const isArtbeatBadge = !UNIT_COLORS[unit];
+
+// ---------- sparkline ----------
+// 세로 기준은 항상 0부터라서, 그 기간 내내 출연이 없으면 선이 맨 아래(y=0)에 깔린 평평한 선이 됨.
+const W = 120;
+const H = 32;
+const PAD = 3;
+const TREND_LABEL = { up: '증가 추세', down: '하락 추세', flat: '변화 없음' };
+const views = periods.map((p) => {
+  const st = act.periods[p.key];
+  const max = Math.max(0, ...st.points);
+  const n = st.points.length;
+  const pts = st.points.map((c, i) => [
+    PAD + (n > 1 ? i / (n - 1) : 1) * (W - PAD * 2),
+    H - PAD - (max > 0 ? (c / max) * (H - PAD * 2) : 0),
+  ]);
+  return {
+    ...p,
+    st,
+    polyline: pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '),
+    last: pts[pts.length - 1],
+    isFlat: max === 0,
+    title: `${p.label}(${p.range}) ${p.unitLabel}별 출연 · 총 ${st.count}편 · ${TREND_LABEL[st.trend]}`,
+  };
+});
+---
+<a class="member-row" href={`${base}/members/${member.id}`}>
+  <span class:list={['row-rank', { 'row-rank-pinned': hideActivity }]} aria-hidden="true">{hideActivity ? '' : rank}</span>
+  <MemberAvatar member={member} size={40} />
+  <div class="row-id">
+    <div class="row-name">
+      <span class:list={['unit-badge', { 'unit-badge-artbeat': isArtbeatBadge }]} style={`--badge:${badgeBg};--badge-ink:${badgeInk}`}>{badgeLabel}</span>
+      <strong>{member.name}</strong>
+    </div>
+    <div class="row-sub">
+      {member.name_en && <span>{member.name_en} · </span>}
+      {!hideActivity && <span>{act.last ? `마지막 활동 ${act.last}` : '출연 기록 없음'}</span>}
+    </div>
+  </div>
+  {hideActivity ? (
+    <>
+      <span class="row-na row-na-spark">—</span>
+      <span class="row-na row-na-num">—</span>
+      <span class="row-na row-na-num row-total">—</span>
+    </>
+  ) : (
+  <>
+  {views.map((p) => (
+    <svg class:list={['row-spark', `p-${p.key}`, `t-${p.st.trend}`, { 'row-spark-flat': p.isFlat }]} viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={p.title}>
+      <title>{p.title}</title>
+      <polyline points={p.polyline} fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx={p.last[0]} cy={p.last[1]} r="2.6" />
+    </svg>
+  ))}
+  {views.map((p) => (
+    <span class:list={['row-gain', `p-${p.key}`, `t-${p.st.trend}`, { 'row-gain-zero': p.st.views === 0 }]} title={`${p.label}(${p.range}) 동안 올라온 출연 작품 ${p.st.count}편의 조회수 합계`}>
+      {cmp(p.st.views)}
+    </span>
+  ))}
+  {views.map((p) => (
+    <span class:list={['row-total', `p-${p.key}`]}>{p.st.count.toLocaleString('ko-KR')}편</span>
+  ))}
+  </>
+  )}
+</a>
+
+<style>
+  /* 기본은 숨김 — 리스트 보기(#grid.view-list)일 때만 members.astro에서 보이게 함 */
+  .member-row {
+    display: none;
+    grid-template-columns: var(--row-cols); /* 제목 행과 열을 맞추려고 members.astro의 #grid에서 정의 */
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    text-decoration: none;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.12s;
+  }
+  .member-row:hover { background: rgba(255, 255, 255, 0.03); }
+
+  .row-rank {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .row-rank-pinned { background: none; }
+
+  .row-id { min-width: 0; }
+  .row-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .row-name strong { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .unit-badge {
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: var(--badge-ink);
+    background: var(--badge);
+    border: 1px solid transparent;
+  }
+  /* 검은 배지는 어두운 페이지 배경(#0e0e10)에 묻히므로 얇은 테두리로 윤곽만 잡아줌 */
+  .unit-badge-artbeat { border-color: #3a3a3f; }
+  .row-sub {
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .row-spark { display: block; overflow: visible; justify-self: end; } /* 칸 오른쪽 끝 = 조회수 칸 쪽으로 붙임 */
+  /* 추세 색: 증가 = 빨강, 하락 = 파랑, 변화 없음 = 회색.
+     기간마다 추세가 달라서 그래프·숫자 요소마다 t-up / t-down / t-flat 클래스로 --trend를 정함 */
+  .t-flat { --trend: var(--muted); }
+  .t-up { --trend: #ff4141; }
+  .t-down { --trend: #4e71ff; }
+  .row-spark polyline { stroke: var(--trend); }
+  .row-spark circle { fill: var(--trend); }
+  .row-spark-flat polyline { stroke: var(--muted); opacity: 0.5; }
+  .row-spark-flat circle { fill: var(--muted); opacity: 0.5; }
+
+  .row-gain {
+    text-align: right;
+    font-family: var(--font-display); font-weight: 800; font-synthesis: none;
+    font-size: 17px;
+    color: var(--trend);
+  }
+  .row-gain-zero { color: var(--muted); opacity: 0.6; }
+  .row-total { text-align: right; font-size: 12px; color: var(--muted); }
+  .row-na { color: var(--muted); opacity: 0.5; font-size: 13px; }
+  .row-na-spark { text-align: right; }
+  .row-na-num { text-align: right; }
+
+  @media (max-width: 640px) {
+    .member-row { gap: 10px; padding: 10px 12px; }
+    .row-spark { width: 72px; height: 24px; }
+    .row-total { display: none; }
+    .row-gain { font-size: 14px; }
+  }
+</style>

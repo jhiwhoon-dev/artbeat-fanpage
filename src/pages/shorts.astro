@@ -712,7 +712,7 @@ function safeJson(obj) {
   .chart-title { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
   .chart-svg { width: 100%; height: auto; display: block; }
   .chart-axis { stroke: var(--line); stroke-width: 1; }
-  .chart-label { font-size: 10px; fill: var(--muted); font-family: 'Archivo', sans-serif; }
+  .chart-label { font-size: 10px; fill: var(--muted); font-family: var(--font-body); }
   .chart-value { fill: var(--ink); }
   .chart-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
   .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
@@ -738,7 +738,7 @@ function safeJson(obj) {
   }
   .controls-right { display: flex; align-items: center; gap: 10px; }
   .title-search {
-    font-family: 'Archivo', sans-serif;
+    font-family: var(--font-body);
     font-size: 13px;
     padding: 8px 14px;
     border-radius: 999px;
@@ -752,7 +752,7 @@ function safeJson(obj) {
 
   .mode-tabs { display: flex; }
   .mode-btn {
-    font-family: 'Archivo', sans-serif;
+    font-family: var(--font-body);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.03em;
@@ -773,7 +773,7 @@ function safeJson(obj) {
 
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .filter-btn {
-    font-family: 'Archivo', sans-serif;
+    font-family: var(--font-body);
     font-size: 13px;
     font-weight: 700;
     padding: 8px 16px;
@@ -787,7 +787,7 @@ function safeJson(obj) {
   .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #0e0e10; }
 
   .sort-select {
-    font-family: 'Archivo', sans-serif;
+    font-family: var(--font-body);
     font-size: 13px;
     font-weight: 700;
     padding: 8px 14px;
@@ -801,7 +801,7 @@ function safeJson(obj) {
   .series-status { margin: 0 0 4px; }
   .status-badge {
     display: inline-block;
-    font-family: 'Archivo Black', sans-serif;
+    font-family: var(--font-display); font-weight: 800; font-synthesis: none;
     font-size: 11px;
     letter-spacing: 0.05em;
     padding: 5px 14px;
@@ -970,7 +970,7 @@ function safeJson(obj) {
     display: block;
     margin: 40px auto 0;
     padding: 12px 32px;
-    font-family: 'Archivo', sans-serif;
+    font-family: var(--font-body);
     font-size: 13px;
     font-weight: 700;
     border-radius: 999px;

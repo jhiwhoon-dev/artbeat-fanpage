@@ -422,7 +422,7 @@ const aboutStyle = aboutFile
     flex-shrink: 0;
     background: #fff;
     color: var(--live);
-    font-family: 'Archivo Black', sans-serif;
+    font-family: var(--font-display); font-weight: 800; font-synthesis: none;
     font-size: 12px;
     letter-spacing: 0.05em;
     padding: 7px 14px;
@@ -457,7 +457,7 @@ const aboutStyle = aboutFile
     flex-shrink: 0;
     background: var(--line);
     color: var(--muted);
-    font-family: 'Archivo Black', sans-serif;
+    font-family: var(--font-display); font-weight: 800; font-synthesis: none;
     font-size: 12px;
     letter-spacing: 0.05em;
     padding: 7px 14px;
@@ -486,7 +486,7 @@ const aboutStyle = aboutFile
   }
   .ticker-item {
     flex-shrink: 0;
-    font-family: 'Archivo Black', sans-serif;
+    font-family: var(--font-display); font-weight: 800; font-synthesis: none;
     font-weight: 900;
     letter-spacing: 0.03em;
     font-size: 13px;
@@ -503,7 +503,7 @@ const aboutStyle = aboutFile
   .section { max-width: var(--content-width); margin: 0 auto; padding: 72px 24px; border-top: 1px solid var(--line); }
   .eyebrow2 { font-size: 12px; letter-spacing: 0.15em; color: var(--muted); margin: 0 0 10px; }
   .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
-  .section h2 { font-family: 'Archivo Black', sans-serif; font-size: clamp(28px, 5vw, 40px); margin: 0; }
+  .section h2 { font-family: var(--font-display); font-weight: 800; font-synthesis: none; font-size: clamp(28px, 5vw, 40px); margin: 0; }
   .more-link { font-size: 13px; color: var(--muted); text-decoration: none; }
   .more-link:hover { color: var(--ink); }
 
@@ -517,7 +517,7 @@ const aboutStyle = aboutFile
 
   .rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 32px; }
   .rank-list li { display: flex; align-items: center; gap: 24px; }
-  .rank-num { font-family: 'Archivo Black', sans-serif; font-size: 40px; color: var(--line); min-width: 64px; }
+  .rank-num { font-family: var(--font-display); font-weight: 800; font-synthesis: none; font-size: 40px; color: var(--line); min-width: 64px; }
   .rank-thumb { display: block; width: 160px; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: #1a1a1c; flex-shrink: 0; }
   .rank-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .rank-title { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; }
@@ -526,7 +526,7 @@ const aboutStyle = aboutFile
   .sched-list { list-style: none; margin: 0; padding: 0; }
   .sched-list li { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .date-block { display: flex; flex-direction: column; align-items: center; min-width: 48px; }
-  .day { font-family: 'Archivo Black', sans-serif; font-size: 22px; line-height: 1; }
+  .day { font-family: var(--font-display); font-weight: 800; font-synthesis: none; font-size: 22px; line-height: 1; }
   .month { font-size: 11px; color: var(--muted); margin-top: 2px; }
   .content { flex: 1; }
   .content h3 { font-size: 16px; margin: 0 0 4px; white-space: pre-line; }
@@ -577,16 +577,16 @@ const aboutStyle = aboutFile
   .about-text h3 { font-size: 22px; margin: 0 0 16px; }
   .about-text p { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 32px; }
   .stats { display: flex; gap: 32px; flex-wrap: wrap; }
-  .stats strong { display: block; font-family: 'Archivo Black', sans-serif; font-size: 28px; }
+  .stats strong { display: block; font-family: var(--font-display); font-weight: 800; font-synthesis: none; font-size: 28px; }
   .stats span { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
 
   .sub-trend { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
   .sub-trend-title { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
   .sub-trend-svg { width: 100%; height: auto; display: block; }
-  .sub-trend-label { font-size: 10px; fill: var(--muted); font-family: 'Archivo', sans-serif; }
+  .sub-trend-label { font-size: 10px; fill: var(--muted); font-family: var(--font-body); }
   .sub-trend-current { font-size: 12px; color: var(--ink); margin: 8px 0 0; }
   .sub-trend-yearline { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3,3; opacity: 0.6; }
-  .sub-trend-yearlabel { font-size: 10px; fill: var(--muted); font-family: 'Archivo', sans-serif; }
+  .sub-trend-yearlabel { font-size: 10px; fill: var(--muted); font-family: var(--font-body); }
   .sub-trend-empty { font-size: 12px; color: var(--muted); margin: 0; }
 
   .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
@@ -612,7 +612,7 @@ const aboutStyle = aboutFile
   .footer-top p { color: var(--muted); font-size: 14px; margin: 0 0 40px; }
   .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
   .footer-bottom p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6; }
-  .footer-logo { font-family: 'Archivo Black', sans-serif; font-size: 20px; color: var(--muted) !important; }
+  .footer-logo { font-family: var(--font-display); font-weight: 800; font-synthesis: none; font-size: 20px; color: var(--muted) !important; }
 
   .empty-note { color: var(--muted); font-size: 14px; }
 

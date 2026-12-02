@@ -23,7 +23,12 @@ import pandas as pd
 
 # 이 스크립트 파일(scripts/xlsx_to_json.py) 기준으로 프로젝트 루트를 자동 계산.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent      # scripts/ 의 부모 = 프로젝트 루트
-SRC = PROJECT_ROOT.parent / "artbeat_claude.xlsx"            # 프로젝트 루트 바로 위(d:/ARTBEAT/)에 엑셀이 있다고 가정
+# 엑셀 위치: 아래 후보 중 먼저 있는 파일을 씀 (프로젝트 폴더 안 → 예전 위치 순)
+SRC_CANDIDATES = [
+    PROJECT_ROOT / "artbeat_claude_v2.xlsx",          # d:/ARTBEAT/artbeat-site/artbeat_claude_v2.xlsx (현재)
+    PROJECT_ROOT.parent / "artbeat_claude.xlsx",      # d:/ARTBEAT/artbeat_claude.xlsx (예전 위치)
+]
+SRC = next((p for p in SRC_CANDIDATES if p.exists()), SRC_CANDIDATES[0])
 OUT = PROJECT_ROOT / "src" / "data" / "members.json"
 # 예전에 ARTBEAT v 정보를 따로 두던 파일. 이제 기준은 엑셀의 artbeat_v_* 열이고, 이 파일은 엑셀에 값이 없을 때만 보충용으로 읽음.
 V_SIDE_FILE = PROJECT_ROOT / "src" / "data" / "artbeat_v_members.json"
@@ -192,6 +197,10 @@ artbeat_v_side = {}
 if V_SIDE_FILE.exists():
     with open(V_SIDE_FILE, encoding="utf-8") as f:
         artbeat_v_side = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+
+if not SRC.exists():
+    raise SystemExit("엑셀 파일을 찾지 못했어요. 다음 위치 중 한 곳에 두세요:\n" + "\n".join(f"  - {p}" for p in SRC_CANDIDATES))
+print(f"읽는 엑셀: {SRC}")
 
 try:
     df = read_sheet("members")

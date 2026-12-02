@@ -233,7 +233,7 @@ const sinceLabel = stats.firstSnapshot ? stats.firstSnapshot.replace(/-/g, '.') 
   .stat-card header { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
   .stat-card .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
   .kpi { display: flex; align-items: baseline; gap: 6px; }
-  .kpi b { font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; font-family: 'Archivo', sans-serif; }
+  .kpi b { font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; font-family: var(--font-body); }
   .kpi span { font-size: 13px; color: var(--muted); }
   .kpi-note { font-size: 12px; color: var(--muted); margin: 4px 0 10px; }
   .chart-wrap { margin-top: 4px; }
@@ -263,9 +263,9 @@ const sinceLabel = stats.firstSnapshot ? stats.firstSnapshot.replace(/-/g, '.') 
   .stats .grid { stroke: var(--stat-grid); stroke-width: 1; stroke-dasharray: 3 5; }
   .stats .grid.solid { stroke-dasharray: none; stroke: var(--line); }
   .stats .line { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
-  .stats .xl, .stats .axis-max { font-size: 13px; fill: var(--muted); font-family: 'Archivo', sans-serif; }
+  .stats .xl, .stats .axis-max { font-size: 13px; fill: var(--muted); font-family: var(--font-body); }
   .stats .axis-max { text-anchor: start; }
-  .stats .bv { font-size: 13px; fill: var(--ink); font-family: 'Archivo', sans-serif; font-variant-numeric: tabular-nums; }
+  .stats .bv { font-size: 13px; fill: var(--ink); font-family: var(--font-body); font-variant-numeric: tabular-nums; }
   .stats .empty { font-size: 13px; fill: var(--muted); }
   .stats .hit { fill: transparent; cursor: crosshair; }
   .stats .note-mark { stroke: #ffb020; stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .7; pointer-events: none; }
@@ -274,7 +274,7 @@ const sinceLabel = stats.firstSnapshot ? stats.firstSnapshot.replace(/-/g, '.') 
   .stats .hit-g:hover .hover-dot { r: 5.5px; }
   .stats .bar-hl { fill: #fff; opacity: 0; pointer-events: none; transition: opacity .16s ease; }
   .stats .hit-g:hover .bar-hl { opacity: .22; }
-  .stats .tick { font-size: 12px; font-family: 'Archivo', sans-serif; font-variant-numeric: tabular-nums; opacity: .9; }
+  .stats .tick { font-size: 12px; font-family: var(--font-body); font-variant-numeric: tabular-nums; opacity: .9; }
   .stats .hit-g:hover .guide, .stats .hit-g:hover .hover-dot { opacity: 1; }
 
   .stat-tip {

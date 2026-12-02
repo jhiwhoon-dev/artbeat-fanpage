@@ -62,7 +62,7 @@ const initial = member.name.trim().charAt(0);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Archivo Black', sans-serif;
+    font-family: var(--font-display); font-weight: 800; font-synthesis: none;
     font-size: 64px;
     color: var(--muted);
   }
@@ -78,7 +78,7 @@ const initial = member.name.trim().charAt(0);
   }
   .card-top strong {
     display: block;
-    font-family: 'Archivo Black', sans-serif;
+    font-family: var(--font-display); font-weight: 800; font-synthesis: none;
     font-size: clamp(15px, 2vw, 20px);
     line-height: 1.1;
   }
