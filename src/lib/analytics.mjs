@@ -97,3 +97,49 @@ export function buildAnalyticsData(videos, members, groupGender, hasPhoto = () =
 
   return { artists, artistGender, members: memberRows, videos: rows };
 }
+
+// ───────── 신곡 커버 속도 ─────────
+const WORD = 'A-Za-z0-9가-힣ぁ-んァ-ン';
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const addDaysStr = (d, n) => {
+  const t = new Date(d + 'T00:00:00Z');
+  t.setUTCDate(t.getUTCDate() + n);
+  return t.toISOString().slice(0, 10);
+};
+export const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+
+// 곡명/별칭 → 제목에서 찾을 정규식 (원래 표기 + 띄어쓰기 없는 해시태그 표기, 앞뒤가 다른 글자와 붙어 있으면 불일치)
+function songMatcher(song) {
+  const names = [song.title, ...(song.aliases ?? [])];
+  const variants = [...new Set(names.flatMap((n) => [n, n.replace(/\s+/g, '')]))].map(escRe);
+  return new RegExp(`(^|[^${WORD}])(${variants.join('|')})($|[^${WORD}])`, 'i');
+}
+
+/**
+ * @returns 곡별 [{artist, title, release, covers: [{id, date, type, views}], first, days}]
+ *   days: 발매일 → 첫 커버까지 일수 (선공개 챌린지 등으로 음수일 수 있음), 커버 없으면 null
+ */
+export function buildCoverSpeed(videos, songList) {
+  return songList
+    .map((song) => {
+      const re = songMatcher(song);
+      const earliest = addDaysStr(song.release_date, -14);
+      const covers = videos
+        .filter((v) =>
+          v.published_date >= earliest &&
+          (v.covered_group ?? []).some((tag) => splitTag(tag).some((a) => a.lookup.includes(song.artist))) &&
+          re.test(v.title))
+        .map((v) => ({ id: v.youtube_id, date: v.published_date, type: TYPE_CODE[v.content_type] ?? '', views: v.view_count ?? 0 }))
+        .sort((a, b) => a.date.localeCompare(b.date) || b.views - a.views);
+      const first = covers[0] ?? null;
+      return {
+        artist: song.artist,
+        title: song.title,
+        release: song.release_date,
+        covers,
+        first,
+        days: first ? dayDiff(song.release_date, first.date) : null,
+      };
+    })
+    .sort((a, b) => b.release.localeCompare(a.release));
+}

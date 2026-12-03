@@ -5,7 +5,8 @@ import Layout from '../layouts/Layout.astro';
 import videos from '../data/videos.json';
 import members from '../data/members.json';
 import groupGender from '../data/group_gender.json';
-import { buildAnalyticsData } from '../lib/analytics.mjs';
+import songs from '../data/songs.json';
+import { buildAnalyticsData, buildCoverSpeed } from '../lib/analytics.mjs';
 import { kstDateString } from '../lib/stats.mjs';
 
 // 모든 통계는 브라우저에서 기간/정렬을 바꿀 때마다 다시 계산됨. 빌드 시에는 필요한 값만 추려서 넘김.
@@ -13,6 +14,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const hasPhoto = (f: string) => fs.existsSync(path.join(process.cwd(), 'public', 'photos', f));
 const data = {
   ...buildAnalyticsData(videos, members, groupGender, hasPhoto),
+  speed: buildCoverSpeed(videos, songs.songs),
   today: kstDateString(),
   base,
 };
@@ -76,7 +78,43 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
       <div class="hbars" id="gender-artists"></div>
     </section>
 
-    <!-- 3. 활동 활발 멤버 -->
+    <!-- 3. 아티스트별 평균 조회수 -->
+    <section class="an-section">
+      <div class="sec-head">
+        <h2>아티스트별 평균 조회수</h2>
+        <div class="controls">
+          <div class="period" data-period="avg"></div>
+          <div class="seg" data-ctl="avg-type">
+            <button class="filter-btn active" data-v="all">전체</button>
+            <button class="filter-btn" data-v="v">영상</button>
+            <button class="filter-btn" data-v="s">쇼츠</button>
+          </div>
+        </div>
+      </div>
+      <p class="section-desc">아티스트별 커버 영상 1개당 평균 조회수예요. 영상 수가 너무 적으면 한 편의 결과에 좌우되므로 최소 영상 수를 정할 수 있어요.</p>
+      <div class="controls avg-opts">
+        <div class="seg" data-ctl="avg-metric">
+          <button class="filter-btn active" data-v="views">평균 조회수</button>
+          <button class="filter-btn" data-v="likes">평균 좋아요</button>
+        </div>
+        <label class="inline-select">최소 영상 수
+          <select class="month-select" id="avg-min">
+            <option value="1">1개</option><option value="3" selected>3개</option><option value="5">5개</option><option value="10">10개</option>
+          </select>
+        </label>
+      </div>
+      <div class="hbars" id="avg-artists"></div>
+    </section>
+
+    <!-- 4. 신곡 커버 속도 -->
+    <section class="an-section">
+      <div class="sec-head"><h2>신곡 커버 속도</h2></div>
+      <p class="section-desc">원곡 발매일부터 ARTBEAT의 첫 커버 영상(쇼츠 포함)이 올라오기까지 걸린 날짜예요. src/data/songs.json에 발매일을 등록한 곡만 집계돼요.</p>
+      <div class="mom-summary" id="speed-summary"></div>
+      <div class="speed-list" id="speed-list"></div>
+    </section>
+
+    <!-- 5. 활동 활발 멤버 -->
     <section class="an-section">
       <div class="sec-head">
         <h2>활동 활발 멤버</h2>
@@ -95,7 +133,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
       <button class="more-btn" id="active-more" hidden>더 보기</button>
     </section>
 
-    <!-- 4. 전달 대비 -->
+    <!-- 6. 전달 대비 -->
     <section class="an-section">
       <div class="sec-head">
         <h2>전달 대비 활동 변화</h2>
@@ -129,7 +167,8 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
 
 <script>
   const D = JSON.parse(document.getElementById('an-data')!.textContent!);
-  const { videos, artists, artistGender, members, today, base } = D as {
+  const { videos, artists, artistGender, members, speed, today, base } = D as {
+    speed: { artist: string; title: string; release: string; covers: { id: string; date: string; type: string; views: number }[]; first: { id: string; date: string; type: string; views: number } | null; days: number | null }[];
     videos: [string, string, string, string, number, number, string, number[], number[]][];
     artists: string[];
     artistGender: string[];
@@ -335,7 +374,81 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
       .join('') + `<p class="foot-note">* 진행 중인 연도</p>`;
   })();
 
-  // ───────── 3. 활동 활발 멤버 ─────────
+  // ───────── 3. 아티스트별 평균 조회수 ─────────
+  const avgPeriod = periodPicker('avg', 'all', renderAvg);
+  const avgType = seg('avg-type', renderAvg);
+  const avgMetric = seg('avg-metric', renderAvg);
+  const avgMin = document.getElementById('avg-min') as HTMLSelectElement;
+  avgMin.addEventListener('change', renderAvg);
+
+  function renderAvg() {
+    const [from, to] = avgPeriod();
+    const t = avgType();
+    const key = avgMetric() === 'views' ? VIEWS : LIKES;
+    const min = Number(avgMin.value);
+    const acc = new Map<number, { n: number; sum: number }>();
+    for (const v of videos) {
+      if (!typeOk(v, t) || !inRange(v, from, to)) continue;
+      for (const a of v[ARTISTS]) {
+        const r = acc.get(a) ?? { n: 0, sum: 0 };
+        r.n++;
+        r.sum += v[key] as number;
+        acc.set(a, r);
+      }
+    }
+    const top = [...acc.entries()]
+      .filter(([, r]) => r.n >= min)
+      .map(([a, r]) => ({ a, n: r.n, avg: r.sum / r.n }))
+      .sort((x, y) => y.avg - x.avg)
+      .slice(0, 10);
+    const max = top[0]?.avg ?? 1;
+    document.getElementById('avg-artists')!.innerHTML = top.length
+      ? top
+          .map((r, i) => `<div class="hbar-row avg-row">
+            <span class="hb-rank">${i + 1}</span>
+            <span class="hb-label">${esc(artists[r.a])}</span>
+            <div class="hb-track"><span class="hb-fill g-${artistGender[r.a]}" style="width:${(r.avg / max) * 100}%"></span></div>
+            <span class="hb-val">${fmt(Math.round(r.avg))}<small>${r.n}개</small></span>
+          </div>`)
+          .join('')
+      : `<p class="empty-note">조건에 맞는 아티스트가 없어요. 최소 영상 수를 낮춰 보세요.</p>`;
+  }
+
+  // ───────── 4. 신곡 커버 속도 ─────────
+  (function renderSpeed() {
+    const covered = speed.filter((s) => s.days !== null);
+    const dayLabel = (d: number) => (d < 0 ? `D${d}` : d === 0 ? '당일' : `D+${d}`);
+    const avg = covered.length ? covered.reduce((s, r) => s + r.days!, 0) / covered.length : 0;
+    const fastest = [...covered].sort((a, b) => a.days! - b.days!)[0];
+    document.getElementById('speed-summary')!.innerHTML = covered.length
+      ? `<div class="ms"><span>평균 첫 커버까지</span><b>${avg.toFixed(1)}일</b><small>등록된 ${speed.length}곡 중 ${covered.length}곡 커버</small></div>
+         <div class="ms"><span>가장 빠른 커버</span><b>${dayLabel(fastest.days!)}</b><small>${esc(fastest.artist)} - ${esc(fastest.title)}</small></div>`
+      : '';
+    const maxDays = Math.max(1, ...covered.map((r) => Math.abs(r.days!)));
+    document.getElementById('speed-list')!.innerHTML = speed.length
+      ? `<div class="speed-head"><span>곡</span><span>발매일</span><span>첫 커버까지</span><span class="sh-n">커버 수</span></div>` +
+        speed
+          .map((s) => {
+            const nV = s.covers.filter((c) => c.type === 'v').length;
+            const nS = s.covers.filter((c) => c.type === 's').length;
+            const bar = s.first
+              ? `<a class="sp-bar" href="${base}/videos/${s.first.id}" title="첫 커버: ${dot(s.first.date)} (${s.first.type === 's' ? '쇼츠' : '영상'})">
+                   <span class="hb-track"><span class="hb-fill accent" style="width:${(Math.abs(s.days!) / maxDays) * 100}%"></span></span>
+                   <b>${dayLabel(s.days!)}</b>
+                 </a>`
+              : `<span class="sp-none">아직 커버 없음</span>`;
+            return `<div class="speed-row">
+              <span class="sp-song"><b>${esc(s.title)}</b><small>${esc(s.artist)}</small></span>
+              <span class="sp-date">${dot(s.release)}</span>
+              ${bar}
+              <span class="sp-n">${s.covers.length}<small>영상 ${nV} · 쇼츠 ${nS}</small></span>
+            </div>`;
+          })
+          .join('')
+      : `<p class="empty-note">등록된 곡이 없어요.</p>`;
+  })();
+
+  // ───────── 5. 활동 활발 멤버 ─────────
   function memberStats(list: typeof videos) {
     const s = new Map<number, { n: number; views: number }>();
     for (const v of list)
@@ -386,7 +499,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
     activeMore.textContent = activeExpanded ? '접기' : `더 보기 (${rows.length - ACTIVE_LIMIT}명)`;
   }
 
-  // ───────── 4. 전달 대비 ─────────
+  // ───────── 6. 전달 대비 ─────────
   const momSelect = document.getElementById('mom-month') as HTMLSelectElement;
   {
     const opts: string[] = [];
@@ -443,6 +556,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
 
   renderTop();
   renderGender();
+  renderAvg();
   renderActive();
   renderMom();
 </script>
@@ -533,6 +647,28 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
   .hb-fill { display: block; height: 100%; border-radius: 4px; }
   .hb-fill.accent { background: var(--ink); }
 
+  /* 아티스트 평균 */
+  .avg-opts { margin-bottom: 20px; }
+  .inline-select { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .avg-row { grid-template-columns: 24px minmax(90px, 180px) 1fr 96px; }
+  .avg-row .hb-val small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+
+  /* 신곡 커버 속도 */
+  .an-section .mom-summary + .speed-list { margin-top: 20px; }
+  .speed-head, .speed-row { display: grid; grid-template-columns: minmax(140px, 260px) 96px 1fr 110px; align-items: center; gap: 14px; }
+  .speed-head { font-size: 12px; color: var(--muted); padding: 0 8px 8px; border-bottom: 1px solid var(--line); }
+  .speed-head .sh-n, .sp-n { text-align: right; }
+  .speed-row { padding: 10px 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .sp-song { display: flex; flex-direction: column; min-width: 0; }
+  .sp-song b, .sp-song small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp-song small, .sp-n small { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .sp-n small { display: block; }
+  .sp-date { font-size: 13px; color: var(--muted); }
+  .sp-bar { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .sp-bar b { min-width: 48px; text-align: right; }
+  .sp-bar:hover b { text-decoration: underline; }
+  .sp-none { font-size: 13px; color: var(--muted); }
+
   /* 멤버 순위 */
   .rank-head, .rank-row { display: grid; grid-template-columns: 32px minmax(140px, 220px) 1fr 140px; align-items: center; gap: 14px; }
   .rank-head { font-size: 12px; color: var(--muted); padding: 0 8px 8px; border-bottom: 1px solid var(--line); }
@@ -578,5 +714,12 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
     .rank-head, .rank-row { grid-template-columns: 28px minmax(100px, 1fr) 1fr; }
     .rank-head .rh-views, .rr-views { display: none; }
     .hbar-row { grid-template-columns: 20px 90px 1fr 40px; }
+    .avg-row { grid-template-columns: 20px 80px 1fr 72px; }
+    .speed-head { display: none; }
+    .speed-row { grid-template-columns: 1fr 90px; grid-template-areas: 'song n' 'bar bar'; row-gap: 8px; }
+    .sp-song { grid-area: song; }
+    .sp-n { grid-area: n; }
+    .sp-bar, .sp-none { grid-area: bar; }
+    .sp-date { display: none; }
   }
 </style>
