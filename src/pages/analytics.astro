@@ -294,7 +294,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
     return list
       .map((v, i) => {
         const typeLabel = v[TYPE] === 's' ? 'SHORTS' : v[TYPE] === 'l' ? 'LIVE' : 'VIDEO';
-        return `<a class="top-card" href="${base}/videos/${v[ID]}">
+        return `<a class="top-card rank-${i + 1}" href="${base}/videos/${v[ID]}">
           <div class="thumb-wrap ${v[TYPE] === 's' ? 'is-short' : ''}">
             <img src="https://i.ytimg.com/vi/${v[ID]}/mqdefault.jpg" alt="" loading="lazy" />
             <span class="rank">${i + 1}</span>
@@ -594,7 +594,25 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
   .an-section .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-bottom: 16px; cursor: pointer; }
 
   /* 인기 영상 카드 */
-  .top-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  /* 시상대 배치: 가운데 1위, 왼쪽 2위, 오른쪽 3위. 1위 → 3위로 갈수록 작아짐 */
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 0.8fr;
+    grid-template-areas: 'second first third';
+    align-items: end;
+    gap: 24px;
+  }
+  .top-grid > .empty-note { grid-column: 1 / -1; }
+  .top-card.rank-1 { grid-area: first; }
+  .top-card.rank-2 { grid-area: second; }
+  .top-card.rank-3 { grid-area: third; }
+  .top-card.rank-1 .thumb-wrap { box-shadow: 0 0 0 2px var(--accent); }
+  .top-card.rank-1 .rank { font-size: 30px; padding: 8px 16px; }
+  .top-card.rank-1 .t-title { font-size: 16px; font-weight: 700; }
+  .top-card.rank-1 .t-meta { font-size: 13px; }
+  .top-card.rank-3 .rank { font-size: 18px; padding: 5px 10px; }
+  .top-card.rank-3 .t-title { font-size: 13px; }
+  .top-card.rank-3 .t-meta { font-size: 11px; }
   .top-card { text-decoration: none; display: block; min-width: 0; }
   .top-card .thumb-wrap { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #18181b; }
   .top-card .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
@@ -709,7 +727,11 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
   .sub.down { color: #ff6b6b; }
 
   @media (max-width: 760px) {
-    .top-grid { grid-template-columns: 1fr; }
+    /* 모바일: 1·2·3위 순서로 세로 배치, 순위가 내려갈수록 폭이 줄어듦 */
+    .top-grid { grid-template-columns: 1fr; grid-template-areas: 'first' 'second' 'third'; justify-items: center; }
+    .top-card.rank-1 { width: 100%; }
+    .top-card.rank-2 { width: 88%; }
+    .top-card.rank-3 { width: 76%; }
     .mom-grid { grid-template-columns: 1fr; gap: 0; }
     .rank-head, .rank-row { grid-template-columns: 28px minmax(100px, 1fr) 1fr; }
     .rank-head .rh-views, .rr-views { display: none; }
