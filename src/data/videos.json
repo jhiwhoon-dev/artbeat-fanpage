@@ -2,7 +2,9 @@
   {
     "youtube_id": "rROLA9UsdMU",
     "title": "여자력 상승한다는 춤 '채령 - Lovesick' #주연 #Jooyeon",
-    "covered_group": [],
+    "covered_group": [
+      "채령"
+    ],
     "content_series": [],
     "tagged_members": [
       "bang-jooyeon"
@@ -25,8 +27,12 @@
   {
     "youtube_id": "WZxJr4IE8BA",
     "title": "메보 파트가 서러운 이유 #UP #주강 #Jookhang",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "ATEEZ"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "lee-jookhang"
     ],
@@ -80157,8 +80163,7 @@
     "youtube_id": "yaxb6v6x5tM",
     "title": "#태환 #윤수 '호시X우지 (SEVENTEEN) - 동갑내기' Dance Cover #Taehwan #Yunsu",
     "covered_group": [
-      "세븐틴",
-      "호시"
+      "세븐틴::호시 × 우지"
     ],
     "tagged_members": [
       "kim-taehwan",
