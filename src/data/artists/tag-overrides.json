@@ -1,0 +1,173 @@
+{
+  "_comment": [
+    "영상별 커버 태그 수동 지정. 영상 태그(covered_group)를 아티스트 ID로 옮길 때 이름으로 찾는 대신 여기 적은 ID를 씀.",
+    "youtube_id: 영상, name: 태그 안의 아티스트 이름(콜라보 태그는 그중 한 이름), artists: 옮길 ID 목록(빈 목록 = 태그 삭제), note: 이유.",
+    "이 파일은 videos.json을 바꾸지 않음. 변환 스크립트와 리포트가 읽어서 반영함."
+  ],
+  "overrides": [
+    {
+      "youtube_id": "37rYpc9d4S4",
+      "name": "키",
+      "artists": [
+        "txt"
+      ],
+      "note": "오인식: 투모로우바이투게더 곡"
+    },
+    {
+      "youtube_id": "lzzAoszN1lk",
+      "name": "IVE",
+      "artists": [
+        "alpha-drive-one"
+      ],
+      "note": "오인식: ALPHA DRIVE ONE 곡"
+    },
+    {
+      "youtube_id": "zbIvUUj9vCo",
+      "name": "IVE",
+      "artists": [
+        "triples"
+      ],
+      "note": "오인식: tripleS 곡"
+    },
+    {
+      "youtube_id": "K3hpqsxrgOQ",
+      "name": "화사",
+      "artists": [
+        "hitgs"
+      ],
+      "note": "오인식: 힛지스 곡 ('화사한'에서 잘못 인식)"
+    },
+    {
+      "youtube_id": "CiJwDu0Jh1M",
+      "name": "TEN",
+      "artists": [
+        "wjsn-chocome"
+      ],
+      "note": "오인식: 우주소녀 쪼꼬미 곡"
+    },
+    {
+      "youtube_id": "XSqXlPqzp9A",
+      "name": "오마이걸",
+      "artists": [
+        "oh-my-girl-banhana"
+      ],
+      "note": "오마이걸 반하나 곡"
+    },
+    {
+      "youtube_id": "yS0nPVXNjao",
+      "name": "이하이",
+      "artists": [],
+      "note": "태그 삭제"
+    },
+    {
+      "youtube_id": "Z1ultaMglos",
+      "name": "TEN",
+      "artists": [],
+      "note": "태그 삭제"
+    },
+    {
+      "youtube_id": "m6lIr-usc24",
+      "name": "IVE",
+      "artists": [
+        "ive"
+      ],
+      "note": "확인함: 맞음"
+    },
+    {
+      "youtube_id": "-zronsQ-dHI",
+      "name": "Kep1er",
+      "artists": [
+        "kep1er"
+      ],
+      "note": "확인함: 맞음"
+    },
+    {
+      "youtube_id": "npr3bsfT1mk",
+      "name": "청하",
+      "artists": [
+        "chungha"
+      ],
+      "note": "확인함: 맞음"
+    },
+    {
+      "youtube_id": "lw3GazwbfSg",
+      "name": "YEZI",
+      "artists": [
+        "yeji"
+      ],
+      "note": "사전의 YEZI = ITZY 예지"
+    },
+    {
+      "youtube_id": "wJmbLz-YOqo",
+      "name": "YEZI",
+      "artists": [
+        "yeji"
+      ],
+      "note": "사전의 YEZI = ITZY 예지"
+    },
+    {
+      "youtube_id": "jRBASO0eKok",
+      "name": "YEZI",
+      "artists": [
+        "yeji"
+      ],
+      "note": "사전의 YEZI = ITZY 예지"
+    },
+    {
+      "youtube_id": "o39OARNEv20",
+      "name": "YEZI",
+      "artists": [
+        "yeji"
+      ],
+      "note": "사전의 YEZI = ITZY 예지"
+    },
+    {
+      "youtube_id": "OV7pu6I97Ko",
+      "name": "bellie",
+      "artists": [
+        "billie-eilish"
+      ],
+      "note": "오기: Billie Eilish"
+    },
+    {
+      "youtube_id": "nUHTZH1ZZcc",
+      "name": "PRODUCE 101",
+      "artists": [
+        "produce-x-101"
+      ],
+      "note": "PRODUCE X 101 곡"
+    },
+    {
+      "youtube_id": "ucJgN9snwmg",
+      "name": "PRODUCE 101",
+      "artists": [
+        "produce-x-101"
+      ],
+      "note": "PRODUCE X 101 곡"
+    },
+    {
+      "youtube_id": "KrFEijPgetY",
+      "name": "PRODUCE 101",
+      "artists": [
+        "produce-x-101"
+      ],
+      "note": "PRODUCE X 101 곡"
+    },
+    {
+      "youtube_id": "6TM8PdRibYo",
+      "name": "PRODUCE 101",
+      "artists": [
+        "produce-101-japan"
+      ],
+      "note": "PRODUCE 101 JAPAN 곡"
+    },
+    {
+      "youtube_id": "Hu4WZjCXESw",
+      "name": "PRODUCE 101",
+      "artists": [
+        "produce-101"
+      ],
+      "note": "PRODUCE 101 시즌1 곡 (확인함)"
+    }
+  ]
+}
