@@ -7,13 +7,13 @@
 
 | 구분 | 수 | 비율 |
 |---|---:|---:|
-| 태그 조각 전체 | 6125 | |
+| 태그 조각 전체 | 6127 | |
 | 직접 지정 (tag-overrides.json) | 21 | 0.3% |
-| ID 하나로 정해짐 | 6104 | 99.7% |
+| ID 하나로 정해짐 | 6106 | 99.7% |
 | 동명이인 (선택 필요) | 0 | 0.0% |
 | 등록부에 없음 | 0 | 0.0% |
 
-영상 6573개 중 **5913개에 `covered_artists`를 추가**합니다. 태그가 없는 영상 660개는 칸을 만들지 않고, 태그 일부라도 정해지지 않은 영상 0개는 이번에 건너뜁니다.
+영상 6574개 중 **5914개에 `covered_artists`를 추가**합니다. 태그가 없는 영상 660개는 칸을 만들지 않고, 태그 일부라도 정해지지 않은 영상 0개는 이번에 건너뜁니다.
 
 ## 2. role_mapping[].covered_person (파트 → 사람 ID)
 
@@ -23,12 +23,12 @@
 |---|---:|---:|
 | 파트 전체 | 12798 | |
 | 직접 지정 (person-overrides.json) | 0 | 0.0% |
-| 사람 하나로 정해짐 | 10100 | 78.9% |
-| 성을 뺀 이름으로 정해짐 (확인 필요) | 247 | 1.9% |
+| 사람 하나로 정해짐 | 11192 | 87.5% |
+| 성을 뺀 이름으로 정해짐 (확인 필요) | 259 | 2.0% |
 | 단체 파트·솔로 (사람을 정하지 않음, 정상) | 499 | 3.9% |
 | 같은 이름이 둘 이상 | 0 | 0.0% |
-| 아티스트의 멤버가 아직 하나도 등록 안 됨 | 1243 | 9.7% |
-| 멤버는 등록됐지만 그 이름이 없음 (미등록·오타·다른 표기) | 709 | 5.5% |
+| 아티스트의 멤버가 아직 하나도 등록 안 됨 | 670 | 5.2% |
+| 멤버는 등록됐지만 그 이름이 없음 (미등록·오타·다른 표기) | 178 | 1.4% |
 | 아티스트 태그부터 정해지지 않음 | 0 | 0.0% |
 
 ### 성을 뺀 이름으로 정해짐 (확인 필요)
@@ -45,89 +45,30 @@
 | IZ*ONE | 유진 → an-yujin | 18 | [TDE7msXJ99Q](https://www.youtube.com/watch?v=TDE7msXJ99Q) [RXs0SfoA0tg](https://www.youtube.com/watch?v=RXs0SfoA0tg) [6QfkV3iTmqg](https://www.youtube.com/watch?v=6QfkV3iTmqg) |
 | IZ*ONE | 채원 → kim-chaewon | 17 | [TDE7msXJ99Q](https://www.youtube.com/watch?v=TDE7msXJ99Q) [RXs0SfoA0tg](https://www.youtube.com/watch?v=RXs0SfoA0tg) [6QfkV3iTmqg](https://www.youtube.com/watch?v=6QfkV3iTmqg) |
 | WINNER | 민호 → mino | 10 | [0JyNvw4Dn1k](https://www.youtube.com/watch?v=0JyNvw4Dn1k) [64fLQaCdxzE](https://www.youtube.com/watch?v=64fLQaCdxzE) [0zC6kjndCUE](https://www.youtube.com/watch?v=0zC6kjndCUE) |
+| PRODUCE 101::크레파스 | 동표 → son-dongpyo | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
+| PRODUCE 101::크레파스 | 형준 → song-hyeongjun | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
+| PRODUCE 101::크레파스 | 민희 → kang-minhee | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
 | BABYMONSTER | 하람 → rami | 1 | [3dDxMKiuo0g](https://www.youtube.com/watch?v=3dDxMKiuo0g) |
 
 ### 멤버는 등록됐지만 그 이름이 없음
 
 | 아티스트 ID | 이름 | 파트 수 | 예시 |
 |---|---|---:|---|
-| exo | 디오 | 28 | [3AuCiGS7Tlg](https://www.youtube.com/watch?v=3AuCiGS7Tlg) [WfCwQHFUrL4](https://www.youtube.com/watch?v=WfCwQHFUrL4) [MkNCb_28cwI](https://www.youtube.com/watch?v=MkNCb_28cwI) |
 | nct-u | 세훈 | 25 | [1Jg_tTvwoZg](https://www.youtube.com/watch?v=1Jg_tTvwoZg) [vHp-1oOb-iA](https://www.youtube.com/watch?v=vHp-1oOb-iA) [OYRDBmMaJPQ](https://www.youtube.com/watch?v=OYRDBmMaJPQ) |
-| oh-my-girl | 비니 | 23 | [5zK7hVesOnk](https://www.youtube.com/watch?v=5zK7hVesOnk) [zdLfH8gTx24](https://www.youtube.com/watch?v=zdLfH8gTx24) [mp6b-uIPb38](https://www.youtube.com/watch?v=mp6b-uIPb38) |
-| izone | 히토미 | 19 | [TDE7msXJ99Q](https://www.youtube.com/watch?v=TDE7msXJ99Q) [RXs0SfoA0tg](https://www.youtube.com/watch?v=RXs0SfoA0tg) [6QfkV3iTmqg](https://www.youtube.com/watch?v=6QfkV3iTmqg) |
-| izone | 은비 | 18 | [TDE7msXJ99Q](https://www.youtube.com/watch?v=TDE7msXJ99Q) [RXs0SfoA0tg](https://www.youtube.com/watch?v=RXs0SfoA0tg) [6QfkV3iTmqg](https://www.youtube.com/watch?v=6QfkV3iTmqg) |
-| izone | 나코 | 18 | [TDE7msXJ99Q](https://www.youtube.com/watch?v=TDE7msXJ99Q) [RXs0SfoA0tg](https://www.youtube.com/watch?v=RXs0SfoA0tg) [6QfkV3iTmqg](https://www.youtube.com/watch?v=6QfkV3iTmqg) |
-| izone | 혜원 | 18 | [TDE7msXJ99Q](https://www.youtube.com/watch?v=TDE7msXJ99Q) [RXs0SfoA0tg](https://www.youtube.com/watch?v=RXs0SfoA0tg) [6QfkV3iTmqg](https://www.youtube.com/watch?v=6QfkV3iTmqg) |
 | superm | 루카스 | 15 | [olZJWZq72fU](https://www.youtube.com/watch?v=olZJWZq72fU) [yPN2iQfXq6A](https://www.youtube.com/watch?v=yPN2iQfXq6A) [HsSex1OLo0c](https://www.youtube.com/watch?v=HsSex1OLo0c) |
-| mamamoo | 솔라 | 12 | [paU0tnXo2Mg](https://www.youtube.com/watch?v=paU0tnXo2Mg) [lqsLSalP9Z8](https://www.youtube.com/watch?v=lqsLSalP9Z8) [M6HPRfVwxE0](https://www.youtube.com/watch?v=M6HPRfVwxE0) |
-| mamamoo | 휘인 | 12 | [paU0tnXo2Mg](https://www.youtube.com/watch?v=paU0tnXo2Mg) [lqsLSalP9Z8](https://www.youtube.com/watch?v=lqsLSalP9Z8) [M6HPRfVwxE0](https://www.youtube.com/watch?v=M6HPRfVwxE0) |
-| mamamoo | 문별 | 12 | [paU0tnXo2Mg](https://www.youtube.com/watch?v=paU0tnXo2Mg) [lqsLSalP9Z8](https://www.youtube.com/watch?v=lqsLSalP9Z8) [M6HPRfVwxE0](https://www.youtube.com/watch?v=M6HPRfVwxE0) |
-| wjsn | 보나 | 11 | [kR8AU_OPMLU](https://www.youtube.com/watch?v=kR8AU_OPMLU) [jnycslB0YEs](https://www.youtube.com/watch?v=jnycslB0YEs) [L0ps-cbJlF0](https://www.youtube.com/watch?v=L0ps-cbJlF0) |
-| wjsn | 설아 | 11 | [kR8AU_OPMLU](https://www.youtube.com/watch?v=kR8AU_OPMLU) [jnycslB0YEs](https://www.youtube.com/watch?v=jnycslB0YEs) [L0ps-cbJlF0](https://www.youtube.com/watch?v=L0ps-cbJlF0) |
-| wjsn | 엑시 | 11 | [kR8AU_OPMLU](https://www.youtube.com/watch?v=kR8AU_OPMLU) [jnycslB0YEs](https://www.youtube.com/watch?v=jnycslB0YEs) [L0ps-cbJlF0](https://www.youtube.com/watch?v=L0ps-cbJlF0) |
-| wjsn | 연정 | 11 | [kR8AU_OPMLU](https://www.youtube.com/watch?v=kR8AU_OPMLU) [jnycslB0YEs](https://www.youtube.com/watch?v=jnycslB0YEs) [L0ps-cbJlF0](https://www.youtube.com/watch?v=L0ps-cbJlF0) |
-| wjsn | 다원 | 11 | [kR8AU_OPMLU](https://www.youtube.com/watch?v=kR8AU_OPMLU) [jnycslB0YEs](https://www.youtube.com/watch?v=jnycslB0YEs) [L0ps-cbJlF0](https://www.youtube.com/watch?v=L0ps-cbJlF0) |
-| wjsn | 은서 | 11 | [kR8AU_OPMLU](https://www.youtube.com/watch?v=kR8AU_OPMLU) [jnycslB0YEs](https://www.youtube.com/watch?v=jnycslB0YEs) [L0ps-cbJlF0](https://www.youtube.com/watch?v=L0ps-cbJlF0) |
-| wjsn | 루다 | 11 | [kR8AU_OPMLU](https://www.youtube.com/watch?v=kR8AU_OPMLU) [jnycslB0YEs](https://www.youtube.com/watch?v=jnycslB0YEs) [L0ps-cbJlF0](https://www.youtube.com/watch?v=L0ps-cbJlF0) |
-| wjsn | 여름 | 11 | [kR8AU_OPMLU](https://www.youtube.com/watch?v=kR8AU_OPMLU) [jnycslB0YEs](https://www.youtube.com/watch?v=jnycslB0YEs) [L0ps-cbJlF0](https://www.youtube.com/watch?v=L0ps-cbJlF0) |
-| wjsn | 수빈 | 11 | [kR8AU_OPMLU](https://www.youtube.com/watch?v=kR8AU_OPMLU) [jnycslB0YEs](https://www.youtube.com/watch?v=jnycslB0YEs) [L0ps-cbJlF0](https://www.youtube.com/watch?v=L0ps-cbJlF0) |
-| shinee | 민호 | 11 | [NFuj6tHJPaI](https://www.youtube.com/watch?v=NFuj6tHJPaI) [L-dJ_yojMAM](https://www.youtube.com/watch?v=L-dJ_yojMAM) [XDGPdd7ftzg](https://www.youtube.com/watch?v=XDGPdd7ftzg) |
-| shinee | 온유 | 11 | [NFuj6tHJPaI](https://www.youtube.com/watch?v=NFuj6tHJPaI) [L-dJ_yojMAM](https://www.youtube.com/watch?v=L-dJ_yojMAM) [XDGPdd7ftzg](https://www.youtube.com/watch?v=XDGPdd7ftzg) |
-| winner | 승훈 | 10 | [0JyNvw4Dn1k](https://www.youtube.com/watch?v=0JyNvw4Dn1k) [64fLQaCdxzE](https://www.youtube.com/watch?v=64fLQaCdxzE) [0zC6kjndCUE](https://www.youtube.com/watch?v=0zC6kjndCUE) |
-| winner | 진우 | 10 | [0JyNvw4Dn1k](https://www.youtube.com/watch?v=0JyNvw4Dn1k) [64fLQaCdxzE](https://www.youtube.com/watch?v=64fLQaCdxzE) [0zC6kjndCUE](https://www.youtube.com/watch?v=0zC6kjndCUE) |
-| winner | 승윤 | 10 | [0JyNvw4Dn1k](https://www.youtube.com/watch?v=0JyNvw4Dn1k) [64fLQaCdxzE](https://www.youtube.com/watch?v=64fLQaCdxzE) [0zC6kjndCUE](https://www.youtube.com/watch?v=0zC6kjndCUE) |
 | hearts2hearts | 애이나 | 9 | [PiJb8Qu-GkI](https://www.youtube.com/watch?v=PiJb8Qu-GkI) [NRkWCXMbhk4](https://www.youtube.com/watch?v=NRkWCXMbhk4) [yGlcsrnAXo8](https://www.youtube.com/watch?v=yGlcsrnAXo8) |
 | nct+aespa | 핸드리 | 9 | [G9d0nKGJDf0](https://www.youtube.com/watch?v=G9d0nKGJDf0) [wezT7oCWVic](https://www.youtube.com/watch?v=wezT7oCWVic) [PZ7BTVlqrHM](https://www.youtube.com/watch?v=PZ7BTVlqrHM) |
 | nct+aespa | 양양 | 9 | [G9d0nKGJDf0](https://www.youtube.com/watch?v=G9d0nKGJDf0) [wezT7oCWVic](https://www.youtube.com/watch?v=wezT7oCWVic) [PZ7BTVlqrHM](https://www.youtube.com/watch?v=PZ7BTVlqrHM) |
-| ikon | 김진환 | 9 | [qe35BMEhCgs](https://www.youtube.com/watch?v=qe35BMEhCgs) [XBiLN2JmY3E](https://www.youtube.com/watch?v=XBiLN2JmY3E) [J_-yNJ238Dc](https://www.youtube.com/watch?v=J_-yNJ238Dc) |
-| ikon | 송윤형 | 9 | [qe35BMEhCgs](https://www.youtube.com/watch?v=qe35BMEhCgs) [XBiLN2JmY3E](https://www.youtube.com/watch?v=XBiLN2JmY3E) [J_-yNJ238Dc](https://www.youtube.com/watch?v=J_-yNJ238Dc) |
-| ikon | 김동혁 | 9 | [qe35BMEhCgs](https://www.youtube.com/watch?v=qe35BMEhCgs) [XBiLN2JmY3E](https://www.youtube.com/watch?v=XBiLN2JmY3E) [J_-yNJ238Dc](https://www.youtube.com/watch?v=J_-yNJ238Dc) |
-| ikon | 정찬우 | 9 | [qe35BMEhCgs](https://www.youtube.com/watch?v=qe35BMEhCgs) [XBiLN2JmY3E](https://www.youtube.com/watch?v=XBiLN2JmY3E) [J_-yNJ238Dc](https://www.youtube.com/watch?v=J_-yNJ238Dc) |
-| pentagon | 여원 | 8 | [573605m67Bk](https://www.youtube.com/watch?v=573605m67Bk) [W6oTR1FvNDE](https://www.youtube.com/watch?v=W6oTR1FvNDE) [cf5aI6CyYeA](https://www.youtube.com/watch?v=cf5aI6CyYeA) |
-| pentagon | 후이 | 8 | [573605m67Bk](https://www.youtube.com/watch?v=573605m67Bk) [W6oTR1FvNDE](https://www.youtube.com/watch?v=W6oTR1FvNDE) [cf5aI6CyYeA](https://www.youtube.com/watch?v=cf5aI6CyYeA) |
-| pentagon | 홍석 | 8 | [573605m67Bk](https://www.youtube.com/watch?v=573605m67Bk) [W6oTR1FvNDE](https://www.youtube.com/watch?v=W6oTR1FvNDE) [cf5aI6CyYeA](https://www.youtube.com/watch?v=cf5aI6CyYeA) |
-| pentagon | 유토 | 8 | [573605m67Bk](https://www.youtube.com/watch?v=573605m67Bk) [W6oTR1FvNDE](https://www.youtube.com/watch?v=W6oTR1FvNDE) [cf5aI6CyYeA](https://www.youtube.com/watch?v=cf5aI6CyYeA) |
 | nct-u | 양양 | 8 | [6DQzQ7HS4Tg](https://www.youtube.com/watch?v=6DQzQ7HS4Tg) [VzVaunKaVEA](https://www.youtube.com/watch?v=VzVaunKaVEA) [o26JB_LNMu4](https://www.youtube.com/watch?v=o26JB_LNMu4) |
-| got-the-beat | 보아 | 7 | [tIuDiOWAybw](https://www.youtube.com/watch?v=tIuDiOWAybw) [yjEwJW7QsS8](https://www.youtube.com/watch?v=yjEwJW7QsS8) [OD8K6uZ0a2M](https://www.youtube.com/watch?v=OD8K6uZ0a2M) |
-| got-the-beat | 효연 | 7 | [tIuDiOWAybw](https://www.youtube.com/watch?v=tIuDiOWAybw) [yjEwJW7QsS8](https://www.youtube.com/watch?v=yjEwJW7QsS8) [OD8K6uZ0a2M](https://www.youtube.com/watch?v=OD8K6uZ0a2M) |
-| got-the-beat | 슬기 | 7 | [tIuDiOWAybw](https://www.youtube.com/watch?v=tIuDiOWAybw) [yjEwJW7QsS8](https://www.youtube.com/watch?v=yjEwJW7QsS8) [OD8K6uZ0a2M](https://www.youtube.com/watch?v=OD8K6uZ0a2M) |
-| got-the-beat | 웬디 | 7 | [tIuDiOWAybw](https://www.youtube.com/watch?v=tIuDiOWAybw) [yjEwJW7QsS8](https://www.youtube.com/watch?v=yjEwJW7QsS8) [OD8K6uZ0a2M](https://www.youtube.com/watch?v=OD8K6uZ0a2M) |
-| pentagon | 신원 | 7 | [573605m67Bk](https://www.youtube.com/watch?v=573605m67Bk) [W6oTR1FvNDE](https://www.youtube.com/watch?v=W6oTR1FvNDE) [cf5aI6CyYeA](https://www.youtube.com/watch?v=cf5aI6CyYeA) |
-| pentagon | 진호 | 7 | [573605m67Bk](https://www.youtube.com/watch?v=573605m67Bk) [W6oTR1FvNDE](https://www.youtube.com/watch?v=W6oTR1FvNDE) [cf5aI6CyYeA](https://www.youtube.com/watch?v=cf5aI6CyYeA) |
 | nct-u | 샤오쥔 | 7 | [6DQzQ7HS4Tg](https://www.youtube.com/watch?v=6DQzQ7HS4Tg) [VzVaunKaVEA](https://www.youtube.com/watch?v=VzVaunKaVEA) [o26JB_LNMu4](https://www.youtube.com/watch?v=o26JB_LNMu4) |
-| pentagon | 우석 | 6 | [573605m67Bk](https://www.youtube.com/watch?v=573605m67Bk) [W6oTR1FvNDE](https://www.youtube.com/watch?v=W6oTR1FvNDE) [wZu4UHWaGAc](https://www.youtube.com/watch?v=wZu4UHWaGAc) |
 | itzy | SGF | 6 | [DkAi2WMT-4I](https://www.youtube.com/watch?v=DkAi2WMT-4I) |
 | nct-u | 루카스 | 6 | [EJypgQpXIWM](https://www.youtube.com/watch?v=EJypgQpXIWM) [Pb9HjwuWaog](https://www.youtube.com/watch?v=Pb9HjwuWaog) [xZy8GTMvEAA](https://www.youtube.com/watch?v=xZy8GTMvEAA) |
-| ikon | BOBBY | 6 | [qe35BMEhCgs](https://www.youtube.com/watch?v=qe35BMEhCgs) [XBiLN2JmY3E](https://www.youtube.com/watch?v=XBiLN2JmY3E) [J_-yNJ238Dc](https://www.youtube.com/watch?v=J_-yNJ238Dc) |
-| ikon | 구준회 | 6 | [QmcgUiHqNoE](https://www.youtube.com/watch?v=QmcgUiHqNoE) [0r-imYrMWJg](https://www.youtube.com/watch?v=0r-imYrMWJg) [RqjeSUzvbME](https://www.youtube.com/watch?v=RqjeSUzvbME) |
 | riize | 엔톤 | 5 | [Mfc4NrtJEjw](https://www.youtube.com/watch?v=Mfc4NrtJEjw) [uYHi9UnGQ_g](https://www.youtube.com/watch?v=uYHi9UnGQ_g) [qc-qlxbBE8I](https://www.youtube.com/watch?v=qc-qlxbBE8I) |
 | nmixx | 베이 | 5 | [nk5HKeHiNiE](https://www.youtube.com/watch?v=nk5HKeHiNiE) [zYe55wiJf68](https://www.youtube.com/watch?v=zYe55wiJf68) [f6VAenkPuIA](https://www.youtube.com/watch?v=f6VAenkPuIA) |
-| girls-generation | 윤아 | 5 | [0ZhhU4nmUew](https://www.youtube.com/watch?v=0ZhhU4nmUew) [9Rdil1WqkaY](https://www.youtube.com/watch?v=9Rdil1WqkaY) [rNb5odgTYrA](https://www.youtube.com/watch?v=rNb5odgTYrA) |
-| girls-generation | 서현 | 5 | [0ZhhU4nmUew](https://www.youtube.com/watch?v=0ZhhU4nmUew) [9Rdil1WqkaY](https://www.youtube.com/watch?v=9Rdil1WqkaY) [rNb5odgTYrA](https://www.youtube.com/watch?v=rNb5odgTYrA) |
-| girls-generation | 티파니 | 5 | [0ZhhU4nmUew](https://www.youtube.com/watch?v=0ZhhU4nmUew) [9Rdil1WqkaY](https://www.youtube.com/watch?v=9Rdil1WqkaY) [rNb5odgTYrA](https://www.youtube.com/watch?v=rNb5odgTYrA) |
-| girls-generation | 써니 | 5 | [0ZhhU4nmUew](https://www.youtube.com/watch?v=0ZhhU4nmUew) [9Rdil1WqkaY](https://www.youtube.com/watch?v=9Rdil1WqkaY) [rNb5odgTYrA](https://www.youtube.com/watch?v=rNb5odgTYrA) |
-| girls-generation | 수영 | 5 | [0ZhhU4nmUew](https://www.youtube.com/watch?v=0ZhhU4nmUew) [9Rdil1WqkaY](https://www.youtube.com/watch?v=9Rdil1WqkaY) [rNb5odgTYrA](https://www.youtube.com/watch?v=rNb5odgTYrA) |
-| girls-generation | 효연 | 5 | [0ZhhU4nmUew](https://www.youtube.com/watch?v=0ZhhU4nmUew) [9Rdil1WqkaY](https://www.youtube.com/watch?v=9Rdil1WqkaY) [rNb5odgTYrA](https://www.youtube.com/watch?v=rNb5odgTYrA) |
-| pentagon | 키노 | 5 | [573605m67Bk](https://www.youtube.com/watch?v=573605m67Bk) [W6oTR1FvNDE](https://www.youtube.com/watch?v=W6oTR1FvNDE) [wZu4UHWaGAc](https://www.youtube.com/watch?v=wZu4UHWaGAc) |
 | zerobaseone | 김태리 | 4 | [cgRyS3ZlL9s](https://www.youtube.com/watch?v=cgRyS3ZlL9s) [Tr4qpRKj7OY](https://www.youtube.com/watch?v=Tr4qpRKj7OY) [EjfsalnHQZo](https://www.youtube.com/watch?v=EjfsalnHQZo) |
 | bss | 이영지 | 4 | [N1Lo8MMjGho](https://www.youtube.com/watch?v=N1Lo8MMjGho) [nSiUjw5Om24](https://www.youtube.com/watch?v=nSiUjw5Om24) [-YAbFajfNB4](https://www.youtube.com/watch?v=-YAbFajfNB4) |
-| wjsn-chocome | 루다 | 4 | [uHoM9hafJ30](https://www.youtube.com/watch?v=uHoM9hafJ30) [fcx7Uj7Oxfg](https://www.youtube.com/watch?v=fcx7Uj7Oxfg) [0ixWjX1q7dI](https://www.youtube.com/watch?v=0ixWjX1q7dI) |
-| wjsn-chocome | 여름 | 4 | [uHoM9hafJ30](https://www.youtube.com/watch?v=uHoM9hafJ30) [fcx7Uj7Oxfg](https://www.youtube.com/watch?v=fcx7Uj7Oxfg) [0ixWjX1q7dI](https://www.youtube.com/watch?v=0ixWjX1q7dI) |
-| wjsn-chocome | 수빈 | 4 | [uHoM9hafJ30](https://www.youtube.com/watch?v=uHoM9hafJ30) [fcx7Uj7Oxfg](https://www.youtube.com/watch?v=fcx7Uj7Oxfg) [0ixWjX1q7dI](https://www.youtube.com/watch?v=0ixWjX1q7dI) |
-| girls-generation | 제시카 | 4 | [9Rdil1WqkaY](https://www.youtube.com/watch?v=9Rdil1WqkaY) [rNb5odgTYrA](https://www.youtube.com/watch?v=rNb5odgTYrA) [oaRAmZfLNkM](https://www.youtube.com/watch?v=oaRAmZfLNkM) |
+| x1 | 김요힌 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
 | hearts2hearts | 카르맨 | 3 | [IvaxAKJqrKI](https://www.youtube.com/watch?v=IvaxAKJqrKI) [TOBcGQJuKq0](https://www.youtube.com/watch?v=TOBcGQJuKq0) [Z_2BUyr6Uac](https://www.youtube.com/watch?v=Z_2BUyr6Uac) |
-| loona | 올리비아 혜 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| loona | 최리 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| loona | 김립 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| loona | 희진 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| loona | 현진 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| loona | 하슬 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| loona | 비비 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| loona | 이브 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| loona | 진솔 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| loona | 고원 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| loona | 여진 | 3 | [Zy6Kmn35ZYg](https://www.youtube.com/watch?v=Zy6Kmn35ZYg) [8scdzgJJ_Tg](https://www.youtube.com/watch?v=8scdzgJJ_Tg) [ZKic79BKwE4](https://www.youtube.com/watch?v=ZKic79BKwE4) |
-| shinee | 종현 | 3 | [NFuj6tHJPaI](https://www.youtube.com/watch?v=NFuj6tHJPaI) [L-dJ_yojMAM](https://www.youtube.com/watch?v=L-dJ_yojMAM) [XDGPdd7ftzg](https://www.youtube.com/watch?v=XDGPdd7ftzg) |
 | 2pm | 준호 | 3 | [ReSv7Unhx50](https://www.youtube.com/watch?v=ReSv7Unhx50) [rbPF1O2WPVQ](https://www.youtube.com/watch?v=rbPF1O2WPVQ) [2QQYJJ6s7fI](https://www.youtube.com/watch?v=2QQYJJ6s7fI) |
 | 2pm | 우영 | 3 | [ReSv7Unhx50](https://www.youtube.com/watch?v=ReSv7Unhx50) [rbPF1O2WPVQ](https://www.youtube.com/watch?v=rbPF1O2WPVQ) [2QQYJJ6s7fI](https://www.youtube.com/watch?v=2QQYJJ6s7fI) |
 | 2pm | 택연 | 3 | [ReSv7Unhx50](https://www.youtube.com/watch?v=ReSv7Unhx50) [rbPF1O2WPVQ](https://www.youtube.com/watch?v=rbPF1O2WPVQ) [2QQYJJ6s7fI](https://www.youtube.com/watch?v=2QQYJJ6s7fI) |
@@ -141,13 +82,10 @@
 | 4minute | 남지현 | 3 | [eNVJfN036cY](https://www.youtube.com/watch?v=eNVJfN036cY) [S9U2l2-_wrM](https://www.youtube.com/watch?v=S9U2l2-_wrM) [yakBdYpidPE](https://www.youtube.com/watch?v=yakBdYpidPE) |
 | blackpink | Selena Gomez | 3 | [JJpBzaPYz80](https://www.youtube.com/watch?v=JJpBzaPYz80) [2gzgt8Ciaa8](https://www.youtube.com/watch?v=2gzgt8Ciaa8) [YTzYpZQlAcE](https://www.youtube.com/watch?v=YTzYpZQlAcE) |
 | blackpink | 리아 | 3 | [JJpBzaPYz80](https://www.youtube.com/watch?v=JJpBzaPYz80) [2gzgt8Ciaa8](https://www.youtube.com/watch?v=2gzgt8Ciaa8) [YTzYpZQlAcE](https://www.youtube.com/watch?v=YTzYpZQlAcE) |
-| oh-my-girl+astro | 비니 | 3 | [-6CHLQ68-Hk](https://www.youtube.com/watch?v=-6CHLQ68-Hk) [uoLDd6vYFWE](https://www.youtube.com/watch?v=uoLDd6vYFWE) [F3TRxkc47lM](https://www.youtube.com/watch?v=F3TRxkc47lM) |
 | oh-my-girl+astro | 차은우 | 3 | [-6CHLQ68-Hk](https://www.youtube.com/watch?v=-6CHLQ68-Hk) [uoLDd6vYFWE](https://www.youtube.com/watch?v=uoLDd6vYFWE) [F3TRxkc47lM](https://www.youtube.com/watch?v=F3TRxkc47lM) |
 | oh-my-girl+astro | 라키 | 3 | [-6CHLQ68-Hk](https://www.youtube.com/watch?v=-6CHLQ68-Hk) [uoLDd6vYFWE](https://www.youtube.com/watch?v=uoLDd6vYFWE) [F3TRxkc47lM](https://www.youtube.com/watch?v=F3TRxkc47lM) |
 | oh-my-girl+astro | 진진 | 3 | [-6CHLQ68-Hk](https://www.youtube.com/watch?v=-6CHLQ68-Hk) [uoLDd6vYFWE](https://www.youtube.com/watch?v=uoLDd6vYFWE) [F3TRxkc47lM](https://www.youtube.com/watch?v=F3TRxkc47lM) |
 | oh-my-girl+astro | MJ | 3 | [-6CHLQ68-Hk](https://www.youtube.com/watch?v=-6CHLQ68-Hk) [uoLDd6vYFWE](https://www.youtube.com/watch?v=uoLDd6vYFWE) [F3TRxkc47lM](https://www.youtube.com/watch?v=F3TRxkc47lM) |
-| pentagon | 옌안 | 3 | [cf5aI6CyYeA](https://www.youtube.com/watch?v=cf5aI6CyYeA) [-U5lgYhHRVQ](https://www.youtube.com/watch?v=-U5lgYhHRVQ) [DkKseuICvXw](https://www.youtube.com/watch?v=DkKseuICvXw) |
-| ikon | 바비 | 3 | [3FCMyqqpiDY](https://www.youtube.com/watch?v=3FCMyqqpiDY) [VgJGQIyPGqQ](https://www.youtube.com/watch?v=VgJGQIyPGqQ) [I8CrLKGWso8](https://www.youtube.com/watch?v=I8CrLKGWso8) |
 | yeji+giselle+julie | YEZI | 2 | [lw3GazwbfSg](https://www.youtube.com/watch?v=lw3GazwbfSg) [wJmbLz-YOqo](https://www.youtube.com/watch?v=wJmbLz-YOqo) |
 | seulgi+karina+kai+jeno | 슬기 × KARINA × 카이 × JENO | 2 | [s3hkXSv17l0](https://www.youtube.com/watch?v=s3hkXSv17l0) |
 | trouble-maker | 장현승 | 1 | [wOZB1RwrFrI](https://www.youtube.com/watch?v=wOZB1RwrFrI) |
@@ -160,67 +98,16 @@
 | 아티스트 ID | 이름 | 파트 수 | 예시 |
 |---|---|---:|---|
 | duckwrth | WE DEM BOYZ | 18 | [MXFUF36ncYg](https://www.youtube.com/watch?v=MXFUF36ncYg) [gobngvj3nfM](https://www.youtube.com/watch?v=gobngvj3nfM) |
-| kard | 비엠 | 15 | [Mf4t7Wp1ZTc](https://www.youtube.com/watch?v=Mf4t7Wp1ZTc) [2RIF1t8lVo4](https://www.youtube.com/watch?v=2RIF1t8lVo4) [VLw_AAvow3I](https://www.youtube.com/watch?v=VLw_AAvow3I) |
-| kard | 제이셉 | 15 | [Mf4t7Wp1ZTc](https://www.youtube.com/watch?v=Mf4t7Wp1ZTc) [2RIF1t8lVo4](https://www.youtube.com/watch?v=2RIF1t8lVo4) [VLw_AAvow3I](https://www.youtube.com/watch?v=VLw_AAvow3I) |
-| everglow | 미아 | 13 | [DYxgJGkp6iM](https://www.youtube.com/watch?v=DYxgJGkp6iM) [CvW1ewd8N8k](https://www.youtube.com/watch?v=CvW1ewd8N8k) [hbTmD8h8PzY](https://www.youtube.com/watch?v=hbTmD8h8PzY) |
-| everglow | 이런 | 13 | [DYxgJGkp6iM](https://www.youtube.com/watch?v=DYxgJGkp6iM) [CvW1ewd8N8k](https://www.youtube.com/watch?v=CvW1ewd8N8k) [hbTmD8h8PzY](https://www.youtube.com/watch?v=hbTmD8h8PzY) |
-| everglow | 시현 | 13 | [DYxgJGkp6iM](https://www.youtube.com/watch?v=DYxgJGkp6iM) [CvW1ewd8N8k](https://www.youtube.com/watch?v=CvW1ewd8N8k) [hbTmD8h8PzY](https://www.youtube.com/watch?v=hbTmD8h8PzY) |
-| everglow | 이유 | 13 | [DYxgJGkp6iM](https://www.youtube.com/watch?v=DYxgJGkp6iM) [CvW1ewd8N8k](https://www.youtube.com/watch?v=CvW1ewd8N8k) [hbTmD8h8PzY](https://www.youtube.com/watch?v=hbTmD8h8PzY) |
-| everglow | 아샤 | 13 | [DYxgJGkp6iM](https://www.youtube.com/watch?v=DYxgJGkp6iM) [CvW1ewd8N8k](https://www.youtube.com/watch?v=CvW1ewd8N8k) [hbTmD8h8PzY](https://www.youtube.com/watch?v=hbTmD8h8PzY) |
-| everglow | 온다 | 13 | [DYxgJGkp6iM](https://www.youtube.com/watch?v=DYxgJGkp6iM) [CvW1ewd8N8k](https://www.youtube.com/watch?v=CvW1ewd8N8k) [hbTmD8h8PzY](https://www.youtube.com/watch?v=hbTmD8h8PzY) |
-| produce101-sixc | 김현빈 | 11 | [6uRkswLGzGA](https://www.youtube.com/watch?v=6uRkswLGzGA) [HfS00v7tOkI](https://www.youtube.com/watch?v=HfS00v7tOkI) [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) |
-| produce101-sixc | 김국헌 | 11 | [6uRkswLGzGA](https://www.youtube.com/watch?v=6uRkswLGzGA) [HfS00v7tOkI](https://www.youtube.com/watch?v=HfS00v7tOkI) [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) |
-| produce101-sixc | 이한결 | 11 | [6uRkswLGzGA](https://www.youtube.com/watch?v=6uRkswLGzGA) [HfS00v7tOkI](https://www.youtube.com/watch?v=HfS00v7tOkI) [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) |
-| produce101-sixc | 이진혁 | 11 | [6uRkswLGzGA](https://www.youtube.com/watch?v=6uRkswLGzGA) [HfS00v7tOkI](https://www.youtube.com/watch?v=HfS00v7tOkI) [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) |
-| produce101-sixc | 조승연 | 11 | [6uRkswLGzGA](https://www.youtube.com/watch?v=6uRkswLGzGA) [HfS00v7tOkI](https://www.youtube.com/watch?v=HfS00v7tOkI) [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) |
-| produce101-sixc | 최병찬 | 11 | [6uRkswLGzGA](https://www.youtube.com/watch?v=6uRkswLGzGA) [HfS00v7tOkI](https://www.youtube.com/watch?v=HfS00v7tOkI) [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) |
-| kard | 지우 | 10 | [gwR1QC1TDRs](https://www.youtube.com/watch?v=gwR1QC1TDRs) [OTudkZgM9OE](https://www.youtube.com/watch?v=OTudkZgM9OE) [3YPvQ2CEwuE](https://www.youtube.com/watch?v=3YPvQ2CEwuE) |
-| kard | 소민 | 10 | [gwR1QC1TDRs](https://www.youtube.com/watch?v=gwR1QC1TDRs) [OTudkZgM9OE](https://www.youtube.com/watch?v=OTudkZgM9OE) [3YPvQ2CEwuE](https://www.youtube.com/watch?v=3YPvQ2CEwuE) |
-| brave-girls | 유정 | 9 | [qjcl7gjG8Lc](https://www.youtube.com/watch?v=qjcl7gjG8Lc) [ezfIAg4sbJ4](https://www.youtube.com/watch?v=ezfIAg4sbJ4) [e3IMKLLyIyo](https://www.youtube.com/watch?v=e3IMKLLyIyo) |
-| brave-girls | 민영 | 9 | [qjcl7gjG8Lc](https://www.youtube.com/watch?v=qjcl7gjG8Lc) [ezfIAg4sbJ4](https://www.youtube.com/watch?v=ezfIAg4sbJ4) [e3IMKLLyIyo](https://www.youtube.com/watch?v=e3IMKLLyIyo) |
-| brave-girls | 은지 | 9 | [qjcl7gjG8Lc](https://www.youtube.com/watch?v=qjcl7gjG8Lc) [ezfIAg4sbJ4](https://www.youtube.com/watch?v=ezfIAg4sbJ4) [e3IMKLLyIyo](https://www.youtube.com/watch?v=e3IMKLLyIyo) |
-| brave-girls | 유나 | 9 | [qjcl7gjG8Lc](https://www.youtube.com/watch?v=qjcl7gjG8Lc) [ezfIAg4sbJ4](https://www.youtube.com/watch?v=ezfIAg4sbJ4) [e3IMKLLyIyo](https://www.youtube.com/watch?v=e3IMKLLyIyo) |
-| apink | 보미 | 9 | [m786xg2DNlU](https://www.youtube.com/watch?v=m786xg2DNlU) [YaD4iPxPEBg](https://www.youtube.com/watch?v=YaD4iPxPEBg) [kCc6AclLLco](https://www.youtube.com/watch?v=kCc6AclLLco) |
-| apink | 은지 | 9 | [m786xg2DNlU](https://www.youtube.com/watch?v=m786xg2DNlU) [YaD4iPxPEBg](https://www.youtube.com/watch?v=YaD4iPxPEBg) [kCc6AclLLco](https://www.youtube.com/watch?v=kCc6AclLLco) |
-| apink | 하영 | 9 | [m786xg2DNlU](https://www.youtube.com/watch?v=m786xg2DNlU) [YaD4iPxPEBg](https://www.youtube.com/watch?v=YaD4iPxPEBg) [kCc6AclLLco](https://www.youtube.com/watch?v=kCc6AclLLco) |
-| apink | 초롱 | 9 | [m786xg2DNlU](https://www.youtube.com/watch?v=m786xg2DNlU) [YaD4iPxPEBg](https://www.youtube.com/watch?v=YaD4iPxPEBg) [kCc6AclLLco](https://www.youtube.com/watch?v=kCc6AclLLco) |
-| apink | 남주 | 9 | [m786xg2DNlU](https://www.youtube.com/watch?v=m786xg2DNlU) [YaD4iPxPEBg](https://www.youtube.com/watch?v=YaD4iPxPEBg) [kCc6AclLLco](https://www.youtube.com/watch?v=kCc6AclLLco) |
-| apink | 나은 | 8 | [YaD4iPxPEBg](https://www.youtube.com/watch?v=YaD4iPxPEBg) [kCc6AclLLco](https://www.youtube.com/watch?v=kCc6AclLLco) [UzJE8gJZUbY](https://www.youtube.com/watch?v=UzJE8gJZUbY) |
-| kard | 전소민 | 7 | [rfAr_rdJiYE](https://www.youtube.com/watch?v=rfAr_rdJiYE) [Y22yoreGEoQ](https://www.youtube.com/watch?v=Y22yoreGEoQ) [Mf4t7Wp1ZTc](https://www.youtube.com/watch?v=Mf4t7Wp1ZTc) |
-| kard | 전지우 | 7 | [rfAr_rdJiYE](https://www.youtube.com/watch?v=rfAr_rdJiYE) [Y22yoreGEoQ](https://www.youtube.com/watch?v=Y22yoreGEoQ) [Mf4t7Wp1ZTc](https://www.youtube.com/watch?v=Mf4t7Wp1ZTc) |
-| plave | 예준 | 7 | [9_649TzO84M](https://www.youtube.com/watch?v=9_649TzO84M) [xx87hBwMsB8](https://www.youtube.com/watch?v=xx87hBwMsB8) [Fm3xfM4W_EU](https://www.youtube.com/watch?v=Fm3xfM4W_EU) |
-| plave | 노아 | 7 | [9_649TzO84M](https://www.youtube.com/watch?v=9_649TzO84M) [xx87hBwMsB8](https://www.youtube.com/watch?v=xx87hBwMsB8) [Fm3xfM4W_EU](https://www.youtube.com/watch?v=Fm3xfM4W_EU) |
-| plave | 밤비 | 7 | [9_649TzO84M](https://www.youtube.com/watch?v=9_649TzO84M) [xx87hBwMsB8](https://www.youtube.com/watch?v=xx87hBwMsB8) [Fm3xfM4W_EU](https://www.youtube.com/watch?v=Fm3xfM4W_EU) |
-| plave | 은호 | 7 | [9_649TzO84M](https://www.youtube.com/watch?v=9_649TzO84M) [xx87hBwMsB8](https://www.youtube.com/watch?v=xx87hBwMsB8) [Fm3xfM4W_EU](https://www.youtube.com/watch?v=Fm3xfM4W_EU) |
-| plave | 하민 | 7 | [9_649TzO84M](https://www.youtube.com/watch?v=9_649TzO84M) [xx87hBwMsB8](https://www.youtube.com/watch?v=xx87hBwMsB8) [Fm3xfM4W_EU](https://www.youtube.com/watch?v=Fm3xfM4W_EU) |
 | boys-planet-say-yes | 김지웅 | 7 | [rNzQofP86HE](https://www.youtube.com/watch?v=rNzQofP86HE) [Gu4ruqCRH80](https://www.youtube.com/watch?v=Gu4ruqCRH80) [tAAlbn24U1I](https://www.youtube.com/watch?v=tAAlbn24U1I) |
 | boys-planet-say-yes | 성한빈 | 7 | [rNzQofP86HE](https://www.youtube.com/watch?v=rNzQofP86HE) [Gu4ruqCRH80](https://www.youtube.com/watch?v=Gu4ruqCRH80) [tAAlbn24U1I](https://www.youtube.com/watch?v=tAAlbn24U1I) |
 | boys-planet-say-yes | 한유진 | 7 | [rNzQofP86HE](https://www.youtube.com/watch?v=rNzQofP86HE) [Gu4ruqCRH80](https://www.youtube.com/watch?v=Gu4ruqCRH80) [tAAlbn24U1I](https://www.youtube.com/watch?v=tAAlbn24U1I) |
 | boys-planet-say-yes | 유승언 | 7 | [rNzQofP86HE](https://www.youtube.com/watch?v=rNzQofP86HE) [Gu4ruqCRH80](https://www.youtube.com/watch?v=Gu4ruqCRH80) [tAAlbn24U1I](https://www.youtube.com/watch?v=tAAlbn24U1I) |
 | boys-planet-say-yes | 석매튜 | 7 | [rNzQofP86HE](https://www.youtube.com/watch?v=rNzQofP86HE) [Gu4ruqCRH80](https://www.youtube.com/watch?v=Gu4ruqCRH80) [tAAlbn24U1I](https://www.youtube.com/watch?v=tAAlbn24U1I) |
-| mcnd | 캐슬제이 | 7 | [L3mA8-9wzkA](https://www.youtube.com/watch?v=L3mA8-9wzkA) [fQUtw7HcIOE](https://www.youtube.com/watch?v=fQUtw7HcIOE) [e0guklUwPRE](https://www.youtube.com/watch?v=e0guklUwPRE) |
-| mcnd | 빅 | 7 | [L3mA8-9wzkA](https://www.youtube.com/watch?v=L3mA8-9wzkA) [fQUtw7HcIOE](https://www.youtube.com/watch?v=fQUtw7HcIOE) [e0guklUwPRE](https://www.youtube.com/watch?v=e0guklUwPRE) |
-| mcnd | 민재 | 7 | [L3mA8-9wzkA](https://www.youtube.com/watch?v=L3mA8-9wzkA) [fQUtw7HcIOE](https://www.youtube.com/watch?v=fQUtw7HcIOE) [e0guklUwPRE](https://www.youtube.com/watch?v=e0guklUwPRE) |
-| mcnd | 휘준 | 7 | [L3mA8-9wzkA](https://www.youtube.com/watch?v=L3mA8-9wzkA) [fQUtw7HcIOE](https://www.youtube.com/watch?v=fQUtw7HcIOE) [e0guklUwPRE](https://www.youtube.com/watch?v=e0guklUwPRE) |
-| mcnd | 윈 | 7 | [L3mA8-9wzkA](https://www.youtube.com/watch?v=L3mA8-9wzkA) [fQUtw7HcIOE](https://www.youtube.com/watch?v=fQUtw7HcIOE) [e0guklUwPRE](https://www.youtube.com/watch?v=e0guklUwPRE) |
-| billlie | 수현 | 5 | [0UHbbaVyp5c](https://www.youtube.com/watch?v=0UHbbaVyp5c) [td-VmxRzOZc](https://www.youtube.com/watch?v=td-VmxRzOZc) [KItA-xpQjPw](https://www.youtube.com/watch?v=KItA-xpQjPw) |
-| billlie | 션 | 5 | [0UHbbaVyp5c](https://www.youtube.com/watch?v=0UHbbaVyp5c) [td-VmxRzOZc](https://www.youtube.com/watch?v=td-VmxRzOZc) [KItA-xpQjPw](https://www.youtube.com/watch?v=KItA-xpQjPw) |
-| billlie | 하루나 | 5 | [0UHbbaVyp5c](https://www.youtube.com/watch?v=0UHbbaVyp5c) [td-VmxRzOZc](https://www.youtube.com/watch?v=td-VmxRzOZc) [KItA-xpQjPw](https://www.youtube.com/watch?v=KItA-xpQjPw) |
-| billlie | 츠키 | 5 | [0UHbbaVyp5c](https://www.youtube.com/watch?v=0UHbbaVyp5c) [td-VmxRzOZc](https://www.youtube.com/watch?v=td-VmxRzOZc) [KItA-xpQjPw](https://www.youtube.com/watch?v=KItA-xpQjPw) |
-| billlie | 하람 | 5 | [0UHbbaVyp5c](https://www.youtube.com/watch?v=0UHbbaVyp5c) [td-VmxRzOZc](https://www.youtube.com/watch?v=td-VmxRzOZc) [KItA-xpQjPw](https://www.youtube.com/watch?v=KItA-xpQjPw) |
-| billlie | 문수아 | 5 | [0UHbbaVyp5c](https://www.youtube.com/watch?v=0UHbbaVyp5c) [td-VmxRzOZc](https://www.youtube.com/watch?v=td-VmxRzOZc) [KItA-xpQjPw](https://www.youtube.com/watch?v=KItA-xpQjPw) |
-| billlie | 시윤 | 5 | [0UHbbaVyp5c](https://www.youtube.com/watch?v=0UHbbaVyp5c) [td-VmxRzOZc](https://www.youtube.com/watch?v=td-VmxRzOZc) [KItA-xpQjPw](https://www.youtube.com/watch?v=KItA-xpQjPw) |
 | girlset | 렉시 | 5 | [a8tKChawcDg](https://www.youtube.com/watch?v=a8tKChawcDg) [EvC6mU9ERF0](https://www.youtube.com/watch?v=EvC6mU9ERF0) [PcRLd75WPjw](https://www.youtube.com/watch?v=PcRLd75WPjw) |
 | girlset | 카밀라 | 5 | [a8tKChawcDg](https://www.youtube.com/watch?v=a8tKChawcDg) [EvC6mU9ERF0](https://www.youtube.com/watch?v=EvC6mU9ERF0) [PcRLd75WPjw](https://www.youtube.com/watch?v=PcRLd75WPjw) |
 | girlset | 켄달 | 5 | [a8tKChawcDg](https://www.youtube.com/watch?v=a8tKChawcDg) [EvC6mU9ERF0](https://www.youtube.com/watch?v=EvC6mU9ERF0) [PcRLd75WPjw](https://www.youtube.com/watch?v=PcRLd75WPjw) |
 | girlset | 사바나 | 5 | [a8tKChawcDg](https://www.youtube.com/watch?v=a8tKChawcDg) [EvC6mU9ERF0](https://www.youtube.com/watch?v=EvC6mU9ERF0) [PcRLd75WPjw](https://www.youtube.com/watch?v=PcRLd75WPjw) |
 | psy | SUGA | 5 | [YlWmAOpj6vw](https://www.youtube.com/watch?v=YlWmAOpj6vw) [K2VR9fpE2YI](https://www.youtube.com/watch?v=K2VR9fpE2YI) [-jYejv8sG9s](https://www.youtube.com/watch?v=-jYejv8sG9s) |
-| produce101-gotcha | 김우석 | 5 | [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) [aQ_sY9lzo3I](https://www.youtube.com/watch?v=aQ_sY9lzo3I) [uh8W5LHHSKc](https://www.youtube.com/watch?v=uh8W5LHHSKc) |
-| produce101-gotcha | 김요한 | 5 | [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) [aQ_sY9lzo3I](https://www.youtube.com/watch?v=aQ_sY9lzo3I) [uh8W5LHHSKc](https://www.youtube.com/watch?v=uh8W5LHHSKc) |
-| produce101-gotcha | 한승우 | 5 | [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) [aQ_sY9lzo3I](https://www.youtube.com/watch?v=aQ_sY9lzo3I) [uh8W5LHHSKc](https://www.youtube.com/watch?v=uh8W5LHHSKc) |
-| produce101-gotcha | 차준호 | 5 | [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) [aQ_sY9lzo3I](https://www.youtube.com/watch?v=aQ_sY9lzo3I) [uh8W5LHHSKc](https://www.youtube.com/watch?v=uh8W5LHHSKc) |
-| produce101-gotcha | 이은상 | 5 | [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) [aQ_sY9lzo3I](https://www.youtube.com/watch?v=aQ_sY9lzo3I) [uh8W5LHHSKc](https://www.youtube.com/watch?v=uh8W5LHHSKc) |
-| produce101-gotcha | 황윤성 | 5 | [PD-fj2urD2Y](https://www.youtube.com/watch?v=PD-fj2urD2Y) [aQ_sY9lzo3I](https://www.youtube.com/watch?v=aQ_sY9lzo3I) [uh8W5LHHSKc](https://www.youtube.com/watch?v=uh8W5LHHSKc) |
 | swf-directors-war | 바다 | 4 | [0cHzZBTvdSk](https://www.youtube.com/watch?v=0cHzZBTvdSk) [rCidR3v3CEc](https://www.youtube.com/watch?v=rCidR3v3CEc) [_tdgQGCHVzU](https://www.youtube.com/watch?v=_tdgQGCHVzU) |
 | lngshot | 오율 | 4 | [9iRCAH3QBBs](https://www.youtube.com/watch?v=9iRCAH3QBBs) [qrU-uvdHJeQ](https://www.youtube.com/watch?v=qrU-uvdHJeQ) [dmhnFzs6Oo4](https://www.youtube.com/watch?v=dmhnFzs6Oo4) |
 | lngshot | 률 | 4 | [9iRCAH3QBBs](https://www.youtube.com/watch?v=9iRCAH3QBBs) [qrU-uvdHJeQ](https://www.youtube.com/watch?v=qrU-uvdHJeQ) [dmhnFzs6Oo4](https://www.youtube.com/watch?v=dmhnFzs6Oo4) |
@@ -253,31 +140,6 @@
 | f-x | 빅토리아 | 4 | [mPpjE3KVfas](https://www.youtube.com/watch?v=mPpjE3KVfas) [rOGm9Jpnzoc](https://www.youtube.com/watch?v=rOGm9Jpnzoc) [q_QIqdSFZvk](https://www.youtube.com/watch?v=q_QIqdSFZvk) |
 | f-x | 루나 | 4 | [mPpjE3KVfas](https://www.youtube.com/watch?v=mPpjE3KVfas) [rOGm9Jpnzoc](https://www.youtube.com/watch?v=rOGm9Jpnzoc) [q_QIqdSFZvk](https://www.youtube.com/watch?v=q_QIqdSFZvk) |
 | f-x | 엠버 | 4 | [mPpjE3KVfas](https://www.youtube.com/watch?v=mPpjE3KVfas) [rOGm9Jpnzoc](https://www.youtube.com/watch?v=rOGm9Jpnzoc) [q_QIqdSFZvk](https://www.youtube.com/watch?v=q_QIqdSFZvk) |
-| brave-girls | 하윤 | 4 | [LSjKdArW0bE](https://www.youtube.com/watch?v=LSjKdArW0bE) [P7vQy5y_lDM](https://www.youtube.com/watch?v=P7vQy5y_lDM) [-Q3ucEd2TRY](https://www.youtube.com/watch?v=-Q3ucEd2TRY) |
-| x1 | 김요힌 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| x1 | 김우석 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| x1 | 한승우 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| x1 | 조승연 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| x1 | 이한결 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| x1 | 이은상 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| x1 | 손동표 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| x1 | 차준호 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| x1 | 송형준 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| x1 | 강민희 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| x1 | 남도현 | 4 | [wI6i-d8fiR8](https://www.youtube.com/watch?v=wI6i-d8fiR8) [Q2EXTYGf5SA](https://www.youtube.com/watch?v=Q2EXTYGf5SA) [HTgzhTksqho](https://www.youtube.com/watch?v=HTgzhTksqho) |
-| produce101-crayons | 동표 | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
-| produce101-crayons | 형준 | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
-| produce101-crayons | 민희 | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
-| produce101-crayons | 원진 | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
-| produce101-crayons | 진우 | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
-| produce101-crayons | 정모 | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
-| momoland | 주이 | 4 | [gFdbsdrbv5I](https://www.youtube.com/watch?v=gFdbsdrbv5I) [IlE5ZsaPGo4](https://www.youtube.com/watch?v=IlE5ZsaPGo4) [PUMAJbJjr6k](https://www.youtube.com/watch?v=PUMAJbJjr6k) |
-| momoland | 연우 | 4 | [gFdbsdrbv5I](https://www.youtube.com/watch?v=gFdbsdrbv5I) [IlE5ZsaPGo4](https://www.youtube.com/watch?v=IlE5ZsaPGo4) [PUMAJbJjr6k](https://www.youtube.com/watch?v=PUMAJbJjr6k) |
-| momoland | 낸시 | 4 | [gFdbsdrbv5I](https://www.youtube.com/watch?v=gFdbsdrbv5I) [IlE5ZsaPGo4](https://www.youtube.com/watch?v=IlE5ZsaPGo4) [PUMAJbJjr6k](https://www.youtube.com/watch?v=PUMAJbJjr6k) |
-| momoland | 제인 | 4 | [gFdbsdrbv5I](https://www.youtube.com/watch?v=gFdbsdrbv5I) [IlE5ZsaPGo4](https://www.youtube.com/watch?v=IlE5ZsaPGo4) [PUMAJbJjr6k](https://www.youtube.com/watch?v=PUMAJbJjr6k) |
-| momoland | 아인 | 4 | [gFdbsdrbv5I](https://www.youtube.com/watch?v=gFdbsdrbv5I) [IlE5ZsaPGo4](https://www.youtube.com/watch?v=IlE5ZsaPGo4) [PUMAJbJjr6k](https://www.youtube.com/watch?v=PUMAJbJjr6k) |
-| momoland | 혜빈 | 4 | [gFdbsdrbv5I](https://www.youtube.com/watch?v=gFdbsdrbv5I) [IlE5ZsaPGo4](https://www.youtube.com/watch?v=IlE5ZsaPGo4) [PUMAJbJjr6k](https://www.youtube.com/watch?v=PUMAJbJjr6k) |
-| momoland | 나윤 | 4 | [gFdbsdrbv5I](https://www.youtube.com/watch?v=gFdbsdrbv5I) [IlE5ZsaPGo4](https://www.youtube.com/watch?v=IlE5ZsaPGo4) [PUMAJbJjr6k](https://www.youtube.com/watch?v=PUMAJbJjr6k) |
 | say-my-name | 히토미 | 3 | [cLAv800vKk0](https://www.youtube.com/watch?v=cLAv800vKk0) [bMLoo0mvVS4](https://www.youtube.com/watch?v=bMLoo0mvVS4) [ei-hhqpjUBY](https://www.youtube.com/watch?v=ei-hhqpjUBY) |
 | say-my-name | 메이 | 3 | [cLAv800vKk0](https://www.youtube.com/watch?v=cLAv800vKk0) [bMLoo0mvVS4](https://www.youtube.com/watch?v=bMLoo0mvVS4) [ei-hhqpjUBY](https://www.youtube.com/watch?v=ei-hhqpjUBY) |
 | say-my-name | 카니 | 3 | [cLAv800vKk0](https://www.youtube.com/watch?v=cLAv800vKk0) [bMLoo0mvVS4](https://www.youtube.com/watch?v=bMLoo0mvVS4) [ei-hhqpjUBY](https://www.youtube.com/watch?v=ei-hhqpjUBY) |
@@ -291,16 +153,6 @@
 | aoa | 혜정 | 3 | [IsACJ2RYAJE](https://www.youtube.com/watch?v=IsACJ2RYAJE) [uaWLBUly6-0](https://www.youtube.com/watch?v=uaWLBUly6-0) [v0Ix7JzV9Po](https://www.youtube.com/watch?v=v0Ix7JzV9Po) |
 | aoa | 찬미 | 3 | [IsACJ2RYAJE](https://www.youtube.com/watch?v=IsACJ2RYAJE) [uaWLBUly6-0](https://www.youtube.com/watch?v=uaWLBUly6-0) [v0Ix7JzV9Po](https://www.youtube.com/watch?v=v0Ix7JzV9Po) |
 | aoa | 설현 | 3 | [IsACJ2RYAJE](https://www.youtube.com/watch?v=IsACJ2RYAJE) [uaWLBUly6-0](https://www.youtube.com/watch?v=uaWLBUly6-0) [v0Ix7JzV9Po](https://www.youtube.com/watch?v=v0Ix7JzV9Po) |
-| treasure | 최현석 | 3 | [-tV9dJCSBic](https://www.youtube.com/watch?v=-tV9dJCSBic) [1brVZLDvtjM](https://www.youtube.com/watch?v=1brVZLDvtjM) [KBG7Z2hYWks](https://www.youtube.com/watch?v=KBG7Z2hYWks) |
-| treasure | 지훈 | 3 | [-tV9dJCSBic](https://www.youtube.com/watch?v=-tV9dJCSBic) [1brVZLDvtjM](https://www.youtube.com/watch?v=1brVZLDvtjM) [KBG7Z2hYWks](https://www.youtube.com/watch?v=KBG7Z2hYWks) |
-| treasure | 요시 | 3 | [-tV9dJCSBic](https://www.youtube.com/watch?v=-tV9dJCSBic) [1brVZLDvtjM](https://www.youtube.com/watch?v=1brVZLDvtjM) [KBG7Z2hYWks](https://www.youtube.com/watch?v=KBG7Z2hYWks) |
-| treasure | 준규 | 3 | [-tV9dJCSBic](https://www.youtube.com/watch?v=-tV9dJCSBic) [1brVZLDvtjM](https://www.youtube.com/watch?v=1brVZLDvtjM) [KBG7Z2hYWks](https://www.youtube.com/watch?v=KBG7Z2hYWks) |
-| treasure | 윤재혁 | 3 | [-tV9dJCSBic](https://www.youtube.com/watch?v=-tV9dJCSBic) [1brVZLDvtjM](https://www.youtube.com/watch?v=1brVZLDvtjM) [KBG7Z2hYWks](https://www.youtube.com/watch?v=KBG7Z2hYWks) |
-| treasure | 아사히 | 3 | [-tV9dJCSBic](https://www.youtube.com/watch?v=-tV9dJCSBic) [1brVZLDvtjM](https://www.youtube.com/watch?v=1brVZLDvtjM) [KBG7Z2hYWks](https://www.youtube.com/watch?v=KBG7Z2hYWks) |
-| treasure | 도영 | 3 | [-tV9dJCSBic](https://www.youtube.com/watch?v=-tV9dJCSBic) [1brVZLDvtjM](https://www.youtube.com/watch?v=1brVZLDvtjM) [KBG7Z2hYWks](https://www.youtube.com/watch?v=KBG7Z2hYWks) |
-| treasure | 하루토 | 3 | [-tV9dJCSBic](https://www.youtube.com/watch?v=-tV9dJCSBic) [1brVZLDvtjM](https://www.youtube.com/watch?v=1brVZLDvtjM) [KBG7Z2hYWks](https://www.youtube.com/watch?v=KBG7Z2hYWks) |
-| treasure | 박정우 | 3 | [-tV9dJCSBic](https://www.youtube.com/watch?v=-tV9dJCSBic) [1brVZLDvtjM](https://www.youtube.com/watch?v=1brVZLDvtjM) [KBG7Z2hYWks](https://www.youtube.com/watch?v=KBG7Z2hYWks) |
-| treasure | 소정환 | 3 | [-tV9dJCSBic](https://www.youtube.com/watch?v=-tV9dJCSBic) [1brVZLDvtjM](https://www.youtube.com/watch?v=1brVZLDvtjM) [KBG7Z2hYWks](https://www.youtube.com/watch?v=KBG7Z2hYWks) |
 | huntrix | 루미 | 3 | [tT3kBucvWD4](https://www.youtube.com/watch?v=tT3kBucvWD4) [b5iVHS0lHiQ](https://www.youtube.com/watch?v=b5iVHS0lHiQ) [jptWNCoISkU](https://www.youtube.com/watch?v=jptWNCoISkU) |
 | huntrix | 미라 | 3 | [tT3kBucvWD4](https://www.youtube.com/watch?v=tT3kBucvWD4) [b5iVHS0lHiQ](https://www.youtube.com/watch?v=b5iVHS0lHiQ) [jptWNCoISkU](https://www.youtube.com/watch?v=jptWNCoISkU) |
 | huntrix | 조이 | 3 | [tT3kBucvWD4](https://www.youtube.com/watch?v=tT3kBucvWD4) [b5iVHS0lHiQ](https://www.youtube.com/watch?v=b5iVHS0lHiQ) [jptWNCoISkU](https://www.youtube.com/watch?v=jptWNCoISkU) |
@@ -374,8 +226,6 @@
 | a2o-lite | 영 | 2 | [l62l66Ntl5I](https://www.youtube.com/watch?v=l62l66Ntl5I) [dVlMBGuPKcI](https://www.youtube.com/watch?v=dVlMBGuPKcI) |
 | a2o-lite | 오아 | 2 | [l62l66Ntl5I](https://www.youtube.com/watch?v=l62l66Ntl5I) [dVlMBGuPKcI](https://www.youtube.com/watch?v=dVlMBGuPKcI) |
 | a2o-lite | 히메키 | 2 | [l62l66Ntl5I](https://www.youtube.com/watch?v=l62l66Ntl5I) [dVlMBGuPKcI](https://www.youtube.com/watch?v=dVlMBGuPKcI) |
-| kard | J.Seph | 2 | [rfAr_rdJiYE](https://www.youtube.com/watch?v=rfAr_rdJiYE) [Y22yoreGEoQ](https://www.youtube.com/watch?v=Y22yoreGEoQ) |
-| kard | BM | 2 | [rfAr_rdJiYE](https://www.youtube.com/watch?v=rfAr_rdJiYE) [Y22yoreGEoQ](https://www.youtube.com/watch?v=Y22yoreGEoQ) |
 | alpha-drive-one | 건우 | 2 | [iJDcMMRdaU0](https://www.youtube.com/watch?v=iJDcMMRdaU0) [aB9A_8Yn6Tk](https://www.youtube.com/watch?v=aB9A_8Yn6Tk) |
 | alpha-drive-one | 리오 | 2 | [iJDcMMRdaU0](https://www.youtube.com/watch?v=iJDcMMRdaU0) [aB9A_8Yn6Tk](https://www.youtube.com/watch?v=aB9A_8Yn6Tk) |
 | alpha-drive-one | 상원 | 2 | [iJDcMMRdaU0](https://www.youtube.com/watch?v=iJDcMMRdaU0) [aB9A_8Yn6Tk](https://www.youtube.com/watch?v=aB9A_8Yn6Tk) |
@@ -504,11 +354,6 @@
 | artbeat-v | 가은 | 1 | [nXI-vCrarsw](https://www.youtube.com/watch?v=nXI-vCrarsw) |
 | artbeat-v | 유진 | 1 | [nXI-vCrarsw](https://www.youtube.com/watch?v=nXI-vCrarsw) |
 | artbeat-v | 하은 | 1 | [nXI-vCrarsw](https://www.youtube.com/watch?v=nXI-vCrarsw) |
-| treasure-t5 | 준규 | 1 | [L8KR4x07gsY](https://www.youtube.com/watch?v=L8KR4x07gsY) |
-| treasure-t5 | 지훈 | 1 | [L8KR4x07gsY](https://www.youtube.com/watch?v=L8KR4x07gsY) |
-| treasure-t5 | 윤재혁 | 1 | [L8KR4x07gsY](https://www.youtube.com/watch?v=L8KR4x07gsY) |
-| treasure-t5 | 소정환 | 1 | [L8KR4x07gsY](https://www.youtube.com/watch?v=L8KR4x07gsY) |
-| treasure-t5 | 도영 | 1 | [L8KR4x07gsY](https://www.youtube.com/watch?v=L8KR4x07gsY) |
 | kara | 강지영 | 1 | [DFVOz2FDH44](https://www.youtube.com/watch?v=DFVOz2FDH44) |
 | kara | 구하라 | 1 | [DFVOz2FDH44](https://www.youtube.com/watch?v=DFVOz2FDH44) |
 | kara | 니콜 | 1 | [DFVOz2FDH44](https://www.youtube.com/watch?v=DFVOz2FDH44) |
@@ -545,6 +390,4 @@
 | girls-on-top | 한혜리 | 1 | [SzJC9oTkTXI](https://www.youtube.com/watch?v=SzJC9oTkTXI) |
 | girls-on-top | 강시라 | 1 | [SzJC9oTkTXI](https://www.youtube.com/watch?v=SzJC9oTkTXI) |
 | girls-on-top | 윤채경 | 1 | [SzJC9oTkTXI](https://www.youtube.com/watch?v=SzJC9oTkTXI) |
-| momoland | 데이지 | 1 | [PhXb6jzXYRI](https://www.youtube.com/watch?v=PhXb6jzXYRI) |
-| momoland | 태하 | 1 | [PhXb6jzXYRI](https://www.youtube.com/watch?v=PhXb6jzXYRI) |
 

@@ -81,7 +81,7 @@ function peopleOfAct(actId) {
   return res;
 }
 function namesOf(p) {
-  return new Set([p.name, p.name_en, ...(p.former_names ?? []), p.real_name?.ko, p.real_name?.en].filter(Boolean).map(norm));
+  return new Set([p.name, p.name_en, ...(p.former_names ?? []), ...(p.aliases ?? []), p.real_name?.ko, p.real_name?.en].filter(Boolean).map(norm));
 }
 function activeAt(p, actIds, date) {
   const d = ym(date);
