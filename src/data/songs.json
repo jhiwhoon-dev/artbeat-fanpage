@@ -1,0 +1,68 @@
+{
+  "_comment": [
+    "신곡 커버 속도(Analytics 탭) 계산용 곡 목록. 원곡 발매일(KST)을 직접 적어 넣으세요.",
+    "artist: covered_group 태그의 아티스트 이름(하위 유닛은 'NCT 127'처럼 유닛 이름), title: 곡명, aliases: 제목/해시태그에 쓰일 수 있는 다른 표기.",
+    "영상 제목에 곡명(띄어쓰기 없는 해시태그 포함)이 있고 해당 아티스트 태그가 있으면 그 곡의 커버로 집계됨. 발매 14일 전보다 이른 영상은 다른 곡으로 보고 제외."
+  ],
+  "songs": [
+    {
+      "artist": "ATEEZ",
+      "title": "UP",
+      "release_date": "2026-11-13",
+      "aliases": []
+    },
+    {
+      "artist": "RESCENE",
+      "title": "백화요란",
+      "release_date": "2026-11-03",
+      "aliases": [
+        "Inside Out"
+      ]
+    },
+    {
+      "artist": "ILLIT",
+      "title": "체포하겠어",
+      "release_date": "2026-10-26",
+      "aliases": [
+        "You're Under Arrest",
+        "I Will Arrest You"
+      ]
+    },
+    {
+      "artist": "ALLDAY PROJECT",
+      "title": "TALK",
+      "release_date": "2026-09-21",
+      "aliases": []
+    },
+    {
+      "artist": "TUIDE",
+      "title": "SUN KISS",
+      "release_date": "2026-08-24",
+      "aliases": []
+    },
+    {
+      "artist": "TUIDE",
+      "title": "GRLS",
+      "release_date": "2026-08-24",
+      "aliases": []
+    },
+    {
+      "artist": "NCT 127",
+      "title": "Blingy",
+      "release_date": "2026-08-24",
+      "aliases": []
+    },
+    {
+      "artist": "ENHYPEN",
+      "title": "Bloody Paradise",
+      "release_date": "2026-08-21",
+      "aliases": []
+    },
+    {
+      "artist": "KiiiKiii",
+      "title": "Pop Off Pop Off",
+      "release_date": "2026-08-10",
+      "aliases": []
+    }
+  ]
+}

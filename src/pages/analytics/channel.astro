@@ -1,0 +1,9 @@
+---
+// Analytics › 채널 (내용은 다음 단계에서 추가)
+import AnalyticsShell from '../../components/AnalyticsShell.astro';
+import { kstDateString } from '../../lib/stats.mjs';
+const today = kstDateString();
+---
+<AnalyticsShell active="channel" today={today}>
+  <p class="an-note">채널 통계를 준비 중이에요.<br />구독자 추이와 100만 단위 돌파 시점, 일별 구독자·조회수 증가량, 월별 업로드 수</p>
+</AnalyticsShell>

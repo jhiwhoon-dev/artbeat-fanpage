@@ -1,0 +1,9 @@
+---
+// Analytics › Live (내용은 다음 단계에서 추가)
+import AnalyticsShell from '../../components/AnalyticsShell.astro';
+import { kstDateString } from '../../lib/stats.mjs';
+const today = kstDateString();
+---
+<AnalyticsShell active="live" today={today}>
+  <p class="an-note">Live 통계를 준비 중이에요.<br />연도별 라이브 횟수, 방송 길이, 라이브별 조회수·좋아요</p>
+</AnalyticsShell>

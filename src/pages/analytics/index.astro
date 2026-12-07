@@ -1,0 +1,281 @@
+---
+// Analytics › 통합: 인기 영상, 커버 아티스트 성별 비율, 아티스트별 평균 조회수, 신곡 커버 속도
+import fs from 'node:fs';
+import path from 'node:path';
+import AnalyticsShell from '../../components/AnalyticsShell.astro';
+import videos from '../../data/videos.json';
+import members from '../../data/members.json';
+import groupGender from '../../data/group_gender.json';
+import songs from '../../data/songs.json';
+import { buildAnalyticsData, buildCoverSpeed } from '../../lib/analytics.mjs';
+import { kstDateString } from '../../lib/stats.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const today = kstDateString();
+const hasPhoto = (f: string) => fs.existsSync(path.join(process.cwd(), 'public', 'photos', f));
+const built = buildAnalyticsData(videos, members, groupGender, hasPhoto);
+const firstDate = built.videos.reduce((m, v) => (v[2] && v[2] < m ? v[2] : m), today);
+const data = {
+  videos: built.videos,
+  artists: built.artists,
+  artistGender: built.artistGender,
+  speed: buildCoverSpeed(videos, songs.songs),
+  today,
+  firstDate,
+  base,
+};
+// </script> 같은 문자열이 제목에 들어가도 안전하도록 '<'를 이스케이프
+const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<AnalyticsShell active="overview" today={today} filter={{ firstDate, period: 'all', types: ['all', 'v', 's'], metric: true }}>
+  <!-- 인기 영상 -->
+  <section class="an-section">
+    <div class="sec-head"><h2>인기 영상 TOP 3</h2></div>
+    <p class="section-desc">업로드일 기준으로 해당 기간에 올라온 영상 중 순위를 매겨요. 필터 바의 종류·지표를 따라요.</p>
+
+    <h3 class="sub">이번 달 <span class="sub-range" id="top-month-range"></span></h3>
+    <div class="top-grid" id="top-month"></div>
+
+    <h3 class="sub">채널 역대</h3>
+    <div class="top-grid" id="top-all"></div>
+
+    <div id="top-custom-wrap" hidden>
+      <h3 class="sub">선택한 기간 <span class="sub-range" id="top-custom-range"></span></h3>
+      <div class="top-grid" id="top-custom"></div>
+    </div>
+  </section>
+
+  <!-- 커버 성별 비율 -->
+  <section class="an-section">
+    <div class="sec-head"><h2>커버 아티스트 성별 비율</h2></div>
+    <p class="section-desc">커버 태그가 있는 영상만 집계해요. 남녀 아티스트가 함께 있는 콜라보·혼성 그룹은 '혼성'으로 분류돼요.</p>
+    <div class="legend">
+      <span><i class="sw g-F"></i>여자</span><span><i class="sw g-M"></i>남자</span>
+      <span><i class="sw g-X"></i>혼성</span><span><i class="sw g-U"></i>미분류</span>
+    </div>
+    <h3 class="sub">선택한 기간 <span class="sub-range" id="gender-range"></span></h3>
+    <div class="stack-rows" id="gender-type"></div>
+
+    <h3 class="sub">연도별 흐름 <span class="sub-range">전체 기간</span></h3>
+    <div class="stack-rows" id="gender-year"></div>
+
+    <h3 class="sub">가장 많이 커버한 아티스트 TOP 10</h3>
+    <div class="hbars" id="gender-artists"></div>
+  </section>
+
+  <!-- 아티스트별 평균 -->
+  <section class="an-section">
+    <div class="sec-head">
+      <h2>아티스트별 평균 <span id="avg-metric-label">조회수</span></h2>
+      <div class="controls">
+        <label class="inline-select">최소 영상 수
+          <select class="month-select" id="avg-min">
+            <option value="1">1개</option><option value="3" selected>3개</option><option value="5">5개</option><option value="10">10개</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="section-desc">아티스트별 커버 영상 1개당 평균값이에요. 영상 수가 너무 적으면 한 편의 결과에 좌우되므로 최소 영상 수를 정할 수 있어요.</p>
+    <div class="hbars" id="avg-artists"></div>
+  </section>
+
+  <!-- 신곡 커버 속도 -->
+  <section class="an-section">
+    <div class="sec-head"><h2>신곡 커버 속도</h2></div>
+    <p class="section-desc">원곡 발매일부터 ARTBEAT의 첫 커버 영상(쇼츠 포함)이 올라오기까지 걸린 날짜예요. src/data/songs.json에 발매일을 등록한 곡만 집계되고, 필터 바의 영향을 받지 않아요.</p>
+    <div class="mom-summary" id="speed-summary"></div>
+    <div class="speed-list" id="speed-list"></div>
+  </section>
+
+  <script type="application/json" id="an-data" set:html={dataJson}></script>
+</AnalyticsShell>
+
+<script>
+  import { initFilterBar, readData, fmt, dot, esc, ym, rangeLabel, type FilterState } from '../../lib/analyticsClient.ts';
+
+  type Row = [string, string, string, string, number, number, string, number[], number[]];
+  interface Cover { id: string; date: string; type: string; views: number }
+  const { videos, artists, artistGender, speed, today, firstDate, base } = readData<{
+    videos: Row[];
+    artists: string[];
+    artistGender: string[];
+    speed: { artist: string; title: string; release: string; covers: Cover[]; first: Cover | null; days: number | null }[];
+    today: string;
+    firstDate: string;
+    base: string;
+  }>();
+  // 행 인덱스
+  const ID = 0, TITLE = 1, DATE = 2, TYPE = 3, VIEWS = 4, LIKES = 5, GENDER = 6, ARTISTS = 7;
+  const thisMonth = ym(today);
+  const typeOk = (v: Row, t: string) => t === 'all' || v[TYPE] === t;
+  const inRange = (v: Row, from: string, to: string) => v[DATE] >= from && v[DATE] <= to;
+
+  // ───────── 인기 영상 TOP 3 ─────────
+  document.getElementById('top-month-range')!.textContent = `${dot(thisMonth + '-01')} ~ ${dot(today)}`;
+
+  function topCards(s: FilterState, from: string, to: string) {
+    const key = s.metric === 'views' ? VIEWS : LIKES;
+    const list = videos
+      .filter((v) => typeOk(v, s.type) && inRange(v, from, to))
+      .sort((a, b) => (b[key] as number) - (a[key] as number))
+      .slice(0, 3);
+    if (!list.length) return `<p class="empty-note">해당 기간에 업로드된 영상이 없어요.</p>`;
+    return list
+      .map((v, i) => {
+        const typeLabel = v[TYPE] === 's' ? 'SHORTS' : v[TYPE] === 'l' ? 'LIVE' : 'VIDEO';
+        return `<a class="top-card rank-${i + 1}" href="${base}/videos/${v[ID]}">
+          <div class="thumb-wrap">
+            <img src="https://i.ytimg.com/vi/${v[ID]}/mqdefault.jpg" alt="" loading="lazy" />
+            <span class="rank">${i + 1}</span>
+            <span class="type-tag">${typeLabel}</span>
+          </div>
+          <p class="t-title">${esc(v[TITLE])}</p>
+          <p class="t-meta">
+            <span class="${s.metric === 'views' ? 'hl' : ''}">조회수 ${fmt(v[VIEWS])}</span>
+            <span class="${s.metric === 'likes' ? 'hl' : ''}">좋아요 ${fmt(v[LIKES])}</span>
+            <span>${dot(v[DATE])}</span>
+          </p>
+        </a>`;
+      })
+      .join('');
+  }
+  function renderTop(s: FilterState) {
+    document.getElementById('top-month')!.innerHTML = topCards(s, thisMonth + '-01', today);
+    document.getElementById('top-all')!.innerHTML = topCards(s, firstDate, today);
+    // '이번 달'·'전체'는 위 두 블록과 같으므로 선택한 기간 블록은 그 외일 때만
+    const showCustom = s.period !== 'month' && s.period !== 'all';
+    document.getElementById('top-custom-wrap')!.hidden = !showCustom;
+    if (showCustom) {
+      document.getElementById('top-custom-range')!.textContent = rangeLabel(s);
+      document.getElementById('top-custom')!.innerHTML = topCards(s, s.from, s.to);
+    }
+  }
+
+  // ───────── 커버 성별 비율 ─────────
+  const G_KEYS = ['F', 'M', 'X', 'U'];
+  const G_LABEL: Record<string, string> = { F: '여자', M: '남자', X: '혼성', U: '미분류' };
+
+  function stackRow(label: string, list: Row[]) {
+    const c: Record<string, number> = { F: 0, M: 0, X: 0, U: 0 };
+    for (const v of list) if (v[GENDER]) c[v[GENDER]]++;
+    const total = G_KEYS.reduce((sum, k) => sum + c[k], 0);
+    const segs = G_KEYS.filter((k) => c[k])
+      .map((k) => {
+        const p = (c[k] / total) * 100;
+        return `<span class="st g-${k}" style="width:${p}%" title="${G_LABEL[k]} ${c[k]}개 (${p.toFixed(1)}%)">${p >= 9 ? `${Math.round(p)}%` : ''}</span>`;
+      })
+      .join('');
+    return `<div class="stack-row">
+      <span class="sr-label">${label}</span>
+      <div class="stack">${total ? segs : '<span class="st-empty">데이터 없음</span>'}</div>
+      <span class="sr-total">${fmt(total)}개</span>
+    </div>`;
+  }
+
+  function renderGender(s: FilterState) {
+    document.getElementById('gender-range')!.textContent = rangeLabel(s);
+    const inP = videos.filter((v) => inRange(v, s.from, s.to));
+    // 종류별 비교가 목적이라 이 막대들은 종류 필터와 무관하게 세 줄 모두 표시
+    document.getElementById('gender-type')!.innerHTML =
+      stackRow('전체', inP) + stackRow('영상', inP.filter((v) => v[TYPE] === 'v')) + stackRow('쇼츠', inP.filter((v) => v[TYPE] === 's'));
+
+    // TOP 10 아티스트 (콜라보는 참여 아티스트 각각 1회로 집계)
+    const cnt = new Map<number, number>();
+    for (const v of inP) if (typeOk(v, s.type)) for (const a of v[ARTISTS]) cnt.set(a, (cnt.get(a) ?? 0) + 1);
+    const top = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const max = top[0]?.[1] ?? 1;
+    document.getElementById('gender-artists')!.innerHTML = top.length
+      ? top
+          .map(([a, n], i) => `<div class="hbar-row">
+            <span class="hb-rank">${i + 1}</span>
+            <span class="hb-label">${esc(artists[a])}</span>
+            <div class="hb-track"><span class="hb-fill g-${artistGender[a]}" style="width:${(n / max) * 100}%"></span></div>
+            <span class="hb-val">${fmt(n)}</span>
+          </div>`)
+          .join('')
+      : `<p class="empty-note">해당 기간에 커버 영상이 없어요.</p>`;
+  }
+  // 연도별 흐름은 필터와 무관하게 항상 전체 연도 (최근 연도가 위)
+  (function renderGenderYears() {
+    const years = [...new Set(videos.map((v) => v[DATE].slice(0, 4)).filter(Boolean))].sort().reverse();
+    document.getElementById('gender-year')!.innerHTML =
+      years.map((y) => stackRow(y === today.slice(0, 4) ? `${y}*` : y, videos.filter((v) => v[DATE].startsWith(y)))).join('') +
+      `<p class="foot-note">* 진행 중인 연도</p>`;
+  })();
+
+  // ───────── 아티스트별 평균 ─────────
+  const avgMin = document.getElementById('avg-min') as HTMLSelectElement;
+  function renderAvg(s: FilterState) {
+    const key = s.metric === 'views' ? VIEWS : LIKES;
+    document.getElementById('avg-metric-label')!.textContent = s.metric === 'views' ? '조회수' : '좋아요';
+    const min = Number(avgMin.value);
+    const acc = new Map<number, { n: number; sum: number }>();
+    for (const v of videos) {
+      if (!typeOk(v, s.type) || !inRange(v, s.from, s.to)) continue;
+      for (const a of v[ARTISTS]) {
+        const r = acc.get(a) ?? { n: 0, sum: 0 };
+        r.n++;
+        r.sum += v[key] as number;
+        acc.set(a, r);
+      }
+    }
+    const top = [...acc.entries()]
+      .filter(([, r]) => r.n >= min)
+      .map(([a, r]) => ({ a, n: r.n, avg: r.sum / r.n }))
+      .sort((x, y) => y.avg - x.avg)
+      .slice(0, 10);
+    const max = top[0]?.avg ?? 1;
+    document.getElementById('avg-artists')!.innerHTML = top.length
+      ? top
+          .map((r, i) => `<div class="hbar-row avg-row">
+            <span class="hb-rank">${i + 1}</span>
+            <span class="hb-label">${esc(artists[r.a])}</span>
+            <div class="hb-track"><span class="hb-fill g-${artistGender[r.a]}" style="width:${(r.avg / max) * 100}%"></span></div>
+            <span class="hb-val">${fmt(Math.round(r.avg))}<small>${r.n}개</small></span>
+          </div>`)
+          .join('')
+      : `<p class="empty-note">조건에 맞는 아티스트가 없어요. 최소 영상 수를 낮춰 보세요.</p>`;
+  }
+
+  // ───────── 신곡 커버 속도 (필터와 무관) ─────────
+  (function renderSpeed() {
+    const covered = speed.filter((r) => r.days !== null);
+    const dayLabel = (d: number) => (d < 0 ? `D${d}` : d === 0 ? '당일' : `D+${d}`);
+    const avg = covered.length ? covered.reduce((sum, r) => sum + r.days!, 0) / covered.length : 0;
+    const fastest = [...covered].sort((a, b) => a.days! - b.days!)[0];
+    document.getElementById('speed-summary')!.innerHTML = covered.length
+      ? `<div class="ms"><span>평균 첫 커버까지</span><b>${avg.toFixed(1)}일</b><small>등록된 ${speed.length}곡 중 ${covered.length}곡 커버</small></div>
+         <div class="ms"><span>가장 빠른 커버</span><b>${dayLabel(fastest.days!)}</b><small>${esc(fastest.artist)} - ${esc(fastest.title)}</small></div>`
+      : '';
+    const maxDays = Math.max(1, ...covered.map((r) => Math.abs(r.days!)));
+    document.getElementById('speed-list')!.innerHTML = speed.length
+      ? `<div class="speed-head"><span>곡</span><span>발매일</span><span>첫 커버까지</span><span class="sh-n">커버 수</span></div>` +
+        speed
+          .map((r) => {
+            const nV = r.covers.filter((c) => c.type === 'v').length;
+            const nS = r.covers.filter((c) => c.type === 's').length;
+            const bar = r.first
+              ? `<a class="sp-bar" href="${base}/videos/${r.first.id}" title="첫 커버: ${dot(r.first.date)} (${r.first.type === 's' ? '쇼츠' : '영상'})">
+                   <span class="hb-track"><span class="hb-fill accent" style="width:${(Math.abs(r.days!) / maxDays) * 100}%"></span></span>
+                   <b>${dayLabel(r.days!)}</b>
+                 </a>`
+              : `<span class="sp-none">아직 커버 없음</span>`;
+            return `<div class="speed-row">
+              <span class="sp-song"><b>${esc(r.title)}</b><small>${esc(r.artist)}</small></span>
+              <span class="sp-date">${dot(r.release)}</span>
+              ${bar}
+              <span class="sp-n">${r.covers.length}<small>영상 ${nV} · 쇼츠 ${nS}</small></span>
+            </div>`;
+          })
+          .join('')
+      : `<p class="empty-note">등록된 곡이 없어요.</p>`;
+  })();
+
+  // ───────── 필터 연결 ─────────
+  const getState = initFilterBar((s) => {
+    renderTop(s);
+    renderGender(s);
+    renderAvg(s);
+  });
+  avgMin.addEventListener('change', () => renderAvg(getState()));
+</script>
