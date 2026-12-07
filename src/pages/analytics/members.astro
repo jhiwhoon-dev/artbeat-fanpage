@@ -1,24 +1,45 @@
 ---
-// Analytics › 멤버: 활동 활발 멤버, 전달 대비 활동 변화
-// (함께 출연 히트맵·sparkline 표·비교 그래프는 다음 단계에서 추가)
+// Analytics › 멤버: 멤버 케미 히트맵, 활동 활발 멤버, 전달 대비 활동 변화
 import fs from 'node:fs';
 import path from 'node:path';
 import AnalyticsShell from '../../components/AnalyticsShell.astro';
 import videos from '../../data/videos.json';
 import members from '../../data/members.json';
 import groupGender from '../../data/group_gender.json';
-import { buildAnalyticsData } from '../../lib/analytics.mjs';
+import songs from '../../data/songs.json';
+import { buildAnalyticsData, buildSongNames, mergeSongsByName } from '../../lib/analytics.mjs';
 import { kstDateString } from '../../lib/stats.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const today = kstDateString();
 const hasPhoto = (f: string) => fs.existsSync(path.join(process.cwd(), 'public', 'photos', f));
-const built = buildAnalyticsData(videos, members, groupGender, hasPhoto);
+const built = buildAnalyticsData(videos, members, groupGender, hasPhoto, songs.songs);
 const firstDate = built.videos.reduce((m, v) => (v[2] && v[2] < m ? v[2] : m), today);
-// 이 탭은 제목·아티스트가 필요 없어서 [업로드일, 종류, 조회수, 멤버 index[]]만 넘김
+
+// 케미 히트맵 대상: 현재 멤버(활동·군복무) 중 댄서. 태그된 영상이 아직 없는 멤버도 빠지지 않게 목록에 추가.
+const isDancerNow = (m: (typeof members)[number]) => m.role === 'Dancer' && (m.status === 'active' || m.status === 'military');
+const idxById = new Map(built.members.map((m, i) => [m.id, i]));
+for (const m of members) {
+  if (isDancerNow(m) && !idxById.has(m.id)) {
+    idxById.set(m.id, built.members.length);
+    built.members.push({
+      id: m.id, name: m.name, status: m.status, role: m.role, joined: m.joined_date,
+      photo: m.photo_filename && hasPhoto(m.photo_filename) ? m.photo_filename : null,
+    });
+  }
+}
+const dancers = members.filter(isDancerNow).map((m) => idxById.get(m.id)!);
+
+// 곡명 추정 후, 아티스트·곡명이 같은 곡(몇 달 뒤 다시 커버한 경우 등)은 한 곡으로 합침
+const merged = mergeSongsByName(built.videos, buildSongNames(built.videos, members, songs.songs));
+
+// 멤버가 태그된 영상만: [업로드일, 종류, 조회수, 멤버 index[], youtube_id, 제목, 곡 id, 아티스트 index[]]
 const data = {
-  videos: built.videos.filter((v) => v[8].length).map((v) => [v[2], v[3], v[4], v[8]]),
+  videos: merged.rows.filter((v) => v[8].length).map((v) => [v[2], v[3], v[4], v[8], v[0], v[1], v[9], v[7]]),
   members: built.members,
+  artists: built.artists,
+  songNames: merged.names, // 곡 id → 곡명(추정, 없으면 null)
+  dancers,
   today,
   firstDate,
   base,
@@ -26,6 +47,33 @@ const data = {
 const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 <AnalyticsShell active="members" today={today} filter={{ firstDate, period: 'month', types: ['all', 'v', 's'], scope: true }}>
+  <section class="an-section" id="chem">
+    <div class="sec-head">
+      <h2>멤버 케미 <span class="sub-range" id="chem-range"></span></h2>
+      <div class="controls">
+        <input class="chem-search" id="chem-search" type="search" placeholder="멤버 찾기" list="chem-names" autocomplete="off" />
+        <datalist id="chem-names"></datalist>
+        <label class="inline-select">정렬
+          <select class="month-select" id="chem-sort">
+            <option value="cluster">케미 그룹</option>
+            <option value="total">참여 곡 수</option>
+            <option value="name">이름</option>
+            <option value="joined">입단일</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="section-desc">
+      현재 멤버(댄서) <span id="chem-n"></span>명이 같은 곡에 함께 참여한 횟수예요. 색이 짙을수록 함께한 곡이 많아요.
+      같은 곡의 본편·쇼츠·버스킹·재커버는 한 곡으로 묶어요(커버 아티스트 태그, 업로드 시기, 제목의 곡명으로 추정). 칸을 누르면 두 멤버의 상세 정보가 아래에 나와요.
+      이 표는 필터 바의 기간과 무관하게 항상 전체 기간으로 집계하고(종류는 필터 바를 따름), 멤버 범위와 무관하게 항상 현재 멤버만 보여줘요.
+    </p>
+    <div class="chem-legend" id="chem-legend"></div>
+    <div class="chem-scroll" id="chem-scroll"><div class="chem-grid" id="chem-grid"></div></div>
+    <div class="chem-tip" id="chem-tip" hidden></div>
+    <div class="chem-detail" id="chem-detail"></div>
+  </section>
+
   <section class="an-section">
     <div class="sec-head"><h2>활동 활발 멤버 <span class="sub-range" id="active-range"></span></h2></div>
     <p class="section-desc">기간 내 업로드된 영상에 태그된 횟수(출연 수)로 순위를 매겨요.</p>
@@ -57,15 +105,16 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
 
 <script>
   import {
-    initFilterBar, readData, fmt, esc, ym, addMonths, monthEnd, ymLabel, rangeLabel, isCurrent, avatar,
+    initFilterBar, readData, fmt, dot, esc, ym, addMonths, monthEnd, ymLabel, rangeLabel, isCurrent, avatar,
     type FilterState, type MemberInfo,
   } from '../../lib/analyticsClient.ts';
 
-  type Row = [string, string, number, number[]];
-  const { videos, members, today, firstDate, base } = readData<{
-    videos: Row[]; members: MemberInfo[]; today: string; firstDate: string; base: string;
+  type Row = [string, string, number, number[], string, string, number, number[]];
+  type Member = MemberInfo & { role: string | null; joined: string | null };
+  const { videos, members, artists, songNames, dancers, today, firstDate, base } = readData<{
+    videos: Row[]; members: Member[]; artists: string[]; songNames: (string | null)[]; dancers: number[]; today: string; firstDate: string; base: string;
   }>();
-  const DATE = 0, TYPE = 1, VIEWS = 2, MEMBERS = 3;
+  const DATE = 0, TYPE = 1, VIEWS = 2, MEMBERS = 3, VID = 4, TITLE = 5, SONG = 6, ARTISTS = 7;
   const thisMonth = ym(today);
   const typeOk = (v: Row, t: string) => t === 'all' || v[TYPE] === t;
   const inRange = (v: Row, from: string, to: string) => v[DATE] >= from && v[DATE] <= to;
@@ -82,6 +131,366 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
       }
     return st;
   }
+
+  // ───────── 멤버 케미 히트맵 ─────────
+  const N = dancers.length;
+  const posOf = new Map(dancers.map((m, i) => [m, i])); // 멤버 index → 히트맵 위치(0..N-1)
+  const chemGrid = document.getElementById('chem-grid')!;
+  const chemScroll = document.getElementById('chem-scroll')!;
+  const chemTip = document.getElementById('chem-tip')!;
+  const chemSort = document.getElementById('chem-sort') as HTMLSelectElement;
+  const chemSearch = document.getElementById('chem-search') as HTMLInputElement;
+  document.getElementById('chem-n')!.textContent = String(N);
+  (document.getElementById('chem-names') as HTMLDataListElement).innerHTML = dancers
+    .map((m) => `<option value="${esc(members[m].name)}"></option>`)
+    .join('');
+
+  interface Chem {
+    songs: Uint16Array; // N×N, 함께한 곡 수 (대칭)
+    vids: Uint16Array; // N×N, 함께한 영상 수
+    total: number[]; // 멤버별 참여 곡 수
+    max: number;
+    list: Row[]; // 필터가 적용된 영상
+  }
+  let chem: Chem;
+  let order: number[] = []; // 화면 순서 → 히트맵 위치
+  let selected: [number, number] | null = null; // 히트맵 위치 쌍
+  let songArtist: number | null = null; // 상세의 '함께 커버한 곡'을 이 아티스트로 거름
+  let songsExpanded = false;
+  const SONG_LIMIT = 15;
+  const selectPair = (pair: [number, number]) => {
+    selected = pair;
+    songArtist = null;
+    songsExpanded = false;
+    markSelected();
+    renderDetail();
+  };
+
+  // 케미는 쌓인 기록 전체를 보는 지표라 기간 필터와 무관하게 항상 전체 기간 (종류 필터만 적용)
+  function computeChem(s: FilterState): Chem {
+    const list = videos.filter((v) => typeOk(v, s.type));
+    const pairSongs = new Map<number, Set<number>>();
+    const vids = new Uint16Array(N * N);
+    const memberSongs: Set<number>[] = Array.from({ length: N }, () => new Set());
+    for (const v of list) {
+      const ps = v[MEMBERS].map((m) => posOf.get(m)).filter((x): x is number => x !== undefined);
+      if (v[SONG] >= 0) for (const p of ps) memberSongs[p].add(v[SONG]);
+      for (let i = 0; i < ps.length; i++)
+        for (let j = i + 1; j < ps.length; j++) {
+          const a = Math.min(ps[i], ps[j]), b = Math.max(ps[i], ps[j]);
+          vids[a * N + b]++;
+          vids[b * N + a]++;
+          if (v[SONG] < 0) continue;
+          const k = a * N + b;
+          if (!pairSongs.has(k)) pairSongs.set(k, new Set());
+          pairSongs.get(k)!.add(v[SONG]);
+        }
+    }
+    const songsM = new Uint16Array(N * N);
+    let max = 0;
+    for (const [k, set] of pairSongs) {
+      const a = Math.floor(k / N), b = k % N;
+      songsM[a * N + b] = songsM[b * N + a] = set.size;
+      if (set.size > max) max = set.size;
+    }
+    return { songs: songsM, vids, total: memberSongs.map((x) => x.size), max, list };
+  }
+
+  // 화면 순서. '케미 그룹'은 가장 많이 참여한 멤버부터 시작해, 직전 멤버와 함께한 곡이 가장 많은 멤버를 차례로 이어 붙임
+  // → 자주 함께하는 멤버끼리 가까이 모여서 진한 칸이 덩어리로 보임
+  function computeOrder(mode: string): number[] {
+    const idx = [...Array(N).keys()];
+    const name = (p: number) => members[dancers[p]].name;
+    if (mode === 'name') return idx.sort((a, b) => name(a).localeCompare(name(b), 'ko'));
+    if (mode === 'joined')
+      return idx.sort((a, b) => (members[dancers[a]].joined ?? '').localeCompare(members[dancers[b]].joined ?? '') || name(a).localeCompare(name(b), 'ko'));
+    const byTotal = idx.sort((a, b) => chem.total[b] - chem.total[a] || name(a).localeCompare(name(b), 'ko'));
+    if (mode === 'total') return byTotal;
+    const left = new Set(byTotal);
+    const out: number[] = [];
+    let cur = byTotal[0];
+    while (left.size) {
+      out.push(cur);
+      left.delete(cur);
+      let best = -1, bestV = -1;
+      for (const p of left) {
+        const v = chem.songs[cur * N + p] * 1000 + chem.total[p]; // 동률이면 참여 곡이 많은 멤버
+        if (v > bestV) ((bestV = v), (best = p));
+      }
+      if (best < 0) break;
+      cur = best;
+    }
+    return out;
+  }
+
+  // 옅은 분홍 → 짙은 분홍. 값이 한쪽으로 몰려 있어서(최댓값 150곡대, 중간값 4곡 정도) 로그 스케일로 칠함
+  const PINK_LIGHT = [255, 222, 235], PINK_DEEP = [173, 20, 87];
+  function pink(n: number, max: number) {
+    if (!n || !max) return '';
+    const t = max <= 1 ? 1 : Math.log1p(n) / Math.log1p(max);
+    const c = PINK_LIGHT.map((l, i) => Math.round(l + (PINK_DEEP[i] - l) * t));
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  }
+
+  function renderLegend() {
+    const steps = [1, 2, 5, 10, 20, 50, 100, 200].filter((x) => x < chem.max);
+    const marks = [...steps, chem.max].filter((x, i, a) => x > 0 && a.indexOf(x) === i);
+    document.getElementById('chem-legend')!.innerHTML = chem.max
+      ? `<span class="cl-label">함께한 곡</span>` +
+        marks.map((n) => `<span class="cl-step"><i style="background:${pink(n, chem.max)}"></i>${n}</span>`).join('') +
+        `<span class="cl-step"><i class="cl-zero"></i>0</span>`
+      : '';
+  }
+
+  function renderGrid() {
+    const cols = order;
+    let html = `<div class="cg-corner"></div>`;
+    html += cols.map((p, ci) => `<div class="cg-col" data-ci="${ci}">${esc(members[dancers[p]].name)}</div>`).join('');
+    for (let ri = 0; ri < N; ri++) {
+      const r = cols[ri];
+      html += `<div class="cg-row" data-ri="${ri}">${esc(members[dancers[r]].name)}</div>`;
+      for (let ci = 0; ci < N; ci++) {
+        const c = cols[ci];
+        if (r === c) {
+          html += `<i class="cg-cell self"></i>`;
+          continue;
+        }
+        const n = chem.songs[r * N + c];
+        html += `<i class="cg-cell${n ? '' : ' zero'}" data-r="${ri}" data-c="${ci}"${n ? ` style="background:${pink(n, chem.max)}"` : ''}></i>`;
+      }
+    }
+    chemGrid.innerHTML = html;
+    chemGrid.style.setProperty('--n', String(N));
+    markSelected();
+  }
+
+  function fitCells() {
+    // 칸 크기: 가로 폭에 72열이 들어가도록 맞추되 최소 11px(좁은 화면에서는 가로 스크롤)
+    const labelW = 72, gap = 1;
+    const cell = Math.max(11, Math.min(20, Math.floor((chemScroll.clientWidth - labelW - 4 - gap * N) / N)));
+    chemGrid.style.setProperty('--cell', cell + 'px');
+  }
+
+  const cellAt = (ri: number, ci: number) => chemGrid.children[1 + N + ri * (N + 1) + 1 + ci] as HTMLElement | undefined;
+  function markSelected() {
+    chemGrid.querySelectorAll('.cg-cell.sel').forEach((x) => x.classList.remove('sel'));
+    if (!selected) return;
+    const ri = order.indexOf(selected[0]), ci = order.indexOf(selected[1]);
+    cellAt(ri, ci)?.classList.add('sel');
+    cellAt(ci, ri)?.classList.add('sel');
+  }
+
+  // 마우스를 올리면 행/열 이름 강조 + 툴팁
+  let hl: HTMLElement[] = [];
+  const clearHl = () => {
+    hl.forEach((x) => x.classList.remove('hl'));
+    hl = [];
+  };
+  chemGrid.addEventListener('mouseover', (e) => {
+    const t = e.target as HTMLElement;
+    if (!t.classList.contains('cg-cell') || t.classList.contains('self')) return;
+    const ri = Number(t.dataset.r), ci = Number(t.dataset.c);
+    clearHl();
+    hl = [chemGrid.querySelector<HTMLElement>(`.cg-row[data-ri="${ri}"]`)!, chemGrid.querySelector<HTMLElement>(`.cg-col[data-ci="${ci}"]`)!];
+    hl.forEach((x) => x.classList.add('hl'));
+    const a = order[ri], b = order[ci];
+    chemTip.innerHTML = `<b>${esc(members[dancers[a]].name)} × ${esc(members[dancers[b]].name)}</b><span>함께한 곡 ${chem.songs[a * N + b]} · 영상 ${chem.vids[a * N + b]}</span>`;
+    chemTip.hidden = false;
+    const box = (chemTip.offsetParent as HTMLElement).getBoundingClientRect();
+    const rc = t.getBoundingClientRect();
+    chemTip.style.left = `${Math.min(rc.left - box.left + 16, box.width - chemTip.offsetWidth)}px`;
+    chemTip.style.top = `${rc.top - box.top - chemTip.offsetHeight - 6}px`;
+  });
+  chemGrid.addEventListener('mouseleave', () => {
+    clearHl();
+    chemTip.hidden = true;
+  });
+  chemGrid.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('.cg-cell');
+    if (!t || t.classList.contains('self')) return;
+    selectPair([order[Number(t.dataset.r)], order[Number(t.dataset.c)]]);
+  });
+
+  // 멤버 찾기: 해당 행·열을 표시하고 그 멤버의 최고 케미를 선택
+  chemSearch.addEventListener('change', () => {
+    const q = chemSearch.value.trim();
+    chemGrid.querySelectorAll('.find').forEach((x) => x.classList.remove('find'));
+    const p = dancers.findIndex((m) => members[m].name === q);
+    if (p < 0) return;
+    const i = order.indexOf(p);
+    chemGrid.querySelector(`.cg-row[data-ri="${i}"]`)!.classList.add('find');
+    chemGrid.querySelector(`.cg-col[data-ci="${i}"]`)!.classList.add('find');
+    const best = bestPartners(p, 1)[0];
+    if (best) selectPair([p, best.p]);
+    const col = chemGrid.querySelector<HTMLElement>(`.cg-col[data-ci="${i}"]`)!;
+    chemScroll.scrollTo({ left: Math.max(0, col.offsetLeft - chemScroll.clientWidth / 2), behavior: 'smooth' });
+    chemGrid.querySelector<HTMLElement>(`.cg-row[data-ri="${i}"]`)!.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  function bestPartners(p: number, k: number) {
+    return [...Array(N).keys()]
+      .filter((q) => q !== p && chem.songs[p * N + q] > 0)
+      .map((q) => ({ p: q, n: chem.songs[p * N + q], v: chem.vids[p * N + q] }))
+      .sort((x, y) => y.n - x.n || y.v - x.v)
+      .slice(0, k);
+  }
+
+  function renderDetail() {
+    const el = document.getElementById('chem-detail')!;
+    if (!selected) {
+      el.innerHTML = '';
+      return;
+    }
+    const [pa, pb] = selected;
+    const A = members[dancers[pa]], B = members[dancers[pb]];
+    const ma = dancers[pa], mb = dancers[pb];
+    const both = (v: Row) => v[MEMBERS].includes(ma) && v[MEMBERS].includes(mb);
+    const shared = chem.list.filter(both); // 전체 기간 (종류 필터만 적용)
+    const songSet = (list: Row[]) => new Set(list.filter((v) => v[SONG] >= 0).map((v) => v[SONG])).size;
+    const thisYear = today.slice(0, 4);
+    const last = shared.reduce((m, v) => (v[DATE] > m ? v[DATE] : m), '');
+    const recent60 = addDaysLocal(today, -59);
+
+    // 함께 커버한 곡: 곡 id별로 두 멤버가 함께 나온 영상을 모음. 대표 영상 = 그중 조회수가 가장 높은 영상,
+    // 날짜 = 두 멤버가 그 곡으로 함께 나온 가장 최근 날짜 (다시 커버한 곡은 최근 날짜로 정렬)
+    interface SongEntry { id: number; artists: number[]; last: string; vids: Row[]; best: Row }
+    const songMap = new Map<number, SongEntry>();
+    for (const v of shared) {
+      if (v[SONG] < 0) continue;
+      let e = songMap.get(v[SONG]);
+      if (!e) songMap.set(v[SONG], (e = { id: v[SONG], artists: [], last: v[DATE], vids: [], best: v }));
+      e.vids.push(v);
+      for (const a of v[ARTISTS]) if (!e.artists.includes(a)) e.artists.push(a);
+      if (v[DATE] > e.last) e.last = v[DATE];
+      if (v[VIEWS] > e.best[VIEWS]) e.best = v;
+    }
+    const songList = [...songMap.values()].sort((x, y) => y.last.localeCompare(x.last));
+
+    // 함께 많이 커버한 아티스트 (곡 기준)
+    const artistCount = new Map<number, number>();
+    for (const e of songList) for (const a of e.artists) artistCount.set(a, (artistCount.get(a) ?? 0) + 1);
+    const topArtists = [...artistCount.entries()].sort((x, y) => y[1] - x[1] || artists[x[0]].localeCompare(artists[y[0]])).slice(0, 8);
+    const topVideos = [...shared].sort((x, y) => y[VIEWS] - x[VIEWS]).slice(0, 3);
+
+    const filtered = songArtist === null ? songList : songList.filter((e) => e.artists.includes(songArtist!));
+    const shownSongs = songsExpanded ? filtered : filtered.slice(0, SONG_LIMIT);
+    const songRow = (e: SongEntry) => {
+      const artistLabel = e.artists.map((a) => artists[a]).join(' × ');
+      const name = songNames[e.id];
+      return `<a class="cs-row" href="${base}/videos/${e.best[VID]}" title="${esc(e.best[TITLE])}">
+        <span class="cs-date">${dot(e.last)}</span>
+        <span class="cs-song"><b>${name ? `${esc(artistLabel)} - ${esc(name)}` : esc(artistLabel)}</b><small>${esc(e.best[TITLE])}</small></span>
+        <span class="cs-meta">영상 ${e.vids.length}개<small>조회수 ${fmt(e.best[VIEWS])}</small></span>
+      </a>`;
+    };
+    const songsHtml = `
+      <div class="cd-songs" id="cd-songs">
+        <div class="cd-songs-head">
+          <h3 class="sub">${songArtist === null ? '함께 커버한 곡' : `${esc(artists[songArtist])} 곡`} <span class="sub-range">${filtered.length}곡 · 최신순 · 누르면 대표 영상(조회수 1위)으로 이동</span></h3>
+          ${songArtist === null ? '' : '<button type="button" class="more-btn cd-songs-clear">전체 곡 보기</button>'}
+        </div>
+        ${filtered.length ? `<div class="cs-list">${shownSongs.map(songRow).join('')}</div>` : '<p class="empty-note">함께 커버한 곡이 없어요.</p>'}
+        ${filtered.length > SONG_LIMIT ? `<button type="button" class="more-btn cd-songs-more">${songsExpanded ? '접기' : `더 보기 (${filtered.length - SONG_LIMIT}곡)`}</button>` : ''}
+      </div>`;
+    const partnerList = (p: number) => {
+      const list = bestPartners(p, 5);
+      const mx = list[0]?.n ?? 1;
+      return list.length
+        ? list
+            .map((r) => `<button type="button" class="cp-row${r.p === (p === pa ? pb : pa) ? ' on' : ''}" data-a="${p}" data-b="${r.p}">
+              <span class="cp-name">${avatar(members[dancers[r.p]], base, 22)}<span>${esc(members[dancers[r.p]].name)}</span></span>
+              <span class="hb-track"><span class="hb-fill" style="width:${(r.n / mx) * 100}%;background:${pink(r.n, chem.max)}"></span></span>
+              <b>${r.n}곡</b>
+            </button>`)
+            .join('')
+        : '<p class="empty-note">함께한 곡이 없어요.</p>';
+    };
+
+    el.innerHTML = `
+      <div class="cd-head">
+        <a class="cd-member" href="${base}/members/${A.id}">${avatar(A, base, 56)}<b>${esc(A.name)}</b></a>
+        <div class="cd-score"><b style="color:${pink(chem.songs[pa * N + pb], chem.max) || 'var(--muted)'}">${chem.songs[pa * N + pb]}</b><span>함께한 곡</span></div>
+        <a class="cd-member" href="${base}/members/${B.id}">${avatar(B, base, 56)}<b>${esc(B.name)}</b></a>
+      </div>
+      <div class="cd-stats">
+        <div class="ms"><span>통산</span><b>${songSet(shared)}곡</b><small>영상 ${fmt(shared.length)}개</small></div>
+        <div class="ms"><span>올해</span><b>${songSet(shared.filter((v) => v[DATE].startsWith(thisYear)))}곡</b><small>${thisYear}년</small></div>
+        <div class="ms"><span>최근 60일</span><b>${songSet(shared.filter((v) => v[DATE] >= recent60))}곡</b><small>${dot(recent60)} 이후</small></div>
+        <div class="ms"><span>마지막 함께 출연</span><b>${last ? dot(last) : '-'}</b><small>${last ? '' : '함께한 기록 없음'}</small></div>
+      </div>
+      <div class="cd-cols">
+        <div>
+          <h3 class="sub">${esc(A.name)}의 케미 TOP 5</h3>
+          <div class="cp-list">${partnerList(pa)}</div>
+        </div>
+        <div>
+          <h3 class="sub">${esc(B.name)}의 케미 TOP 5</h3>
+          <div class="cp-list">${partnerList(pb)}</div>
+        </div>
+        <div>
+          <h3 class="sub">함께 많이 커버한 아티스트</h3>
+          ${topArtists.length
+            ? topArtists.map(([a, n]) => `<button type="button" class="cd-line cd-artist${songArtist === a ? ' on' : ''}" data-artist="${a}"><span>${esc(artists[a])}</span><b>${n}곡 ›</b></button>`).join('')
+            : '<p class="empty-note">함께한 곡이 없어요.</p>'}
+        </div>
+      </div>
+      ${songsHtml}
+      ${topVideos.length ? `<h3 class="sub">함께한 인기 영상</h3>
+      <div class="cd-videos">${topVideos
+        .map((v) => `<a class="cd-video" href="${base}/videos/${v[VID]}">
+          <img src="https://i.ytimg.com/vi/${v[VID]}/mqdefault.jpg" alt="" loading="lazy" />
+          <span><b>${esc(v[TITLE])}</b><small>조회수 ${fmt(v[VIEWS])} · ${dot(v[DATE])}</small></span>
+        </a>`)
+        .join('')}</div>` : ''}`;
+  }
+  document.getElementById('chem-detail')!.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const pair = t.closest<HTMLButtonElement>('.cp-row');
+    if (pair) return selectPair([Number(pair.dataset.a), Number(pair.dataset.b)]);
+    const art = t.closest<HTMLButtonElement>('.cd-artist');
+    if (art) {
+      const a = Number(art.dataset.artist);
+      songArtist = songArtist === a ? null : a;
+      songsExpanded = false;
+      renderDetail();
+      document.getElementById('cd-songs')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    if (t.closest('.cd-songs-clear')) {
+      songArtist = null;
+      renderDetail();
+      return;
+    }
+    if (t.closest('.cd-songs-more')) {
+      songsExpanded = !songsExpanded;
+      renderDetail();
+    }
+  });
+  function addDaysLocal(d: string, n: number) {
+    const t = new Date(d + 'T00:00:00Z');
+    t.setUTCDate(t.getUTCDate() + n);
+    return t.toISOString().slice(0, 10);
+  }
+
+  function renderChem(s: FilterState) {
+    document.getElementById('chem-range')!.textContent = `전체 기간 (${dot(firstDate)} ~ ${dot(today)})`;
+    chem = computeChem(s);
+    order = computeOrder(chemSort.value);
+    // 기본 선택: 가장 케미가 높은 두 멤버 (이전에 고른 쌍이 있으면 유지)
+    if (!selected) {
+      let best = 0;
+      for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) if (chem.songs[a * N + b] > best) ((best = chem.songs[a * N + b]), (selected = [a, b]));
+    }
+    renderLegend();
+    fitCells();
+    renderGrid();
+    renderDetail();
+  }
+  chemSort.addEventListener('change', () => {
+    order = computeOrder(chemSort.value);
+    renderGrid();
+  });
+  window.addEventListener('resize', fitCells);
 
   // ───────── 활동 활발 멤버 ─────────
   const ACTIVE_LIMIT = 15;
@@ -164,6 +573,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
 
   // ───────── 필터 연결 ─────────
   const getState = initFilterBar((s) => {
+    renderChem(s);
     activeExpanded = false;
     renderActive(s);
     renderMom(s);
@@ -174,3 +584,110 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
   });
   momSelect.addEventListener('change', () => renderMom(getState()));
 </script>
+
+<style is:global>
+  /* ───────── 멤버 케미 히트맵 ───────── */
+  .chem-search {
+    font-family: var(--font-body); font-size: 13px; color: var(--ink);
+    background: #18181b; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; width: 150px;
+  }
+  .chem-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .chem-legend .cl-step { display: inline-flex; align-items: center; gap: 5px; }
+  .chem-legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .chem-legend .cl-zero { background: #1b1b1f; border: 1px solid var(--line); }
+  .chem-scroll { position: relative; overflow-x: auto; padding-bottom: 6px; }
+  .chem-grid {
+    --cell: 16px;
+    display: grid;
+    grid-template-columns: 72px repeat(var(--n), var(--cell));
+    grid-template-rows: 62px;
+    grid-auto-rows: var(--cell);
+    gap: 1px;
+    width: max-content;
+  }
+  .chem-grid .cg-col {
+    writing-mode: vertical-rl; text-orientation: upright;
+    font-size: 10px; letter-spacing: -1px; line-height: var(--cell);
+    text-align: end; padding-bottom: 4px;
+    color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .chem-grid .cg-row {
+    font-size: 11px; line-height: var(--cell); color: var(--muted);
+    text-align: right; padding-right: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .chem-grid .cg-col.hl, .chem-grid .cg-row.hl { color: var(--ink); font-weight: 700; }
+  .chem-grid .cg-col.find, .chem-grid .cg-row.find { color: #ff6fa5; font-weight: 700; }
+  .chem-grid .cg-cell { display: block; background: #1b1b1f; border-radius: 2px; cursor: pointer; }
+  .chem-grid .cg-cell.self { background: repeating-linear-gradient(45deg, #232326 0 2px, #16161a 2px 4px); cursor: default; }
+  .chem-grid .cg-cell:not(.self):hover { outline: 2px solid var(--ink); outline-offset: -1px; position: relative; z-index: 1; }
+  .chem-grid .cg-cell.sel { outline: 2px solid #ffffff; outline-offset: -1px; box-shadow: 0 0 0 2px #0e0e10; position: relative; z-index: 2; }
+  #chem { position: relative; }
+  .chem-tip {
+    position: absolute; z-index: 30; pointer-events: none;
+    display: flex; flex-direction: column; gap: 2px; white-space: nowrap;
+    background: #f4f2ee; color: #0e0e10; font-size: 12px; padding: 7px 10px; border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  }
+  .chem-tip[hidden] { display: none; }
+  .chem-tip span { color: #55545a; }
+
+  /* 선택한 두 멤버 상세 */
+  .chem-detail { margin-top: 28px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #121215; }
+  .chem-detail:empty { display: none; }
+  .cd-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .cd-member { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; }
+  .cd-member b { font-size: 16px; }
+  .cd-member:hover b { text-decoration: underline; }
+  .cd-score { display: flex; flex-direction: column; align-items: center; }
+  .cd-score b { font-family: var(--font-display); font-size: 44px; line-height: 1; }
+  .cd-score span { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .cd-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .cd-stats .ms { min-width: 0; }
+  .cd-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+  .cp-list { display: flex; flex-direction: column; gap: 4px; }
+  .cp-row {
+    display: grid; grid-template-columns: 110px 1fr 44px; align-items: center; gap: 10px;
+    font-family: var(--font-body); font-size: 13px; color: var(--ink); text-align: left;
+    background: transparent; border: 0; border-radius: 8px; padding: 5px 6px; cursor: pointer;
+  }
+  .cp-row:hover, .cp-row.on { background: #1c1c20; }
+  .cp-row b { text-align: right; }
+  .cp-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .cp-name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cd-line { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  button.cd-artist {
+    width: 100%; font-family: var(--font-body); color: var(--ink); background: transparent;
+    border: 0; border-bottom: 1px solid var(--line); padding: 7px 6px; cursor: pointer; text-align: left; border-radius: 0;
+  }
+  button.cd-artist:hover, button.cd-artist.on { background: #1c1c20; }
+  button.cd-artist.on b { color: #ff6fa5; }
+  .cd-songs { margin-top: 8px; }
+  .cd-songs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .cd-songs-head .more-btn { margin-top: 18px; }
+  .cs-list { display: flex; flex-direction: column; }
+  .cs-row {
+    display: grid; grid-template-columns: 84px 1fr 120px; align-items: center; gap: 14px;
+    padding: 9px 8px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 14px;
+  }
+  .cs-row:hover { background: #1c1c20; }
+  .cs-row:hover .cs-song b { text-decoration: underline; }
+  .cs-date { font-size: 12px; color: var(--muted); }
+  .cs-song { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cs-song b, .cs-song small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cs-song small, .cs-meta small { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .cs-meta { font-size: 13px; text-align: right; display: flex; flex-direction: column; gap: 2px; }
+  .cd-videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cd-video { display: flex; gap: 10px; text-decoration: none; min-width: 0; }
+  .cd-video img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; flex-shrink: 0; background: #18181b; }
+  .cd-video span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .cd-video b { font-size: 13px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cd-video small { font-size: 12px; color: var(--muted); }
+  @media (max-width: 760px) {
+    .chem-detail { padding: 16px; }
+    .cd-stats { grid-template-columns: 1fr 1fr; }
+    .cd-cols, .cd-videos { grid-template-columns: 1fr; gap: 8px; }
+    .cd-score b { font-size: 34px; }
+    .cs-row { grid-template-columns: 1fr auto; }
+    .cs-date { display: none; }
+  }
+</style>
