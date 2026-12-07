@@ -3164,6 +3164,16 @@
         "힛지스",
         "HITGS"
       ]
+    },
+    {
+      "id": "we-dem-boyz",
+      "name": "WE DEM BOYZ",
+      "label": "WE DEM BOYZ",
+      "type": "dancer",
+      "aliases": [
+        "WE DEM BOYZ"
+      ],
+      "note": "댄스팀. DUCKWRTH 곡을 이 팀의 안무로 커버한 영상의 파트 이름"
     }
   ],
   "people": [

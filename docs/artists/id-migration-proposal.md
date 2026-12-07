@@ -23,12 +23,12 @@
 |---|---:|---:|
 | 파트 전체 | 12798 | |
 | 직접 지정 (person-overrides.json) | 0 | 0.0% |
-| 사람 하나로 정해짐 | 11981 | 93.6% |
+| 사람 하나로 정해짐 | 12009 | 93.8% |
 | 성을 뺀 이름으로 정해짐 (확인 필요) | 259 | 2.0% |
-| 단체 파트·솔로 (사람을 정하지 않음, 정상) | 501 | 3.9% |
+| 단체 파트·솔로 (사람을 정하지 않음, 정상) | 524 | 4.1% |
 | 같은 이름이 둘 이상 | 0 | 0.0% |
-| 아티스트의 멤버가 아직 하나도 등록 안 됨 | 23 | 0.2% |
-| 멤버는 등록됐지만 그 이름이 없음 (미등록·오타·다른 표기) | 34 | 0.3% |
+| 아티스트의 멤버가 아직 하나도 등록 안 됨 | 0 | 0.0% |
+| 멤버는 등록됐지만 그 이름이 없음 (미등록·오타·다른 표기) | 6 | 0.0% |
 | 아티스트 태그부터 정해지지 않음 | 0 | 0.0% |
 
 ### 성을 뺀 이름으로 정해짐 (확인 필요)
@@ -54,18 +54,5 @@
 
 | 아티스트 ID | 이름 | 파트 수 | 예시 |
 |---|---|---:|---|
-| nct-u | 세훈 | 25 | [1Jg_tTvwoZg](https://www.youtube.com/watch?v=1Jg_tTvwoZg) [vHp-1oOb-iA](https://www.youtube.com/watch?v=vHp-1oOb-iA) [OYRDBmMaJPQ](https://www.youtube.com/watch?v=OYRDBmMaJPQ) |
 | itzy | SGF | 6 | [DkAi2WMT-4I](https://www.youtube.com/watch?v=DkAi2WMT-4I) |
-| blackpink | 리아 | 3 | [JJpBzaPYz80](https://www.youtube.com/watch?v=JJpBzaPYz80) [2gzgt8Ciaa8](https://www.youtube.com/watch?v=2gzgt8Ciaa8) [YTzYpZQlAcE](https://www.youtube.com/watch?v=YTzYpZQlAcE) |
-
-### 멤버가 아직 등록 안 된 아티스트
-
-| 아티스트 ID | 이름 | 파트 수 | 예시 |
-|---|---|---:|---|
-| duckwrth | WE DEM BOYZ | 18 | [MXFUF36ncYg](https://www.youtube.com/watch?v=MXFUF36ncYg) [gobngvj3nfM](https://www.youtube.com/watch?v=gobngvj3nfM) |
-| artbeat-v | 유빈 | 1 | [nXI-vCrarsw](https://www.youtube.com/watch?v=nXI-vCrarsw) |
-| artbeat-v | 세영 | 1 | [nXI-vCrarsw](https://www.youtube.com/watch?v=nXI-vCrarsw) |
-| artbeat-v | 가은 | 1 | [nXI-vCrarsw](https://www.youtube.com/watch?v=nXI-vCrarsw) |
-| artbeat-v | 유진 | 1 | [nXI-vCrarsw](https://www.youtube.com/watch?v=nXI-vCrarsw) |
-| artbeat-v | 하은 | 1 | [nXI-vCrarsw](https://www.youtube.com/watch?v=nXI-vCrarsw) |
 

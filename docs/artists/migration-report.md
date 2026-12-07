@@ -15,7 +15,7 @@
 | **등록부에 없음** | 0 | 0.0% | artists.json에 해당 이름이 없음 |
 | 합계 | 6127 | | 영상 6574개, 콜라보는 아티스트별로 따로 셈 |
 
-등록부: 원곡 주체 287개, 사람 749명 (검토 전 749명).
+등록부: 원곡 주체 288개, 사람 749명 (검토 전 749명).
 
 ## 0. 직접 지정한 태그 (src/data/artists/tag-overrides.json)
 
@@ -69,6 +69,7 @@
 | `swf-directors-war` 디렉터스 워 | 스트릿 월드 파이터의 미션명 (아티스트 아님) | [0cHzZBTvdSk](https://www.youtube.com/watch?v=0cHzZBTvdSk) 리틀 바다가 되어보겠습니다 #SDF #MEGACREW #ARTBEAT #<br>[rCidR3v3CEc](https://www.youtube.com/watch?v=rCidR3v3CEc) 납치하려다 천 벗기는 순간 기절😵 #SDF #MEGACREW #ARTB<br>[_tdgQGCHVzU](https://www.youtube.com/watch?v=_tdgQGCHVzU) 발목 부상 있는 사람 맞아요?ㄷㄷ #SDF #MEGACREW #ARTBE<br>[hSt-s78TWi0](https://www.youtube.com/watch?v=hSt-s78TWi0) [방구석 여기서요?] Smoke + like JENNIE (SDF 바다 <br>[Ll4Z8J1KzNY](https://www.youtube.com/watch?v=Ll4Z8J1KzNY) #결경 'BAILEY - CAN'T KILL ME(정민준 & 캐스퍼 ve<br>[GeP7x8IKEPM](https://www.youtube.com/watch?v=GeP7x8IKEPM) #윤수 'Royalty SDF(INGYOO) ver.' Dance cov |
 | `bada-lee` 바다 (댄서) | 동명이인: S.E.S. 바다와 다른 사람 (댄서 바다) | [0cHzZBTvdSk](https://www.youtube.com/watch?v=0cHzZBTvdSk) 리틀 바다가 되어보겠습니다 #SDF #MEGACREW #ARTBEAT #<br>[rCidR3v3CEc](https://www.youtube.com/watch?v=rCidR3v3CEc) 납치하려다 천 벗기는 순간 기절😵 #SDF #MEGACREW #ARTB<br>[_tdgQGCHVzU](https://www.youtube.com/watch?v=_tdgQGCHVzU) 발목 부상 있는 사람 맞아요?ㄷㄷ #SDF #MEGACREW #ARTBE<br>[hSt-s78TWi0](https://www.youtube.com/watch?v=hSt-s78TWi0) [방구석 여기서요?] Smoke + like JENNIE (SDF 바다  |
 | `street-world-fighter` 스트릿 월드 파이터 | 방송 프로그램 (아티스트 아님) | - |
+| `we-dem-boyz` WE DEM BOYZ | 댄스팀. DUCKWRTH 곡을 이 팀의 안무로 커버한 영상의 파트 이름 | - |
 
 ## 4. 약한 일치 — 오인식 의심
 
@@ -839,7 +840,7 @@
 
 ## 7. 성별이 비어 있는 아티스트
 
-`swf-directors-war`(6), `street-world-fighter`
+`swf-directors-war`(6), `street-world-fighter`, `we-dem-boyz`
 
 괄호 안은 태그된 횟수. 성별 비율 통계에서 "미분류"로 집계됩니다.
 
