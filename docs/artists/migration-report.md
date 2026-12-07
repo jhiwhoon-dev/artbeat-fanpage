@@ -262,8 +262,8 @@
 | ⬜ `hwasa` 화사 / HWASA | 안혜진 (Ahn Hye-jin) | 마마무 (2014-06 ~ 현재) | `hwasa` |
 | ⬜ `hyolyn` 효린 / HYOLYN | 김효정 (Kim Hyo-jung) | 씨스타 (2010-06 ~ 2017-06)<br>씨스타19 (2011-05 ~ 현재) | `hyolyn` |
 | ⬜ `hueningkai` 휴닝카이 / HUENINGKAI | 휴닝카이 (Kai Kamal Huening) | 투모로우바이투게더 (2019-03 ~ 현재) | - |
-| ⬜ `martin` 마틴 / MARTIN | null (Martin Edwards Park) | CORTIS (2025-08 ~ 현재) | - |
-| ⬜ `james-cortis` 제임스 / JAMES | null (Chao Yufan) | CORTIS (2025-08 ~ 현재) | - |
+| ⬜ `martin` 마틴 / MARTIN | 에드워즈마틴 (Martin Jonathan Edwards) | CORTIS (2025-08 ~ 현재) | - |
+| ⬜ `james-cortis` 제임스 / JAMES | 자오위판 (Chao Yu-fan) | CORTIS (2025-08 ~ 현재) | - |
 | ⬜ `juhoon` 주훈 / JUHOON | 김주훈 (Kim Ju-hoon) | CORTIS (2025-08 ~ 현재) | - |
 | ⬜ `seonghyeon` 성현 / SEONGHYEON | 엄성현 (Eom Seong-hyeon) | CORTIS (2025-08 ~ 현재) | - |
 | ⬜ `keonho` 건호 / KEONHO | 안건호 (Ahn Geon-ho) | CORTIS (2025-08 ~ 현재) | - |

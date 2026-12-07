@@ -6889,8 +6889,8 @@
       "name": "마틴",
       "name_en": "MARTIN",
       "real_name": {
-        "ko": null,
-        "en": "Martin Edwards Park"
+        "ko": "에드워즈마틴",
+        "en": "Martin Jonathan Edwards"
       },
       "former_names": [],
       "gender": "M",
@@ -6909,8 +6909,9 @@
       "name": "제임스",
       "name_en": "JAMES",
       "real_name": {
-        "ko": null,
-        "en": "Chao Yufan"
+        "ko": "자오위판",
+        "en": "Chao Yu-fan",
+        "native": "趙雨凡"
       },
       "former_names": [],
       "gender": "M",
