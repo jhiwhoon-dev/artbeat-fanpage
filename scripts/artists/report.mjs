@@ -1,6 +1,6 @@
 // 아티스트 등록부(src/data/artists/artists.json) 변환 리포트 생성기.
 // 기존 영상의 covered_group 태그(이름 문자열)가 artists.json의 어느 act(고유 ID)로 옮겨질지 미리 보여줌.
-// 데이터는 전혀 바꾸지 않고, 결과를 docs/artists/migration-report.md로만 씀.
+// 데이터는 전혀 바꾸지 않고, 결과를 docs/artists/migration-report.md로만 씀. 수동 지정은 src/data/artists/tag-overrides.json.
 //
 // 실행: node scripts/artists/report.mjs
 
@@ -13,6 +13,10 @@ const registry = read('src/data/artists/artists.json');
 const videos = read('src/data/videos.json');
 const dict = read('src/data/covered_groups.json');
 const OUT = path.join(ROOT, 'docs', 'artists', 'migration-report.md');
+const overrides = fs.existsSync(path.join(ROOT, 'src/data/artists/tag-overrides.json'))
+  ? read('src/data/artists/tag-overrides.json').overrides
+  : [];
+const overrideMap = new Map(overrides.map((o) => [`${o.youtube_id}|${o.name}`, o]));
 
 const acts = new Map(registry.acts.map((a) => [a.id, a]));
 const people = new Map(registry.people.map((p) => [p.id, p]));
@@ -82,7 +86,9 @@ function evidence(title, act) {
 const link = (v) => `[${v.youtube_id}](https://www.youtube.com/watch?v=${v.youtube_id})`;
 const md = (s) => String(s).replace(/\|/g, '\\|');
 
-const stats = { tags: 0, ok: 0, none: 0, weak: 0, ambiguous: 0, unknown: 0 };
+const stats = { tags: 0, override: 0, ok: 0, none: 0, weak: 0, ambiguous: 0, unknown: 0 };
+const usedOverrides = new Set();
+const badOverrides = overrides.filter((o) => o.artists.some((id) => !acts.has(id)));
 const weakRows = [], ambiguous = new Map(), unknown = new Map(), noteActs = new Map(), noEvidence = new Map();
 const actCount = new Map();
 
@@ -90,6 +96,14 @@ for (const v of videos) {
   for (const tag of v.covered_group ?? []) {
     for (const piece of splitTag(tag)) {
       stats.tags++;
+      // 수동 지정(tag-overrides.json)이 있으면 그걸 우선
+      const ov = [piece.raw, ...piece.lookup].map((n) => overrideMap.get(`${v.youtube_id}|${n}`)).find(Boolean);
+      if (ov) {
+        stats.override++;
+        usedOverrides.add(ov);
+        for (const id of ov.artists) actCount.set(id, (actCount.get(id) ?? 0) + 1);
+        continue;
+      }
       const { key, ids } = resolve(piece);
       if (!ids.length) {
         stats.unknown++;
@@ -147,6 +161,7 @@ p('## 요약');
 p();
 p('| 구분 | 태그 수 | 비율 | 설명 |');
 p('|---|---:|---:|---|');
+p(`| 직접 지정 | ${stats.override} | ${pct(stats.override)} | tag-overrides.json에 적은 대로 옮김 (검토 결정) |`);
 p(`| 확실 | ${stats.ok} | ${pct(stats.ok)} | ID 하나로 정해지고, 영상 제목에도 아티스트 이름이 있음 |`);
 p(`| 제목 근거 없음 | ${stats.none} | ${pct(stats.none)} | ID 하나로 정해지지만 제목에 이름이 없음 (해시태그만 있는 쇼츠 등). 대부분 정상 |`);
 p(`| **약한 일치 (오인식 의심)** | ${stats.weak} | ${pct(stats.weak)} | 이름이 더 긴 단어 안에만 있음 (예: '화사한', '키가'). 조사가 붙은 경우·해시태그에 붙여 쓴 경우는 제외 |`);
@@ -155,6 +170,16 @@ p(`| **등록부에 없음** | ${stats.unknown} | ${pct(stats.unknown)} | artist
 p(`| 합계 | ${stats.tags} | | 영상 ${videos.length}개, 콜라보는 아티스트별로 따로 셈 |`);
 p();
 p(`등록부: 원곡 주체 ${registry.acts.length}개, 사람 ${registry.people.length}명 (검토 전 ${registry.people.filter((x) => !x.verified).length}명).`);
+p();
+
+p('## 0. 직접 지정한 태그 (src/data/artists/tag-overrides.json)');
+p();
+if (badOverrides.length) p(`**등록부에 없는 ID를 가리키는 항목 ${badOverrides.length}개:** ${badOverrides.map((o) => `${o.youtube_id}(${o.artists.join(',')})`).join(', ')}`);
+const unused = overrides.filter((o) => !usedOverrides.has(o));
+if (unused.length) p(`**영상 태그에서 찾지 못한 항목 ${unused.length}개:** ${unused.map((o) => `${o.youtube_id} '${o.name}'`).join(', ')}`);
+p('| 영상 | 태그 안 이름 | → | 메모 |');
+p('|---|---|---|---|');
+for (const o of overrides) p(`| [${o.youtube_id}](https://www.youtube.com/watch?v=${o.youtube_id}) | ${md(o.name)} | ${o.artists.length ? o.artists.map((id) => `\`${id}\``).join(', ') : '(삭제)'} | ${md(o.note ?? '')} |`);
 p();
 
 p('## 1. 사전(covered_groups.json)에서 정리된 것');

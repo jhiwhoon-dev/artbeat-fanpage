@@ -293,15 +293,6 @@
       ]
     },
     {
-      "id": "bellie",
-      "name": "bellie",
-      "label": "bellie",
-      "type": "solo",
-      "aliases": [
-        "bellie"
-      ]
-    },
-    {
       "id": "big-boss-vette",
       "name": "Big Boss Vette",
       "label": "Big Boss Vette",
@@ -431,15 +422,6 @@
       ]
     },
     {
-      "id": "cj",
-      "name": "CJ",
-      "label": "CJ",
-      "type": "solo",
-      "aliases": [
-        "CJ"
-      ]
-    },
-    {
       "id": "clc",
       "name": "CLC",
       "label": "CLC",
@@ -495,6 +477,7 @@
       "name": "DAILY:DIRECTION",
       "label": "DAILY:DIRECTION",
       "type": "group",
+      "gender": "M",
       "aliases": [
         "DAILY:DIRECTION"
       ]
@@ -539,6 +522,7 @@
       "name": "DeeWunn",
       "label": "DeeWunn",
       "type": "solo",
+      "gender": "M",
       "aliases": [
         "DeeWunn"
       ]
@@ -548,6 +532,7 @@
       "name": "DJ tjaey",
       "label": "DJ tjaey",
       "type": "solo",
+      "gender": "M",
       "aliases": [
         "DJ tjaey"
       ]
@@ -584,15 +569,6 @@
       ]
     },
     {
-      "id": "el-cherry-scom",
-      "name": "El Cherry Scom",
-      "label": "El Cherry Scom",
-      "type": "solo",
-      "aliases": [
-        "El Cherry Scom"
-      ]
-    },
-    {
       "id": "boys-planet-en-butter",
       "name": "En Butter",
       "label": "En Butter",
@@ -622,7 +598,8 @@
       "gender": "M",
       "person": "heeseung",
       "aliases": [
-        "EVAN"
+        "EVAN",
+        "에반"
       ],
       "note": "ENHYPEN 희승이 2026-03 탈퇴 후 솔로 활동명 EVAN으로 활동"
     },
@@ -668,17 +645,6 @@
         "f(x)",
         "에프엑스"
       ]
-    },
-    {
-      "id": "fiestar",
-      "name": "FIESTAR",
-      "label": "FIESTAR",
-      "type": "group",
-      "gender": "F",
-      "aliases": [
-        "FIESTAR"
-      ],
-      "note": "소속 관계 표시용으로 추가 (커버 태그에는 아직 없음)"
     },
     {
       "id": "fifth-harmony",
@@ -1291,6 +1257,7 @@
       "name": "Nick & Sammy",
       "label": "Nick & Sammy",
       "type": "solo",
+      "gender": "M",
       "aliases": [
         "Nick & Sammy",
         "닉앤쌔미"
@@ -1322,6 +1289,7 @@
       "name": "OURBIRTHDAY",
       "label": "OURBIRTHDAY",
       "type": "group",
+      "gender": "F",
       "aliases": [
         "OURBIRTHDAY"
       ]
@@ -1362,13 +1330,34 @@
     {
       "id": "produce-101",
       "name": "PRODUCE 101",
-      "label": "PRODUCE 101",
+      "label": "PRODUCE 101 (시즌1)",
       "type": "program",
+      "gender": "F",
       "aliases": [
         "PRODUCE 101",
-        "PRODUCE X 101"
-      ],
-      "note": "별칭에 PRODUCE X 101(남자)이 섞여 있음. 시즌(101 여자 / 101 시즌2 남자 / X 101 / JAPAN)별로 나눌지 확인 필요"
+        "Produce101"
+      ]
+    },
+    {
+      "id": "produce-101-japan",
+      "name": "PRODUCE 101 JAPAN",
+      "label": "PRODUCE 101 JAPAN",
+      "type": "program",
+      "gender": "M",
+      "aliases": [
+        "PRODUCE 101 JAPAN"
+      ]
+    },
+    {
+      "id": "produce-101-s2",
+      "name": "PRODUCE 101 시즌2",
+      "label": "PRODUCE 101 (시즌2)",
+      "type": "program",
+      "gender": "M",
+      "aliases": [
+        "PRODUCE 101 시즌2",
+        "프로듀스101 시즌2"
+      ]
     },
     {
       "id": "produce-48",
@@ -1379,6 +1368,17 @@
       "aliases": [
         "PRODUCE 48",
         "프로듀스48"
+      ]
+    },
+    {
+      "id": "produce-x-101",
+      "name": "PRODUCE X 101",
+      "label": "PRODUCE X 101",
+      "type": "program",
+      "gender": "M",
+      "aliases": [
+        "PRODUCE X 101",
+        "프로듀스X101"
       ]
     },
     {
@@ -1525,6 +1525,7 @@
       "name": "SHASHA",
       "label": "SHASHA",
       "type": "solo",
+      "gender": "F",
       "aliases": [
         "SHASHA",
         "샤샤"
@@ -1546,6 +1547,7 @@
       "name": "SIA JIWOO",
       "label": "SIA JIWOO",
       "type": "solo",
+      "gender": "F",
       "aliases": [
         "SIA JIWOO",
         "시아지우"
@@ -1556,7 +1558,8 @@
       "name": "SIXC",
       "label": "SIXC",
       "type": "unit",
-      "parent": "produce-101",
+      "gender": "M",
+      "parent": "produce-x-101",
       "aliases": [
         "SIXC"
       ]
@@ -1566,10 +1569,13 @@
       "name": "Soomile",
       "label": "Soomile",
       "type": "solo",
+      "gender": "M",
+      "artbeat_member": "kim-suhwan",
       "aliases": [
         "Soomile",
         "수마일"
-      ]
+      ],
+      "note": "ARTBEAT 멤버 김수환의 활동명"
     },
     {
       "id": "stayc",
@@ -1675,6 +1681,7 @@
       "name": "Tobii",
       "label": "Tobii",
       "type": "solo",
+      "gender": "M",
       "aliases": [
         "Tobii"
       ]
@@ -1769,6 +1776,7 @@
       "name": "UNCHILD",
       "label": "UNCHILD",
       "type": "group",
+      "gender": "F",
       "aliases": [
         "UNCHILD",
         "언차일드"
@@ -1868,8 +1876,7 @@
       "gender": "M",
       "aliases": [
         "WOODZ"
-      ],
-      "note": "별칭 '위너'는 WINNER와 겹쳐서 제거함 (원래 사전: WOODZ aliases ['위너'] — 확인 필요)"
+      ]
     },
     {
       "id": "x1",
@@ -1907,6 +1914,7 @@
       "name": "XUM",
       "label": "XUM",
       "type": "project",
+      "gender": "F",
       "aliases": [
         "XUM"
       ]
@@ -1936,19 +1944,6 @@
       ]
     },
     {
-      "id": "yezi",
-      "name": "YEZI",
-      "label": "YEZI (FIESTAR)",
-      "type": "solo",
-      "gender": "F",
-      "person": "yezi",
-      "aliases": [
-        "YEZI",
-        "예지"
-      ],
-      "note": "예지(ITZY)와 동명이인. 사전의 'YEZI'로 태그된 영상 4개는 제목이 모두 'YEJI'라 ITZY 예지의 곡으로 보임 — 옮길 때 yeji로 바꾸는 것을 제안"
-    },
-    {
       "id": "young-posse",
       "name": "YOUNG POSSE",
       "label": "YOUNG POSSE",
@@ -1975,7 +1970,8 @@
       "name": "갓츄",
       "label": "갓츄",
       "type": "unit",
-      "parent": "produce-101",
+      "gender": "M",
+      "parent": "produce-x-101",
       "aliases": [
         "갓츄"
       ]
@@ -1986,7 +1982,7 @@
       "label": "국민의 아들",
       "type": "unit",
       "gender": "M",
-      "parent": "produce-101",
+      "parent": "produce-101-s2",
       "aliases": [
         "국민의 아들"
       ]
@@ -2063,11 +2059,12 @@
       "id": "swf-directors-war",
       "name": "디렉터스 워",
       "label": "디렉터스 워",
-      "type": "unit",
+      "type": "program",
       "parent": "street-world-fighter",
       "aliases": [
         "디렉터스 워"
-      ]
+      ],
+      "note": "스트릿 월드 파이터의 미션명 (아티스트 아님)"
     },
     {
       "id": "lovelyz",
@@ -2200,7 +2197,7 @@
       "aliases": [
         "바다"
       ],
-      "note": "S.E.S. 바다와 동명이인. 태그된 영상 4개가 모두 SDF 메가크루 무대라 댄서 바다로 추정 — 확인 필요"
+      "note": "동명이인: S.E.S. 바다와 다른 사람 (댄서 바다)"
     },
     {
       "id": "park-nam-jung",
@@ -2295,6 +2292,7 @@
       "name": "서이브",
       "label": "서이브",
       "type": "solo",
+      "gender": "F",
       "aliases": [
         "서이브"
       ]
@@ -2348,6 +2346,7 @@
       "name": "소녀온탑",
       "label": "소녀온탑",
       "type": "project",
+      "gender": "F",
       "parent": "produce-101",
       "aliases": [
         "소녀온탑"
@@ -2362,8 +2361,7 @@
       "person": "soyeon-idle",
       "aliases": [
         "소연"
-      ],
-      "note": "사전에 같은 이름이 두 번 등록돼 있었음. 전소연(i-dle)인지 다른 소연인지 확인 필요"
+      ]
     },
     {
       "id": "soojin",
@@ -2395,7 +2393,8 @@
       "type": "program",
       "aliases": [
         "스트릿 월드 파이터"
-      ]
+      ],
+      "note": "방송 프로그램 (아티스트 아님)"
     },
     {
       "id": "seulgi",
@@ -2569,6 +2568,19 @@
       ]
     },
     {
+      "id": "oh-my-girl-banhana",
+      "name": "오마이걸 반하나",
+      "label": "오마이걸 반하나",
+      "type": "unit",
+      "gender": "F",
+      "parent": "oh-my-girl",
+      "aliases": [
+        "오마이걸 반하나",
+        "오마이걸반하나",
+        "OH MY GIRL BANHANA"
+      ]
+    },
+    {
       "id": "wooah",
       "name": "우아",
       "label": "우아",
@@ -2617,6 +2629,7 @@
       "name": "우지원",
       "label": "우지원",
       "type": "solo",
+      "gender": "F",
       "aliases": [
         "우지원",
         "WOO JEE WON"
@@ -2695,6 +2708,7 @@
       "name": "이바다",
       "label": "이바다",
       "type": "solo",
+      "gender": "F",
       "aliases": [
         "이바다",
         "LEEBADA"
@@ -2730,8 +2744,7 @@
       "gender": "F",
       "aliases": [
         "이하이"
-      ],
-      "note": "별칭 '비비지'는 VIVIZ와 겹쳐서 제거함 (원래 사전: 이하이 aliases ['비비지'] — 확인 필요)"
+      ]
     },
     {
       "id": "lee-hyori",
@@ -2925,7 +2938,8 @@
       "name": "크레파스",
       "label": "크레파스",
       "type": "unit",
-      "parent": "produce-101",
+      "gender": "M",
+      "parent": "produce-x-101",
       "aliases": [
         "크레파스"
       ]
@@ -3141,6 +3155,7 @@
       "name": "힛지스",
       "label": "힛지스",
       "type": "group",
+      "gender": "F",
       "aliases": [
         "힛지스",
         "HITGS"
@@ -3148,29 +3163,6 @@
     }
   ],
   "people": [
-    {
-      "id": "heeseung",
-      "name": "EVAN",
-      "name_en": "EVAN",
-      "real_name": {
-        "ko": "이희승",
-        "en": "Lee Hee-seung"
-      },
-      "former_names": [
-        "희승",
-        "HEESEUNG"
-      ],
-      "gender": "M",
-      "memberships": [
-        {
-          "act": "enhypen",
-          "from": "2020-11",
-          "to": "2026-03"
-        }
-      ],
-      "solo": "evan",
-      "verified": false
-    },
     {
       "id": "rm",
       "name": "RM",
@@ -4848,6 +4840,29 @@
       "verified": false
     },
     {
+      "id": "heeseung",
+      "name": "에반",
+      "name_en": "EVAN",
+      "real_name": {
+        "ko": "이희승",
+        "en": "Lee Hee-seung"
+      },
+      "former_names": [
+        "희승",
+        "HEESEUNG"
+      ],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "enhypen",
+          "from": "2020-11",
+          "to": "2026-03"
+        }
+      ],
+      "solo": "evan",
+      "verified": false
+    },
+    {
       "id": "s-coups",
       "name": "에스쿱스",
       "name_en": "S.COUPS",
@@ -4979,23 +4994,6 @@
         }
       ],
       "solo": "yeji",
-      "verified": false
-    },
-    {
-      "id": "yezi",
-      "name": "예지",
-      "name_en": "YEZI",
-      "real_name": null,
-      "former_names": [],
-      "gender": "F",
-      "memberships": [
-        {
-          "act": "fiestar",
-          "from": "2012-08",
-          "to": null
-        }
-      ],
-      "solo": "yezi",
       "verified": false
     },
     {

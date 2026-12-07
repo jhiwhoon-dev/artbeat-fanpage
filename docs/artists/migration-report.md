@@ -7,14 +7,41 @@
 
 | 구분 | 태그 수 | 비율 | 설명 |
 |---|---:|---:|---|
-| 확실 | 3294 | 53.8% | ID 하나로 정해지고, 영상 제목에도 아티스트 이름이 있음 |
-| 제목 근거 없음 | 2817 | 46.0% | ID 하나로 정해지지만 제목에 이름이 없음 (해시태그만 있는 쇼츠 등). 대부분 정상 |
-| **약한 일치 (오인식 의심)** | 11 | 0.2% | 이름이 더 긴 단어 안에만 있음 (예: '화사한', '키가'). 조사가 붙은 경우·해시태그에 붙여 쓴 경우는 제외 |
-| **동명이인 (선택 필요)** | 3 | 0.0% | 같은 이름의 아티스트가 둘 이상 |
+| 직접 지정 | 21 | 0.3% | tag-overrides.json에 적은 대로 옮김 (검토 결정) |
+| 확실 | 3293 | 53.8% | ID 하나로 정해지고, 영상 제목에도 아티스트 이름이 있음 |
+| 제목 근거 없음 | 2811 | 45.9% | ID 하나로 정해지지만 제목에 이름이 없음 (해시태그만 있는 쇼츠 등). 대부분 정상 |
+| **약한 일치 (오인식 의심)** | 0 | 0.0% | 이름이 더 긴 단어 안에만 있음 (예: '화사한', '키가'). 조사가 붙은 경우·해시태그에 붙여 쓴 경우는 제외 |
+| **동명이인 (선택 필요)** | 0 | 0.0% | 같은 이름의 아티스트가 둘 이상 |
 | **등록부에 없음** | 0 | 0.0% | artists.json에 해당 이름이 없음 |
 | 합계 | 6125 | | 영상 6573개, 콜라보는 아티스트별로 따로 셈 |
 
-등록부: 원곡 주체 288개, 사람 176명 (검토 전 176명).
+등록부: 원곡 주체 287개, 사람 175명 (검토 전 175명).
+
+## 0. 직접 지정한 태그 (src/data/artists/tag-overrides.json)
+
+| 영상 | 태그 안 이름 | → | 메모 |
+|---|---|---|---|
+| [37rYpc9d4S4](https://www.youtube.com/watch?v=37rYpc9d4S4) | 키 | `txt` | 오인식: 투모로우바이투게더 곡 |
+| [lzzAoszN1lk](https://www.youtube.com/watch?v=lzzAoszN1lk) | IVE | `alpha-drive-one` | 오인식: ALPHA DRIVE ONE 곡 |
+| [zbIvUUj9vCo](https://www.youtube.com/watch?v=zbIvUUj9vCo) | IVE | `triples` | 오인식: tripleS 곡 |
+| [K3hpqsxrgOQ](https://www.youtube.com/watch?v=K3hpqsxrgOQ) | 화사 | `hitgs` | 오인식: 힛지스 곡 ('화사한'에서 잘못 인식) |
+| [CiJwDu0Jh1M](https://www.youtube.com/watch?v=CiJwDu0Jh1M) | TEN | `wjsn-chocome` | 오인식: 우주소녀 쪼꼬미 곡 |
+| [XSqXlPqzp9A](https://www.youtube.com/watch?v=XSqXlPqzp9A) | 오마이걸 | `oh-my-girl-banhana` | 오마이걸 반하나 곡 |
+| [yS0nPVXNjao](https://www.youtube.com/watch?v=yS0nPVXNjao) | 이하이 | (삭제) | 태그 삭제 |
+| [Z1ultaMglos](https://www.youtube.com/watch?v=Z1ultaMglos) | TEN | (삭제) | 태그 삭제 |
+| [m6lIr-usc24](https://www.youtube.com/watch?v=m6lIr-usc24) | IVE | `ive` | 확인함: 맞음 |
+| [-zronsQ-dHI](https://www.youtube.com/watch?v=-zronsQ-dHI) | Kep1er | `kep1er` | 확인함: 맞음 |
+| [npr3bsfT1mk](https://www.youtube.com/watch?v=npr3bsfT1mk) | 청하 | `chungha` | 확인함: 맞음 |
+| [lw3GazwbfSg](https://www.youtube.com/watch?v=lw3GazwbfSg) | YEZI | `yeji` | 사전의 YEZI = ITZY 예지 |
+| [wJmbLz-YOqo](https://www.youtube.com/watch?v=wJmbLz-YOqo) | YEZI | `yeji` | 사전의 YEZI = ITZY 예지 |
+| [jRBASO0eKok](https://www.youtube.com/watch?v=jRBASO0eKok) | YEZI | `yeji` | 사전의 YEZI = ITZY 예지 |
+| [o39OARNEv20](https://www.youtube.com/watch?v=o39OARNEv20) | YEZI | `yeji` | 사전의 YEZI = ITZY 예지 |
+| [OV7pu6I97Ko](https://www.youtube.com/watch?v=OV7pu6I97Ko) | bellie | `billie-eilish` | 오기: Billie Eilish |
+| [nUHTZH1ZZcc](https://www.youtube.com/watch?v=nUHTZH1ZZcc) | PRODUCE 101 | `produce-x-101` | PRODUCE X 101 곡 |
+| [ucJgN9snwmg](https://www.youtube.com/watch?v=ucJgN9snwmg) | PRODUCE 101 | `produce-x-101` | PRODUCE X 101 곡 |
+| [KrFEijPgetY](https://www.youtube.com/watch?v=KrFEijPgetY) | PRODUCE 101 | `produce-x-101` | PRODUCE X 101 곡 |
+| [6TM8PdRibYo](https://www.youtube.com/watch?v=6TM8PdRibYo) | PRODUCE 101 | `produce-101-japan` | PRODUCE 101 JAPAN 곡 |
+| [Hu4WZjCXESw](https://www.youtube.com/watch?v=Hu4WZjCXESw) | PRODUCE 101 | `produce-101` | PRODUCE 101 시즌1 곡 (확인함) |
 
 ## 1. 사전(covered_groups.json)에서 정리된 것
 
@@ -28,11 +55,6 @@
 
 등록부에서 같은 별칭을 쓰는 아티스트:
 
-- `예지` → `yezi` YEZI (FIESTAR) / `yeji` 예지 (ITZY)
-
-| 태그 → 후보 | 영상 |
-|---|---|
-| 예지 → yezi / yeji | [KATfif7haiQ](https://www.youtube.com/watch?v=KATfif7haiQ) [방구석 여기서요?] 수진&소연 X 유리&민주 X 예지&류진 - Reflection \| 커<br>[2yfc0CzHW8U](https://www.youtube.com/watch?v=2yfc0CzHW8U) 수진&소연 X 유리&민주 X 예지&류진 - Reflection \| 커버댄스 Dance Co<br>[g2bT5-rDlNg](https://www.youtube.com/watch?v=g2bT5-rDlNg) [AB] 수진&소연 X 유리&민주 X 예지&류진 - Reflection \| 커버댄스 Dan |
 
 ## 3. 확인 필요로 표시한 아티스트
 
@@ -41,15 +63,12 @@
 | `afterschool` AFTERSCHOOL | 소속 관계 표시용으로 추가 (커버 태그에는 아직 없음) | - |
 | `block-b` Block B | 소속 관계 표시용으로 추가 (커버 태그에는 아직 없음) | - |
 | `evan` EVAN | ENHYPEN 희승이 2026-03 탈퇴 후 솔로 활동명 EVAN으로 활동 | [05dfBDu40jE](https://www.youtube.com/watch?v=05dfBDu40jE) 갈 길 잃은 카감과 그걸 찾아내는 너ㅋㅋ #DeathofMe #ARTBE<br>[T9tVtnG6r4w](https://www.youtube.com/watch?v=T9tVtnG6r4w) 성장캐의 표본🌱 #DeathofMe #ARTBEAT #방구석여기서요<br>[gZIhXH3tu_Q](https://www.youtube.com/watch?v=gZIhXH3tu_Q) [방구석 여기서요?] 에반 EVAN - Death of Me \| 커버댄스 |
-| `fiestar` FIESTAR | 소속 관계 표시용으로 추가 (커버 태그에는 아직 없음) | - |
 | `fin-k-l` Fin.K.L | 소속 관계 표시용으로 추가 (커버 태그에는 아직 없음) | - |
-| `produce-101` PRODUCE 101 | 별칭에 PRODUCE X 101(남자)이 섞여 있음. 시즌(101 여자 / 101 시즌2 남자 / X 101 / JAPAN)별로 나눌지 확인 필요 | [nUHTZH1ZZcc](https://www.youtube.com/watch?v=nUHTZH1ZZcc) 늘 궁금했던 실루엣과 그 정체 공개까지!!🫢 'PRODUCE X 101<br>[6TM8PdRibYo](https://www.youtube.com/watch?v=6TM8PdRibYo) 유카 화이팅!! 'PRODUCE 101 JAPAN - LEAP HIGH'<br>[Hu4WZjCXESw](https://www.youtube.com/watch?v=Hu4WZjCXESw) 'Produce101 - Bang Bang' Dance Cover #민서<br>[ucJgN9snwmg](https://www.youtube.com/watch?v=ucJgN9snwmg) [100만공약_AB] PRODUCE X 101 - _지마 (X1-MA) <br>[KrFEijPgetY](https://www.youtube.com/watch?v=KrFEijPgetY) [100만공약_여기서요?] 감독님의 PRODUCE X 101 - _지마 |
+| `soomile` Soomile | ARTBEAT 멤버 김수환의 활동명 | [CVymb8yIl6U](https://www.youtube.com/watch?v=CVymb8yIl6U) #유진 '수마일 - SMILE (feat. 달지)' Dance Cover |
 | `wonder-girls` Wonder Girls | 소속 관계 표시용으로 추가 (커버 태그에는 아직 없음) | - |
-| `woodz` WOODZ | 별칭 '위너'는 WINNER와 겹쳐서 제거함 (원래 사전: WOODZ aliases ['위너'] — 확인 필요) | - |
-| `yezi` YEZI (FIESTAR) | 예지(ITZY)와 동명이인. 사전의 'YEZI'로 태그된 영상 4개는 제목이 모두 'YEJI'라 ITZY 예지의 곡으로 보임 — 옮길 때 yeji로 바꾸는 것을 제안 | [lw3GazwbfSg](https://www.youtube.com/watch?v=lw3GazwbfSg) YEJI X GISELLE X JULIE - Toxic \| 커버댄스 Da<br>[wJmbLz-YOqo](https://www.youtube.com/watch?v=wJmbLz-YOqo) [AB PRODUCER] YEJI X GISELLE X JULIE - T<br>[jRBASO0eKok](https://www.youtube.com/watch?v=jRBASO0eKok) #정희 'YEJI - 'Air' Dance Cover #Jeonghee<br>[o39OARNEv20](https://www.youtube.com/watch?v=o39OARNEv20) #세영 #서아 'YEJI - 'Air' Dance Cover #Seyou |
-| `bada-lee` 바다 (댄서) | S.E.S. 바다와 동명이인. 태그된 영상 4개가 모두 SDF 메가크루 무대라 댄서 바다로 추정 — 확인 필요 | [0cHzZBTvdSk](https://www.youtube.com/watch?v=0cHzZBTvdSk) 리틀 바다가 되어보겠습니다 #SDF #MEGACREW #ARTBEAT #<br>[rCidR3v3CEc](https://www.youtube.com/watch?v=rCidR3v3CEc) 납치하려다 천 벗기는 순간 기절😵 #SDF #MEGACREW #ARTB<br>[_tdgQGCHVzU](https://www.youtube.com/watch?v=_tdgQGCHVzU) 발목 부상 있는 사람 맞아요?ㄷㄷ #SDF #MEGACREW #ARTBE<br>[hSt-s78TWi0](https://www.youtube.com/watch?v=hSt-s78TWi0) [방구석 여기서요?] Smoke + like JENNIE (SDF 바다  |
-| `soyeon` 소연 | 사전에 같은 이름이 두 번 등록돼 있었음. 전소연(i-dle)인지 다른 소연인지 확인 필요 | [vcBSMAjgLr0](https://www.youtube.com/watch?v=vcBSMAjgLr0) 중간에 의상 체인지 나만 설레? ‘SOYEON - ice blue rab<br>[KATfif7haiQ](https://www.youtube.com/watch?v=KATfif7haiQ) [방구석 여기서요?] 수진&소연 X 유리&민주 X 예지&류진 - Refl<br>[2yfc0CzHW8U](https://www.youtube.com/watch?v=2yfc0CzHW8U) 수진&소연 X 유리&민주 X 예지&류진 - Reflection \| 커버댄<br>[g2bT5-rDlNg](https://www.youtube.com/watch?v=g2bT5-rDlNg) [AB] 수진&소연 X 유리&민주 X 예지&류진 - Reflection  |
-| `lee-hi` 이하이 | 별칭 '비비지'는 VIVIZ와 겹쳐서 제거함 (원래 사전: 이하이 aliases ['비비지'] — 확인 필요) | [yS0nPVXNjao](https://www.youtube.com/watch?v=yS0nPVXNjao) 🛜 에겐녀들의 바라밤🫶🏻 #세영 #헤림 #세이하이 #Seyoung <br>[BI2-QU00Q_Y](https://www.youtube.com/watch?v=BI2-QU00Q_Y) [방구석 여기서요?] 이하이 LEE HI - 한숨 BREATHE \| Ho |
+| `swf-directors-war` 디렉터스 워 | 스트릿 월드 파이터의 미션명 (아티스트 아님) | [0cHzZBTvdSk](https://www.youtube.com/watch?v=0cHzZBTvdSk) 리틀 바다가 되어보겠습니다 #SDF #MEGACREW #ARTBEAT #<br>[rCidR3v3CEc](https://www.youtube.com/watch?v=rCidR3v3CEc) 납치하려다 천 벗기는 순간 기절😵 #SDF #MEGACREW #ARTB<br>[_tdgQGCHVzU](https://www.youtube.com/watch?v=_tdgQGCHVzU) 발목 부상 있는 사람 맞아요?ㄷㄷ #SDF #MEGACREW #ARTBE<br>[hSt-s78TWi0](https://www.youtube.com/watch?v=hSt-s78TWi0) [방구석 여기서요?] Smoke + like JENNIE (SDF 바다 <br>[Ll4Z8J1KzNY](https://www.youtube.com/watch?v=Ll4Z8J1KzNY) #결경 'BAILEY - CAN'T KILL ME(정민준 & 캐스퍼 ve<br>[GeP7x8IKEPM](https://www.youtube.com/watch?v=GeP7x8IKEPM) #윤수 'Royalty SDF(INGYOO) ver.' Dance cov |
+| `bada-lee` 바다 (댄서) | 동명이인: S.E.S. 바다와 다른 사람 (댄서 바다) | [0cHzZBTvdSk](https://www.youtube.com/watch?v=0cHzZBTvdSk) 리틀 바다가 되어보겠습니다 #SDF #MEGACREW #ARTBEAT #<br>[rCidR3v3CEc](https://www.youtube.com/watch?v=rCidR3v3CEc) 납치하려다 천 벗기는 순간 기절😵 #SDF #MEGACREW #ARTB<br>[_tdgQGCHVzU](https://www.youtube.com/watch?v=_tdgQGCHVzU) 발목 부상 있는 사람 맞아요?ㄷㄷ #SDF #MEGACREW #ARTBE<br>[hSt-s78TWi0](https://www.youtube.com/watch?v=hSt-s78TWi0) [방구석 여기서요?] Smoke + like JENNIE (SDF 바다  |
+| `street-world-fighter` 스트릿 월드 파이터 | 방송 프로그램 (아티스트 아님) | - |
 
 ## 4. 약한 일치 — 오인식 의심
 
@@ -57,17 +76,6 @@
 
 | 영상 | 제목 | 태그 → 아티스트 |
 |---|---|---|
-| [37rYpc9d4S4](https://www.youtube.com/watch?v=37rYpc9d4S4) | 저 키가 몇인것 같아요? #AngelBite #용현 #Yonghyeon | 키 → `key` |
-| [lzzAoszN1lk](https://www.youtube.com/watch?v=lzzAoszN1lk) | 이 실루엣의 주인공은 누구일까요~? 'ALPHA DRIVE ONE - FREAK ALARM' Dance Cover #??? | IVE → `ive` |
-| [m6lIr-usc24](https://www.youtube.com/watch?v=m6lIr-usc24) | Give me the L-O-V-E #xoxz #유빈 #Yubin | IVE → `ive` |
-| [yS0nPVXNjao](https://www.youtube.com/watch?v=yS0nPVXNjao) | 🛜 에겐녀들의 바라밤🫶🏻 #세영 #헤림 #세이하이 #Seyoung #Hyerim #SEHY | 이하이 → `lee-hi` |
-| [zbIvUUj9vCo](https://www.youtube.com/watch?v=zbIvUUj9vCo) | 마지막에 미모 공격은 미친 겁니까?(positive) #깨어 #ARTBEAT #battle | IVE → `ive` |
-| [K3hpqsxrgOQ](https://www.youtube.com/watch?v=K3hpqsxrgOQ) | 화사한 봄에 더 빛나는 그녀들 #sourpatch #릴레이댄스 #RelayDance | 화사 → `hwasa` |
-| [-zronsQ-dHI](https://www.youtube.com/watch?v=-zronsQ-dHI) | 헐 케플러다!! 그리고 배틀 비하인드~🔥 [여기서요? 브이로그 \| S14 ep.2] AB Relay VLOG | Kep1er → `kep1er` |
-| [CiJwDu0Jh1M](https://www.youtube.com/watch?v=CiJwDu0Jh1M) | 하이텐션 폭발! 월요병을 책임지는 슈퍼 히어로들의 등장?💝 #슈퍼그럼요 #shorts | TEN → `ten` |
-| [Z1ultaMglos](https://www.youtube.com/watch?v=Z1ultaMglos) | #abAB 새로운 컨텐츠? 폭망일까🥺 \| Again By AB | TEN → `ten` |
-| [npr3bsfT1mk](https://www.youtube.com/watch?v=npr3bsfT1mk) | [AB] 갓청하님과 함께 한 '벌써 12시' 리액션 \| Chungha - Gotta go dance cover with Chu | 청하 → `chungha` |
-| [XSqXlPqzp9A](https://www.youtube.com/watch?v=XSqXlPqzp9A) | [AB VLOG] 시은이의 '오마이걸반하나 - 바나나 알러지 원숭이' 댄스 비디오 촬영 브이로그 \| SiEun VLOG \| 전 | 오마이걸 → `oh-my-girl` |
 
 ## 5. 등록부에 없는 이름
 
@@ -79,7 +87,6 @@
 
 | 사람 | 본명 | 소속 (기간) | 솔로 |
 |---|---|---|---|
-| ⬜ `heeseung` EVAN / EVAN | 이희승 (Lee Hee-seung) | ENHYPEN (2020-11 ~ 2026-03) | `evan` |
 | ⬜ `rm` RM / RM | 김남준 (Kim Nam-joon) | 방탄소년단 (2013-06 ~ 현재) | - |
 | ⬜ `gaeul` 가을 / GAEUL | 김가을 (Kim Ga-eul) | IVE (2021-12 ~ 현재) | - |
 | ⬜ `kyungmin` 경민 / KYUNGMIN | 이경민 (Lee Kyung-min) | 투어스 (2024-01 ~ 현재) | - |
@@ -159,6 +166,7 @@
 | ⬜ `an-yujin` 안유진 / AN YUJIN | 안유진 (An Yu-jin) | IZ*ONE (2018-10 ~ 2021-04)<br>IVE (2021-12 ~ 현재) | `an-yujin` |
 | ⬜ `annie` 애니 / ANNIE | 문서윤 (Moon Seo-yoon) | ALLDAY PROJECT (2025-06 ~ 현재) | - |
 | ⬜ `anton` 앤톤 / ANTON | 이찬영 (Anton Lee) | RIIZE (2023-09 ~ 현재) | - |
+| ⬜ `heeseung` 에반 / EVAN | 이희승 (Lee Hee-seung) | ENHYPEN (2020-11 ~ 2026-03) | `evan` |
 | ⬜ `s-coups` 에스쿱스 / S.COUPS | 최승철 (Choi Seung-cheol) | 세븐틴 (2015-05 ~ 현재) | - |
 | ⬜ `a-na` 에이나 / A-NA | **비어 있음** | Hearts2Hearts (2025-02 ~ 현재) | - |
 | ⬜ `yeonjun` 연준 / YEONJUN | 최연준 (Choi Yeon-jun) | 투모로우바이투게더 (2019-03 ~ 현재) | `yeonjun` |
@@ -166,7 +174,6 @@
 | ⬜ `youngjae-tws` 영재 / YOUNGJAE | 최영재 (Choi Young-jae) | 투어스 (2024-01 ~ 현재) | - |
 | ⬜ `ye-on` 예온 / YE-ON | **비어 있음** | Hearts2Hearts (2025-02 ~ 현재) | - |
 | ⬜ `yeji` 예지 / YEJI | 황예지 (Hwang Ye-ji) | ITZY (2019-02 ~ 현재) | `yeji` |
-| ⬜ `yezi` 예지 / YEZI | **비어 있음** | FIESTAR (2012-08 ~ 현재) | `yezi` |
 | ⬜ `woozi` 우지 / WOOZI | 이지훈 (Lee Ji-hoon) | 세븐틴 (2015-05 ~ 현재) | `woozi` |
 | ⬜ `woojin-skz` 우진 / WOOJIN | 김우진 (Kim Woo-jin) | Stray Kids (2018-03 ~ 2019-10) | - |
 | ⬜ `woochan` 우찬 / WOOCHAN | 조우찬 (Jo Woo-chan) | ALLDAY PROJECT (2025-06 ~ 현재) | - |
@@ -258,7 +265,7 @@
 
 ## 7. 성별이 비어 있는 아티스트
 
-`bellie`(1), `cj`, `daily-direction`(1), `deewunn`(1), `dj-tjaey`(1), `el-cherry-scom`, `nick-and-sammy`(1), `ourbirthday`(3), `produce-101`(5), `shasha`(1), `sia-jiwoo`(1), `produce101-sixc`(10), `soomile`(1), `tobii`(1), `unchild`(3), `xum`(2), `produce101-gotcha`(5), `swf-directors-war`(6), `seo-eve`(1), `girls-on-top`(2), `street-world-fighter`, `woo-jee-won`(1), `leebada`(2), `produce101-crayons`(4), `hitgs`(25)
+`swf-directors-war`(6), `street-world-fighter`
 
 괄호 안은 태그된 횟수. 성별 비율 통계에서 "미분류"로 집계됩니다.
 
