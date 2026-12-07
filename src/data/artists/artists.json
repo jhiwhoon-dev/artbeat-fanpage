@@ -7208,7 +7208,11 @@
       "id": "haum",
       "name": "하음",
       "name_en": "HAUM",
-      "real_name": null,
+      "real_name": {
+        "ko": "곽하음",
+        "en": "Kwak Haeum",
+        "native": "郭河音"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -7223,9 +7227,13 @@
     },
     {
       "id": "kya",
-      "name": "카야",
+      "name": "키야",
       "name_en": "KYA",
-      "real_name": null,
+      "real_name": {
+        "ko": "박지우",
+        "en": "Park Jiwoo",
+        "native": "朴祉禹"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -7483,7 +7491,11 @@
       "id": "narin",
       "name": "나린",
       "name_en": "NARIN",
-      "real_name": null,
+      "real_name": {
+        "ko": "나린",
+        "en": "Na Rin",
+        "native": "羅潾"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -7764,7 +7776,11 @@
       "id": "jiwoo-nmixx",
       "name": "지우",
       "name_en": "JIWOO",
-      "real_name": null,
+      "real_name": {
+        "ko": "김지우",
+        "en": "Kim Jiwoo",
+        "native": "金智佑"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -7863,7 +7879,11 @@
       "id": "mai-izna",
       "name": "마이",
       "name_en": "MAI",
-      "real_name": null,
+      "real_name": {
+        "ko": "토미오카 마이",
+        "en": "Tomioka Mai",
+        "native": "富岡茉衣"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -7900,7 +7920,11 @@
       "id": "koko-izna",
       "name": "코코",
       "name_en": "KOKO",
-      "real_name": null,
+      "real_name": {
+        "ko": "나라이 코코",
+        "en": "Narai Koko",
+        "native": "楢井瑚々"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -9619,7 +9643,11 @@
       "id": "hwall",
       "name": "활",
       "name_en": "HWALL",
-      "real_name": null,
+      "real_name": {
+        "ko": "허현준",
+        "en": "Hur Hyun-jun",
+        "native": "許玹準"
+      },
       "former_names": [],
       "gender": "M",
       "memberships": [
@@ -9776,7 +9804,11 @@
       "id": "seohee",
       "name": "서희",
       "name_en": "SEOHEE",
-      "real_name": null,
+      "real_name": {
+        "ko": "박서희",
+        "en": "Park Seohee",
+        "native": "朴曙喜"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -9793,7 +9825,11 @@
       "id": "seoyeon-tuide",
       "name": "서연",
       "name_en": "SEOYEON",
-      "real_name": null,
+      "real_name": {
+        "ko": "박서연",
+        "en": "Park Seoyeon",
+        "native": "朴書娟"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -9810,7 +9846,10 @@
       "id": "elena",
       "name": "엘레나",
       "name_en": "ELENA",
-      "real_name": null,
+      "real_name": {
+        "ko": "엘레나 예나 권",
+        "en": "Elena Yena Kwon"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -9827,7 +9866,11 @@
       "id": "jia-tuide",
       "name": "지아",
       "name_en": "JIA",
-      "real_name": null,
+      "real_name": {
+        "ko": "박지아",
+        "en": "Park Jia",
+        "native": "朴知峨"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -9844,7 +9887,11 @@
       "id": "saki",
       "name": "사키",
       "name_en": "SAKI",
-      "real_name": null,
+      "real_name": {
+        "ko": "마이타 사키",
+        "en": "Maita Saki",
+        "native": "舞田早希"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -9861,7 +9908,11 @@
       "id": "seah",
       "name": "세아",
       "name_en": "SEAH",
-      "real_name": null,
+      "real_name": {
+        "ko": "박세아",
+        "en": "Park Seah",
+        "native": "朴世妸"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -9876,9 +9927,13 @@
     },
     {
       "id": "yi-hani",
-      "name": "이하니",
+      "name": "이하늬",
       "name_en": "YI HANI",
-      "real_name": null,
+      "real_name": {
+        "ko": "이하늬",
+        "en": "Lee Hani",
+        "native": "李하늬"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [

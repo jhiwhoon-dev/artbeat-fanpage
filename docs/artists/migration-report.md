@@ -278,8 +278,8 @@
 | ⬜ `jiyu` 지유 / JIYU | 서지유 (Seo Ji-yu) | KiiiKiii (2025-03 ~ 현재) | - |
 | ⬜ `leesol` 이솔 / LEESOL | 이수민 (Lee Su-min) | KiiiKiii (2025-03 ~ 현재) | - |
 | ⬜ `sui` 수이 / SUI | 이수빈 (Lee Su-bin) | KiiiKiii (2025-03 ~ 현재) | - |
-| ⬜ `haum` 하음 / HAUM | **비어 있음** | KiiiKiii (2025-03 ~ 현재) | - |
-| ⬜ `kya` 카야 / KYA | **비어 있음** | KiiiKiii (2025-03 ~ 현재) | - |
+| ⬜ `haum` 하음 / HAUM | 곽하음 (Kwak Haeum) | KiiiKiii (2025-03 ~ 현재) | - |
+| ⬜ `kya` 키야 / KYA | 박지우 (Park Jiwoo) | KiiiKiii (2025-03 ~ 현재) | - |
 | ⬜ `saerom` 새롬 / SAEROM | 이새롬 (Lee Sae-rom) | 프로미스나인 (2018-01 ~ 2024-12) | - |
 | ⬜ `hayoung` 하영 / HAYOUNG | 송하영 (Song Ha-young) | 프로미스나인 (2018-01 ~ 현재) | - |
 | ⬜ `jiwon-fromis` 지원 / JIWON | 박지원 (Park Ji-won) | 프로미스나인 (2018-01 ~ 현재) | - |
@@ -292,7 +292,7 @@
 | ⬜ `sooin` 수인 / SOOIN | 김수인 (Kim Soo-in) | MEOVV (2024-09 ~ 현재) | - |
 | ⬜ `gawon` 가원 / GAWON | 이가원 (Lee Ga-won) | MEOVV (2024-09 ~ 현재) | - |
 | ⬜ `anna-meovv` 안나 / ANNA | 타나카 안나 (Tanaka Anna) | MEOVV (2024-09 ~ 현재) | - |
-| ⬜ `narin` 나린 / NARIN | **비어 있음** | MEOVV (2024-09 ~ 현재) | - |
+| ⬜ `narin` 나린 / NARIN | 나린 (Na Rin) | MEOVV (2024-09 ~ 현재) | - |
 | ⬜ `ella-meovv` 엘라 / ELLA | 엘라 그로스 (Ella McKenzie Gross) | MEOVV (2024-09 ~ 현재) | - |
 | ⬜ `xiumin` 시우민 / XIUMIN | 김민석 (Kim Min-seok) | EXO (2012-04 ~ 현재) | - |
 | ⬜ `suho` 수호 / SUHO | 김준면 (Kim Jun-myeon) | EXO (2012-04 ~ 현재) | - |
@@ -306,14 +306,14 @@
 | ⬜ `lily` 릴리 / LILY | 박진 (Lily Jin Park) | NMIXX (2022-02 ~ 현재) | - |
 | ⬜ `sullyoon` 설윤 / SULLYOON | 설윤아 (Seol Yoon-a) | NMIXX (2022-02 ~ 현재) | - |
 | ⬜ `bae-nmixx` 배이 / BAE | 배진솔 (Bae Jin-sol) | NMIXX (2022-02 ~ 현재) | - |
-| ⬜ `jiwoo-nmixx` 지우 / JIWOO | **비어 있음** | NMIXX (2022-02 ~ 현재) | - |
+| ⬜ `jiwoo-nmixx` 지우 / JIWOO | 김지우 (Kim Jiwoo) | NMIXX (2022-02 ~ 현재) | - |
 | ⬜ `kyujin` 규진 / KYUJIN | 장규진 (Jang Kyu-jin) | NMIXX (2022-02 ~ 현재) | - |
 | ⬜ `jinni` 지니 / JINNI | 최윤진 (Choi Yoon-jin) | NMIXX (2022-02 ~ 2022-12) | - |
 | ⬜ `yuqi` 우기 / YUQI | 송우기 (Song Yuqi) | i-dle (2018-05 ~ 현재) | - |
 | ⬜ `shuhua` 슈화 / SHUHUA | 예슈화 (Yeh Shuhua) | i-dle (2018-05 ~ 현재) | - |
-| ⬜ `mai-izna` 마이 / MAI | **비어 있음** | izna (2024-11 ~ 현재) | - |
+| ⬜ `mai-izna` 마이 / MAI | 토미오카 마이 (Tomioka Mai) | izna (2024-11 ~ 현재) | - |
 | ⬜ `bang-jeemin` 방지민 / BANG JEEMIN | 방지민 (Bang Jee-min) | izna (2024-11 ~ 현재) | - |
-| ⬜ `koko-izna` 코코 / KOKO | **비어 있음** | izna (2024-11 ~ 현재) | - |
+| ⬜ `koko-izna` 코코 / KOKO | 나라이 코코 (Narai Koko) | izna (2024-11 ~ 현재) | - |
 | ⬜ `ryu-sarang` 유사랑 / RYU SARANG | 유사랑 (Ryu Sa-rang) | izna (2024-11 ~ 현재) | - |
 | ⬜ `choi-jungeun` 최정은 / CHOI JUNGEUN | 최정은 (Choi Jung-eun) | izna (2024-11 ~ 현재) | - |
 | ⬜ `jeong-saebi` 정세비 / JEONG SAEBI | 정세비 (Jeong Sae-bi) | izna (2024-11 ~ 현재) | - |
@@ -393,7 +393,7 @@
 | ⬜ `ju-haknyeon` 주학년 / JU HAKNYEON | 주학년 (Ju Hak-nyeon) | 더보이즈 (2017-12 ~ 2025-06) | - |
 | ⬜ `sunwoo` 선우 / SUNWOO | 김선우 (Kim Sun-woo) | 더보이즈 (2017-12 ~ 현재) | - |
 | ⬜ `eric-tbz` 에릭 / ERIC | 손영재 (Eric Sohn) | 더보이즈 (2017-12 ~ 현재) | - |
-| ⬜ `hwall` 활 / HWALL | **비어 있음** | 더보이즈 (2017-12 ~ 2019-10) | - |
+| ⬜ `hwall` 활 / HWALL | 허현준 (Hur Hyun-jun) | 더보이즈 (2017-12 ~ 2019-10) | - |
 | ⬜ `shownu` 셔누 / SHOWNU | 손현우 (Son Hyun-woo) | 몬스타엑스 (2015-05 ~ 현재) | - |
 | ⬜ `wonho` 원호 / WONHO | 이호석 (Lee Ho-seok) | 몬스타엑스 (2015-05 ~ 2019-10) | - |
 | ⬜ `minhyuk-mx` 민혁 / MINHYUK | 이민혁 (Lee Min-hyuk) | 몬스타엑스 (2015-05 ~ 현재) | - |
@@ -401,13 +401,13 @@
 | ⬜ `hyungwon` 형원 / HYUNGWON | 채형원 (Chae Hyung-won) | 몬스타엑스 (2015-05 ~ 현재) | - |
 | ⬜ `joohoney` 주헌 / JOOHONEY | 이주헌 (Lee Joo-heon) | 몬스타엑스 (2015-05 ~ 현재) | - |
 | ⬜ `im-mx` 아이엠 / I.M | 임창균 (Im Chang-kyun) | 몬스타엑스 (2015-05 ~ 현재) | - |
-| ⬜ `seohee` 서희 / SEOHEE | **비어 있음** | TUIDE (2026-08 ~ 현재) | - |
-| ⬜ `seoyeon-tuide` 서연 / SEOYEON | **비어 있음** | TUIDE (2026-08 ~ 현재) | - |
-| ⬜ `elena` 엘레나 / ELENA | **비어 있음** | TUIDE (2026-08 ~ 현재) | - |
-| ⬜ `jia-tuide` 지아 / JIA | **비어 있음** | TUIDE (2026-08 ~ 현재) | - |
-| ⬜ `saki` 사키 / SAKI | **비어 있음** | TUIDE (2026-08 ~ 현재) | - |
-| ⬜ `seah` 세아 / SEAH | **비어 있음** | TUIDE (2026-08 ~ 현재) | - |
-| ⬜ `yi-hani` 이하니 / YI HANI | **비어 있음** | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `seohee` 서희 / SEOHEE | 박서희 (Park Seohee) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `seoyeon-tuide` 서연 / SEOYEON | 박서연 (Park Seoyeon) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `elena` 엘레나 / ELENA | 엘레나 예나 권 (Elena Yena Kwon) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `jia-tuide` 지아 / JIA | 박지아 (Park Jia) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `saki` 사키 / SAKI | 마이타 사키 (Maita Saki) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `seah` 세아 / SEAH | 박세아 (Park Seah) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `yi-hani` 이하늬 / YI HANI | 이하늬 (Lee Hani) | TUIDE (2026-08 ~ 현재) | - |
 
 ## 7. 성별이 비어 있는 아티스트
 
