@@ -189,3 +189,82 @@ export function assignSongIds(videos, songList = []) {
   }
   return ids;
 }
+
+// ───────── 곡 이름 추정 (멤버 케미 상세의 '함께 커버한 곡' 목록용) ─────────
+// 곡 id별로 묶인 영상 제목들에서 곡명을 고름. 우선순위:
+//   1) songs.json에 등록된 곡이면 그 곡명
+//   2) 제목의 "아티스트 - 곡명" 형식에서 가장 많이 나온 곡명
+//   3) 멤버 이름·채널 공통 태그를 뺀 첫 해시태그 (쇼츠는 '#UP #세영' 처럼 곡명을 해시태그로 쓰는 경우가 많음)
+//   4) 없으면 null (화면에서는 아티스트명 + 대표 영상 제목으로 표시)
+const SONG_RE = /\s-\s+([^|'’"”#\[\]()]+?)\s*(?=\||'|’|"|”|#|\(|\[|$)/;
+const TAG_STOP = new Set(['artbeat', '방구석여기서요', '여기서요', '릴레이댄스', 'relaydance', 'shorts', '오디션중', 'megacrew', 'kpop', 'dance', 'dancecover', '커버댄스', '버스킹', '선배vs신입', 'ab']);
+
+export function buildSongNames(rows, members, songList = []) {
+  // 멤버 이름(성 뺀 이름·영문 이름·닉네임)은 해시태그 후보에서 제외
+  const memberTags = new Set();
+  for (const m of members) {
+    const add = (x) => x && memberTags.add(String(x).toLowerCase().replace(/\s+/g, ''));
+    add(m.name);
+    add(m.name?.slice(1));
+    add(m.nickname);
+    for (const part of String(m.name_en ?? '').split(/\s+/)) add(part);
+    add(m.id?.split('-').slice(1).join(''));
+  }
+  const matchers = songList.map((song) => ({ song, re: songMatcher(song) }));
+  const titles = new Map();
+  for (const v of rows) {
+    if (v[9] < 0) continue;
+    if (!titles.has(v[9])) titles.set(v[9], []);
+    titles.get(v[9]).push(v[1]);
+  }
+  const names = [];
+  for (const [id, list] of titles) {
+    const reg = matchers.find(({ re }) => list.some((t) => re.test(t)));
+    if (reg) {
+      names[id] = reg.song.title;
+      continue;
+    }
+    const cnt = new Map();
+    for (const t of list) {
+      const m = t.match(SONG_RE);
+      if (m) cnt.set(m[1].trim(), (cnt.get(m[1].trim()) ?? 0) + 1);
+    }
+    let best = [...cnt].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+    if (!best) {
+      for (const t of list) {
+        const tag = (t.match(/#([^\s#]+)/g) ?? [])
+          .map((x) => x.slice(1))
+          .find((x) => !TAG_STOP.has(x.toLowerCase()) && !memberTags.has(x.toLowerCase()) && !/^ab_/i.test(x));
+        if (tag) {
+          best = tag;
+          break;
+        }
+      }
+    }
+    names[id] = best;
+  }
+  return Array.from({ length: names.length }, (_, i) => names[i] ?? null);
+}
+
+/**
+ * 아티스트와 곡명이 같은 곡 id를 하나로 합침 (같은 곡을 몇 달 뒤 다시 커버한 경우 등).
+ * rows의 곡 id(인덱스 9)를 새 id로 바꾼 행 배열과, 새 id 기준 곡명 배열을 돌려줌. 곡명을 모르는 곡은 합치지 않음.
+ */
+export function mergeSongsByName(rows, names) {
+  const norm = (x) => String(x).toLowerCase().replace(/[\s.\-_'’"“”!?~·,()]/g, '');
+  const artistsOf = new Map();
+  for (const v of rows) if (v[9] >= 0 && !artistsOf.has(v[9])) artistsOf.set(v[9], [...v[7]].sort((a, b) => a - b).join(','));
+  const keyToNew = new Map();
+  const oldToNew = new Map();
+  const newNames = [];
+  for (const [old, artistKey] of [...artistsOf].sort((a, b) => a[0] - b[0])) {
+    const key = names[old] ? `${artistKey}|${norm(names[old])}` : `id|${old}`;
+    if (!keyToNew.has(key)) {
+      keyToNew.set(key, newNames.length);
+      newNames.push(names[old] ?? null);
+    }
+    oldToNew.set(old, keyToNew.get(key));
+  }
+  const out = rows.map((v) => (v[9] >= 0 ? [...v.slice(0, 9), oldToNew.get(v[9]), ...v.slice(10)] : v));
+  return { rows: out, names: newNames };
+}

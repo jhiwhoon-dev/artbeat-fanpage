@@ -7,7 +7,7 @@ import videos from '../../data/videos.json';
 import members from '../../data/members.json';
 import groupGender from '../../data/group_gender.json';
 import songs from '../../data/songs.json';
-import { buildAnalyticsData } from '../../lib/analytics.mjs';
+import { buildAnalyticsData, buildSongNames, mergeSongsByName } from '../../lib/analytics.mjs';
 import { kstDateString } from '../../lib/stats.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -30,11 +30,15 @@ for (const m of members) {
 }
 const dancers = members.filter(isDancerNow).map((m) => idxById.get(m.id)!);
 
+// 곡명 추정 후, 아티스트·곡명이 같은 곡(몇 달 뒤 다시 커버한 경우 등)은 한 곡으로 합침
+const merged = mergeSongsByName(built.videos, buildSongNames(built.videos, members, songs.songs));
+
 // 멤버가 태그된 영상만: [업로드일, 종류, 조회수, 멤버 index[], youtube_id, 제목, 곡 id, 아티스트 index[]]
 const data = {
-  videos: built.videos.filter((v) => v[8].length).map((v) => [v[2], v[3], v[4], v[8], v[0], v[1], v[9], v[7]]),
+  videos: merged.rows.filter((v) => v[8].length).map((v) => [v[2], v[3], v[4], v[8], v[0], v[1], v[9], v[7]]),
   members: built.members,
   artists: built.artists,
+  songNames: merged.names, // 곡 id → 곡명(추정, 없으면 null)
   dancers,
   today,
   firstDate,
@@ -61,7 +65,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
     </div>
     <p class="section-desc">
       현재 멤버(댄서) <span id="chem-n"></span>명이 같은 곡에 함께 참여한 횟수예요. 색이 짙을수록 함께한 곡이 많아요.
-      같은 곡의 본편·쇼츠·버스킹은 한 곡으로 묶어요(커버 아티스트 태그와 업로드 시기로 추정). 칸을 누르면 두 멤버의 상세 정보가 아래에 나와요.
+      같은 곡의 본편·쇼츠·버스킹·재커버는 한 곡으로 묶어요(커버 아티스트 태그, 업로드 시기, 제목의 곡명으로 추정). 칸을 누르면 두 멤버의 상세 정보가 아래에 나와요.
       이 표는 필터 바의 기간과 무관하게 항상 전체 기간으로 집계하고(종류는 필터 바를 따름), 멤버 범위와 무관하게 항상 현재 멤버만 보여줘요.
     </p>
     <div class="chem-legend" id="chem-legend"></div>
@@ -107,8 +111,8 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
 
   type Row = [string, string, number, number[], string, string, number, number[]];
   type Member = MemberInfo & { role: string | null; joined: string | null };
-  const { videos, members, artists, dancers, today, firstDate, base } = readData<{
-    videos: Row[]; members: Member[]; artists: string[]; dancers: number[]; today: string; firstDate: string; base: string;
+  const { videos, members, artists, songNames, dancers, today, firstDate, base } = readData<{
+    videos: Row[]; members: Member[]; artists: string[]; songNames: (string | null)[]; dancers: number[]; today: string; firstDate: string; base: string;
   }>();
   const DATE = 0, TYPE = 1, VIEWS = 2, MEMBERS = 3, VID = 4, TITLE = 5, SONG = 6, ARTISTS = 7;
   const thisMonth = ym(today);
@@ -151,6 +155,16 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
   let chem: Chem;
   let order: number[] = []; // 화면 순서 → 히트맵 위치
   let selected: [number, number] | null = null; // 히트맵 위치 쌍
+  let songArtist: number | null = null; // 상세의 '함께 커버한 곡'을 이 아티스트로 거름
+  let songsExpanded = false;
+  const SONG_LIMIT = 15;
+  const selectPair = (pair: [number, number]) => {
+    selected = pair;
+    songArtist = null;
+    songsExpanded = false;
+    markSelected();
+    renderDetail();
+  };
 
   // 케미는 쌓인 기록 전체를 보는 지표라 기간 필터와 무관하게 항상 전체 기간 (종류 필터만 적용)
   function computeChem(s: FilterState): Chem {
@@ -294,9 +308,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
   chemGrid.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement).closest<HTMLElement>('.cg-cell');
     if (!t || t.classList.contains('self')) return;
-    selected = [order[Number(t.dataset.r)], order[Number(t.dataset.c)]];
-    markSelected();
-    renderDetail();
+    selectPair([order[Number(t.dataset.r)], order[Number(t.dataset.c)]]);
   });
 
   // 멤버 찾기: 해당 행·열을 표시하고 그 멤버의 최고 케미를 선택
@@ -309,11 +321,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
     chemGrid.querySelector(`.cg-row[data-ri="${i}"]`)!.classList.add('find');
     chemGrid.querySelector(`.cg-col[data-ci="${i}"]`)!.classList.add('find');
     const best = bestPartners(p, 1)[0];
-    if (best) {
-      selected = [p, best.p];
-      markSelected();
-      renderDetail();
-    }
+    if (best) selectPair([p, best.p]);
     const col = chemGrid.querySelector<HTMLElement>(`.cg-col[data-ci="${i}"]`)!;
     chemScroll.scrollTo({ left: Math.max(0, col.offsetLeft - chemScroll.clientWidth / 2), behavior: 'smooth' });
     chemGrid.querySelector<HTMLElement>(`.cg-row[data-ri="${i}"]`)!.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -343,14 +351,47 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
     const last = shared.reduce((m, v) => (v[DATE] > m ? v[DATE] : m), '');
     const recent60 = addDaysLocal(today, -59);
 
-    // 함께 많이 커버한 아티스트 (곡 기준)
-    const artistSongs = new Map<number, Set<number>>();
-    for (const v of shared) if (v[SONG] >= 0) for (const a of v[ARTISTS]) {
-      if (!artistSongs.has(a)) artistSongs.set(a, new Set());
-      artistSongs.get(a)!.add(v[SONG]);
+    // 함께 커버한 곡: 곡 id별로 두 멤버가 함께 나온 영상을 모음. 대표 영상 = 그중 조회수가 가장 높은 영상,
+    // 날짜 = 두 멤버가 그 곡으로 함께 나온 가장 최근 날짜 (다시 커버한 곡은 최근 날짜로 정렬)
+    interface SongEntry { id: number; artists: number[]; last: string; vids: Row[]; best: Row }
+    const songMap = new Map<number, SongEntry>();
+    for (const v of shared) {
+      if (v[SONG] < 0) continue;
+      let e = songMap.get(v[SONG]);
+      if (!e) songMap.set(v[SONG], (e = { id: v[SONG], artists: [], last: v[DATE], vids: [], best: v }));
+      e.vids.push(v);
+      for (const a of v[ARTISTS]) if (!e.artists.includes(a)) e.artists.push(a);
+      if (v[DATE] > e.last) e.last = v[DATE];
+      if (v[VIEWS] > e.best[VIEWS]) e.best = v;
     }
-    const topArtists = [...artistSongs.entries()].map(([a, s]) => [a, s.size] as const).sort((x, y) => y[1] - x[1]).slice(0, 5);
+    const songList = [...songMap.values()].sort((x, y) => y.last.localeCompare(x.last));
+
+    // 함께 많이 커버한 아티스트 (곡 기준)
+    const artistCount = new Map<number, number>();
+    for (const e of songList) for (const a of e.artists) artistCount.set(a, (artistCount.get(a) ?? 0) + 1);
+    const topArtists = [...artistCount.entries()].sort((x, y) => y[1] - x[1] || artists[x[0]].localeCompare(artists[y[0]])).slice(0, 8);
     const topVideos = [...shared].sort((x, y) => y[VIEWS] - x[VIEWS]).slice(0, 3);
+
+    const filtered = songArtist === null ? songList : songList.filter((e) => e.artists.includes(songArtist!));
+    const shownSongs = songsExpanded ? filtered : filtered.slice(0, SONG_LIMIT);
+    const songRow = (e: SongEntry) => {
+      const artistLabel = e.artists.map((a) => artists[a]).join(' × ');
+      const name = songNames[e.id];
+      return `<a class="cs-row" href="${base}/videos/${e.best[VID]}" title="${esc(e.best[TITLE])}">
+        <span class="cs-date">${dot(e.last)}</span>
+        <span class="cs-song"><b>${name ? `${esc(artistLabel)} - ${esc(name)}` : esc(artistLabel)}</b><small>${esc(e.best[TITLE])}</small></span>
+        <span class="cs-meta">영상 ${e.vids.length}개<small>조회수 ${fmt(e.best[VIEWS])}</small></span>
+      </a>`;
+    };
+    const songsHtml = `
+      <div class="cd-songs" id="cd-songs">
+        <div class="cd-songs-head">
+          <h3 class="sub">${songArtist === null ? '함께 커버한 곡' : `${esc(artists[songArtist])} 곡`} <span class="sub-range">${filtered.length}곡 · 최신순 · 누르면 대표 영상(조회수 1위)으로 이동</span></h3>
+          ${songArtist === null ? '' : '<button type="button" class="more-btn cd-songs-clear">전체 곡 보기</button>'}
+        </div>
+        ${filtered.length ? `<div class="cs-list">${shownSongs.map(songRow).join('')}</div>` : '<p class="empty-note">함께 커버한 곡이 없어요.</p>'}
+        ${filtered.length > SONG_LIMIT ? `<button type="button" class="more-btn cd-songs-more">${songsExpanded ? '접기' : `더 보기 (${filtered.length - SONG_LIMIT}곡)`}</button>` : ''}
+      </div>`;
     const partnerList = (p: number) => {
       const list = bestPartners(p, 5);
       const mx = list[0]?.n ?? 1;
@@ -388,9 +429,12 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
         </div>
         <div>
           <h3 class="sub">함께 많이 커버한 아티스트</h3>
-          ${topArtists.length ? topArtists.map(([a, n]) => `<div class="cd-line"><span>${esc(artists[a])}</span><b>${n}곡</b></div>`).join('') : '<p class="empty-note">함께한 곡이 없어요.</p>'}
+          ${topArtists.length
+            ? topArtists.map(([a, n]) => `<button type="button" class="cd-line cd-artist${songArtist === a ? ' on' : ''}" data-artist="${a}"><span>${esc(artists[a])}</span><b>${n}곡 ›</b></button>`).join('')
+            : '<p class="empty-note">함께한 곡이 없어요.</p>'}
         </div>
       </div>
+      ${songsHtml}
       ${topVideos.length ? `<h3 class="sub">함께한 인기 영상</h3>
       <div class="cd-videos">${topVideos
         .map((v) => `<a class="cd-video" href="${base}/videos/${v[VID]}">
@@ -400,11 +444,27 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
         .join('')}</div>` : ''}`;
   }
   document.getElementById('chem-detail')!.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.cp-row');
-    if (!b) return;
-    selected = [Number(b.dataset.a), Number(b.dataset.b)];
-    markSelected();
-    renderDetail();
+    const t = e.target as HTMLElement;
+    const pair = t.closest<HTMLButtonElement>('.cp-row');
+    if (pair) return selectPair([Number(pair.dataset.a), Number(pair.dataset.b)]);
+    const art = t.closest<HTMLButtonElement>('.cd-artist');
+    if (art) {
+      const a = Number(art.dataset.artist);
+      songArtist = songArtist === a ? null : a;
+      songsExpanded = false;
+      renderDetail();
+      document.getElementById('cd-songs')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    if (t.closest('.cd-songs-clear')) {
+      songArtist = null;
+      renderDetail();
+      return;
+    }
+    if (t.closest('.cd-songs-more')) {
+      songsExpanded = !songsExpanded;
+      renderDetail();
+    }
   });
   function addDaysLocal(d: string, n: number) {
     const t = new Date(d + 'T00:00:00Z');
@@ -595,6 +655,27 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
   .cp-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .cp-name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cd-line { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  button.cd-artist {
+    width: 100%; font-family: var(--font-body); color: var(--ink); background: transparent;
+    border: 0; border-bottom: 1px solid var(--line); padding: 7px 6px; cursor: pointer; text-align: left; border-radius: 0;
+  }
+  button.cd-artist:hover, button.cd-artist.on { background: #1c1c20; }
+  button.cd-artist.on b { color: #ff6fa5; }
+  .cd-songs { margin-top: 8px; }
+  .cd-songs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .cd-songs-head .more-btn { margin-top: 18px; }
+  .cs-list { display: flex; flex-direction: column; }
+  .cs-row {
+    display: grid; grid-template-columns: 84px 1fr 120px; align-items: center; gap: 14px;
+    padding: 9px 8px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 14px;
+  }
+  .cs-row:hover { background: #1c1c20; }
+  .cs-row:hover .cs-song b { text-decoration: underline; }
+  .cs-date { font-size: 12px; color: var(--muted); }
+  .cs-song { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cs-song b, .cs-song small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cs-song small, .cs-meta small { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .cs-meta { font-size: 13px; text-align: right; display: flex; flex-direction: column; gap: 2px; }
   .cd-videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .cd-video { display: flex; gap: 10px; text-decoration: none; min-width: 0; }
   .cd-video img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; flex-shrink: 0; background: #18181b; }
@@ -606,5 +687,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
     .cd-stats { grid-template-columns: 1fr 1fr; }
     .cd-cols, .cd-videos { grid-template-columns: 1fr; gap: 8px; }
     .cd-score b { font-size: 34px; }
+    .cs-row { grid-template-columns: 1fr auto; }
+    .cs-date { display: none; }
   }
 </style>
