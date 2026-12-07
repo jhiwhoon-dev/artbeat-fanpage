@@ -115,3 +115,21 @@ node scripts/artists/report.mjs   # → docs/artists/migration-report.md
 ```
 
 기존 태그가 어느 ID로 옮겨질지, 동명이인·오인식 의심·등록부에 없는 이름을 정리해 줍니다. **데이터는 바꾸지 않습니다.**
+
+## 영상의 ID 칸 (`src/data/videos.json`)
+
+영상 태그(이름)를 등록부 ID로 연결한 칸입니다. 기존 이름 칸(`covered_group`, `role_mapping[].covered_member`)은 그대로 두고 옆에 추가합니다.
+
+| 필드 | 설명 |
+|---|---|
+| `covered_artists` | 영상이 커버한 아티스트의 act ID 목록. `covered_group` 태그를 옮긴 것. 태그가 없는 영상에는 칸이 없음 |
+| `role_mapping[].covered_person` | 우리 멤버가 맡은 원곡 멤버의 사람 ID. 단체 파트·솔로 가수 파트, 아직 등록 안 된 멤버는 칸이 없음 |
+
+`covered_member`는 본명(성 포함 또는 성 제외)으로 적는 것이 원칙입니다. 변환 스크립트는 본명·활동명·영문명·예전 활동명을 모두 찾고, 성을 뺀 본명은 그 그룹 안에서 한 명일 때만 연결합니다.
+
+```bash
+node scripts/artists/migrate-ids.mjs                          # 확인용 → docs/artists/id-migration-proposal.md
+node scripts/artists/migrate-ids.mjs --apply --accept-short   # videos.json 에 ID 칸 추가 (다시 돌려도 같은 결과)
+```
+
+연결이 틀린 파트는 `src/data/artists/person-overrides.json`에 `{ youtube_id, member_id, covered_member, person }`로 적으면 그 값을 우선합니다.
