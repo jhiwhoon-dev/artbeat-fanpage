@@ -1,0 +1,9 @@
+---
+// Analytics › Video (내용은 다음 단계에서 추가)
+import AnalyticsShell from '../../components/AnalyticsShell.astro';
+import { kstDateString } from '../../lib/stats.mjs';
+const today = kstDateString();
+---
+<AnalyticsShell active="video" today={today}>
+  <p class="an-note">Video 통계를 준비 중이에요.<br />연도별 업로드 수, 업로드 1개당 평균 조회수, 조회수 구간 분포, 시리즈별 성과</p>
+</AnalyticsShell>

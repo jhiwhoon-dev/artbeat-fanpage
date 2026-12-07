@@ -42,12 +42,24 @@ const navLinks = [
     ],
   },
   { href: `${base}/schedule`, label: 'Schedule' },
-  { href: `${base}/analytics`, label: 'Analytics' },
+  {
+    label: 'Analytics',
+    href: `${base}/analytics`,
+    footerFlat: false, // 하위 탭이 많아서 하단 네비게이션에는 Analytics 하나만 표시
+    children: [
+      { href: `${base}/analytics`, label: '통합' },
+      { href: `${base}/analytics/video`, label: 'Video' },
+      { href: `${base}/analytics/shorts`, label: 'Shorts' },
+      { href: `${base}/analytics/live`, label: 'Live' },
+      { href: `${base}/analytics/members`, label: '멤버' },
+      { href: `${base}/analytics/channel`, label: '채널' },
+    ],
+  },
   { href: `${base}/community`, label: 'Community' },
 ];
 
 // 하단 네비게이션은 드롭다운 없이 전체 페이지를 한 줄로 다 보여주는 게 더 유용해서 평탄화
-const footerLinks = navLinks.flatMap((l) => (l.children ? l.children : [l]));
+const footerLinks = navLinks.flatMap((l) => (l.children && l.footerFlat !== false ? l.children : [l]));
 ---
 <!DOCTYPE html>
 <html lang="ko">
@@ -72,7 +84,7 @@ const footerLinks = navLinks.flatMap((l) => (l.children ? l.children : [l]));
               <span class="nav-content">
                 {link.label}
                 <span class="chevron">▾</span>
-                {liveStatus.is_live && <span class="live-dot" aria-label="LIVE" />}
+                {liveStatus.is_live && link.children.some((c) => c.live) && <span class="live-dot" aria-label="LIVE" />}
               </span>
             </a>
             <div class="dropdown-panel">

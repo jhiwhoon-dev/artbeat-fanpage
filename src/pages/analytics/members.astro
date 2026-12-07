@@ -1,0 +1,176 @@
+---
+// Analytics › 멤버: 활동 활발 멤버, 전달 대비 활동 변화
+// (함께 출연 히트맵·sparkline 표·비교 그래프는 다음 단계에서 추가)
+import fs from 'node:fs';
+import path from 'node:path';
+import AnalyticsShell from '../../components/AnalyticsShell.astro';
+import videos from '../../data/videos.json';
+import members from '../../data/members.json';
+import groupGender from '../../data/group_gender.json';
+import { buildAnalyticsData } from '../../lib/analytics.mjs';
+import { kstDateString } from '../../lib/stats.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const today = kstDateString();
+const hasPhoto = (f: string) => fs.existsSync(path.join(process.cwd(), 'public', 'photos', f));
+const built = buildAnalyticsData(videos, members, groupGender, hasPhoto);
+const firstDate = built.videos.reduce((m, v) => (v[2] && v[2] < m ? v[2] : m), today);
+// 이 탭은 제목·아티스트가 필요 없어서 [업로드일, 종류, 조회수, 멤버 index[]]만 넘김
+const data = {
+  videos: built.videos.filter((v) => v[8].length).map((v) => [v[2], v[3], v[4], v[8]]),
+  members: built.members,
+  today,
+  firstDate,
+  base,
+};
+const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<AnalyticsShell active="members" today={today} filter={{ firstDate, period: 'month', types: ['all', 'v', 's'], scope: true }}>
+  <section class="an-section">
+    <div class="sec-head"><h2>활동 활발 멤버 <span class="sub-range" id="active-range"></span></h2></div>
+    <p class="section-desc">기간 내 업로드된 영상에 태그된 횟수(출연 수)로 순위를 매겨요.</p>
+    <div class="rank-list" id="active-list"></div>
+    <button class="more-btn" id="active-more" hidden>더 보기</button>
+  </section>
+
+  <section class="an-section">
+    <div class="sec-head">
+      <h2>전달 대비 활동 변화</h2>
+      <div class="controls"><select class="month-select" id="mom-month" aria-label="비교할 달"></select></div>
+    </div>
+    <p class="section-desc" id="mom-desc"></p>
+    <div class="mom-summary" id="mom-summary"></div>
+    <div class="mom-grid">
+      <div>
+        <h3 class="sub up">▲ 활발해진 멤버</h3>
+        <div class="mom-list" id="mom-up"></div>
+      </div>
+      <div>
+        <h3 class="sub down">▼ 저조해진 멤버</h3>
+        <div class="mom-list" id="mom-down"></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="an-data" set:html={dataJson}></script>
+</AnalyticsShell>
+
+<script>
+  import {
+    initFilterBar, readData, fmt, esc, ym, addMonths, monthEnd, ymLabel, rangeLabel, isCurrent, avatar,
+    type FilterState, type MemberInfo,
+  } from '../../lib/analyticsClient.ts';
+
+  type Row = [string, string, number, number[]];
+  const { videos, members, today, firstDate, base } = readData<{
+    videos: Row[]; members: MemberInfo[]; today: string; firstDate: string; base: string;
+  }>();
+  const DATE = 0, TYPE = 1, VIEWS = 2, MEMBERS = 3;
+  const thisMonth = ym(today);
+  const typeOk = (v: Row, t: string) => t === 'all' || v[TYPE] === t;
+  const inRange = (v: Row, from: string, to: string) => v[DATE] >= from && v[DATE] <= to;
+  const inScope = (s: FilterState) => (m: number) => s.scope === 'all' || isCurrent(members[m]);
+
+  function memberStats(list: Row[]) {
+    const st = new Map<number, { n: number; views: number }>();
+    for (const v of list)
+      for (const m of v[MEMBERS]) {
+        const r = st.get(m) ?? { n: 0, views: 0 };
+        r.n++;
+        r.views += v[VIEWS];
+        st.set(m, r);
+      }
+    return st;
+  }
+
+  // ───────── 활동 활발 멤버 ─────────
+  const ACTIVE_LIMIT = 15;
+  let activeExpanded = false;
+  const activeMore = document.getElementById('active-more') as HTMLButtonElement;
+
+  function renderActive(s: FilterState) {
+    document.getElementById('active-range')!.textContent = rangeLabel(s);
+    const stats = memberStats(videos.filter((v) => typeOk(v, s.type) && inRange(v, s.from, s.to)));
+    const keep = inScope(s);
+    const rows = [...stats.entries()].filter(([m]) => keep(m)).sort((a, b) => b[1].n - a[1].n || b[1].views - a[1].views);
+    const max = rows[0]?.[1].n ?? 1;
+    const shown = activeExpanded ? rows : rows.slice(0, ACTIVE_LIMIT);
+    let prevN = -1, rank = 0;
+    document.getElementById('active-list')!.innerHTML = rows.length
+      ? `<div class="rank-head"><span>#</span><span>멤버</span><span>출연 수</span><span class="rh-views">출연 영상 조회수</span></div>` +
+        shown
+          .map(([m, r], i) => {
+            if (r.n !== prevN) ((rank = i + 1), (prevN = r.n));
+            const mem = members[m];
+            return `<a class="rank-row ${isCurrent(mem) ? '' : 'faded'}" href="${base}/members/${mem.id}">
+              <span class="rr-rank">${rank}</span>
+              <span class="rr-name">${avatar(mem, base)}<span>${esc(mem.name)}</span>${isCurrent(mem) ? '' : '<em class="badge">탈퇴</em>'}</span>
+              <span class="rr-bar"><span class="hb-track"><span class="hb-fill accent" style="width:${(r.n / max) * 100}%"></span></span><b>${r.n}</b></span>
+              <span class="rr-views">${fmt(r.views)}</span>
+            </a>`;
+          })
+          .join('')
+      : `<p class="empty-note">해당 기간에 멤버가 태그된 영상이 없어요.</p>`;
+    activeMore.hidden = rows.length <= ACTIVE_LIMIT;
+    activeMore.textContent = activeExpanded ? '접기' : `더 보기 (${rows.length - ACTIVE_LIMIT}명)`;
+  }
+
+  // ───────── 전달 대비 (기간 필터 대신 아래 '달' 선택을 씀. 종류·멤버 범위는 필터 바를 따름) ─────────
+  const momSelect = document.getElementById('mom-month') as HTMLSelectElement;
+  {
+    const opts: string[] = [];
+    for (let m = thisMonth; m >= ym(firstDate) && opts.length < 36; m = addMonths(m, -1)) opts.push(m);
+    momSelect.innerHTML = opts.map((m) => `<option value="${m}">${ymLabel(m)}${m === thisMonth ? ' (진행 중)' : ''}</option>`).join('');
+    // 이번 달은 아직 진행 중이라 비교가 불공평하므로 기본값은 지난달
+    momSelect.value = opts[1] ?? opts[0];
+  }
+
+  function renderMom(s: FilterState) {
+    const cur = momSelect.value;
+    const prev = addMonths(cur, -1);
+    const curEnd = cur === thisMonth ? today : monthEnd(cur);
+    const curList = videos.filter((v) => typeOk(v, s.type) && inRange(v, cur + '-01', curEnd));
+    const prevList = videos.filter((v) => typeOk(v, s.type) && inRange(v, prev + '-01', monthEnd(prev)));
+    const a = memberStats(curList), b = memberStats(prevList);
+    const keep = inScope(s);
+    const aN = [...a.keys()].filter(keep).length, bN = [...b.keys()].filter(keep).length;
+
+    document.getElementById('mom-desc')!.textContent =
+      `${ymLabel(cur)}${cur === thisMonth ? `(${Number(today.slice(8, 10))}일까지)` : ''}과 ${ymLabel(prev)}의 출연 수를 비교해요. 이 섹션은 필터 바의 기간 대신 위의 달 선택을 따라요.`;
+    const delta = (x: number, y: number) =>
+      x === y ? '<span class="d-eq">-</span>' : x > y ? `<span class="d-up">▲${x - y}</span>` : `<span class="d-down">▼${y - x}</span>`;
+    document.getElementById('mom-summary')!.innerHTML = `
+      <div class="ms"><span>업로드 영상</span><b>${fmt(curList.length)}</b><small>전달 ${fmt(prevList.length)} ${delta(curList.length, prevList.length)}</small></div>
+      <div class="ms"><span>출연 멤버 수</span><b>${fmt(aN)}명</b><small>전달 ${fmt(bN)}명 ${delta(aN, bN)}</small></div>`;
+
+    const diffs = [...new Set([...a.keys(), ...b.keys()])]
+      .filter(keep)
+      .map((m) => ({ m, now: a.get(m)?.n ?? 0, before: b.get(m)?.n ?? 0 }))
+      .map((r) => ({ ...r, d: r.now - r.before }));
+    const row = (r: (typeof diffs)[number]) => {
+      const mem = members[r.m];
+      const tag = r.before === 0 ? '<em class="badge new">NEW</em>' : r.now === 0 ? '<em class="badge">출연 없음</em>' : '';
+      return `<a class="mom-row" href="${base}/members/${mem.id}">
+        <span class="rr-name">${avatar(mem, base, 28)}<span>${esc(mem.name)}</span>${tag}</span>
+        <span class="mom-nums">${r.before} → <b>${r.now}</b></span>
+        <span class="${r.d > 0 ? 'd-up' : 'd-down'}">${r.d > 0 ? '▲' : '▼'}${Math.abs(r.d)}</span>
+      </a>`;
+    };
+    const up = diffs.filter((r) => r.d > 0).sort((x, y) => y.d - x.d || y.now - x.now).slice(0, 10);
+    const down = diffs.filter((r) => r.d < 0).sort((x, y) => x.d - y.d || y.before - x.before).slice(0, 10);
+    document.getElementById('mom-up')!.innerHTML = up.length ? up.map(row).join('') : '<p class="empty-note">해당 멤버가 없어요.</p>';
+    document.getElementById('mom-down')!.innerHTML = down.length ? down.map(row).join('') : '<p class="empty-note">해당 멤버가 없어요.</p>';
+  }
+
+  // ───────── 필터 연결 ─────────
+  const getState = initFilterBar((s) => {
+    activeExpanded = false;
+    renderActive(s);
+    renderMom(s);
+  });
+  activeMore.addEventListener('click', () => {
+    activeExpanded = !activeExpanded;
+    renderActive(getState());
+  });
+  momSelect.addEventListener('change', () => renderMom(getState()));
+</script>

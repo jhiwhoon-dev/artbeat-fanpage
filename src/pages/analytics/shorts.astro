@@ -1,0 +1,9 @@
+---
+// Analytics › Shorts (내용은 다음 단계에서 추가)
+import AnalyticsShell from '../../components/AnalyticsShell.astro';
+import { kstDateString } from '../../lib/stats.mjs';
+const today = kstDateString();
+---
+<AnalyticsShell active="shorts" today={today}>
+  <p class="an-note">Shorts 통계를 준비 중이에요.<br />연도별 업로드 수, 업로드 1개당 평균 조회수, 영상 대비 쇼츠 비중, 업로드 초반 반응</p>
+</AnalyticsShell>
