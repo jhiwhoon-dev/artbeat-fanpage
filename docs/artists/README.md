@@ -68,7 +68,7 @@
 |---|---|
 | `id` | 고유 ID. 바꾸지 않음 |
 | `name`, `name_en` | 현재 활동명 (화면에는 항상 현재 활동명) |
-| `real_name` | 본명 `{ ko, en }`. 모르면 `null` |
+| `real_name` | 본명 `{ ko, en, native }`. `native`는 원어 표기(일본어·태국어 등) 또는 한자이며 없으면 생략. 모르면 `null` |
 | `former_names` | 예전 활동명 (기간은 관리하지 않음). 자동 인식이 필요하면 솔로 act의 `aliases`에도 넣음 |
 | `memberships` | 소속 기록. `act`, `from`(`YYYY-MM`), `to`(`YYYY-MM`, 현재 소속이면 `null`). 같은 그룹에 다시 들어간 경우 기록을 여러 개 둠 |
 | `solo` | 솔로 활동 act ID (없으면 `null`) |

@@ -3880,7 +3880,11 @@
       "id": "moka",
       "name": "모카",
       "name_en": "MOKA",
-      "real_name": null,
+      "real_name": {
+        "ko": "사카이 모카",
+        "en": "Sakai Moka",
+        "native": "境萌花"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -4552,7 +4556,10 @@
       "id": "stella",
       "name": "스텔라",
       "name_en": "STELLA",
-      "real_name": null,
+      "real_name": {
+        "ko": "김다현",
+        "en": "Kim Dahyun"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -4886,7 +4893,11 @@
       "id": "a-na",
       "name": "에이나",
       "name_en": "A-NA",
-      "real_name": null,
+      "real_name": {
+        "ko": "노유나",
+        "en": "Noh Yuna",
+        "native": "魯惟娜"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -4963,7 +4974,11 @@
       "id": "ye-on",
       "name": "예온",
       "name_en": "YE-ON",
-      "real_name": null,
+      "real_name": {
+        "ko": "김나연",
+        "en": "Kim Nayeon",
+        "native": "金奈延"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -5225,7 +5240,11 @@
       "id": "yuha",
       "name": "유하",
       "name_en": "YUHA",
-      "real_name": null,
+      "real_name": {
+        "ko": "유하람",
+        "en": "Yoo Haram",
+        "native": "柳하람"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -5282,7 +5301,11 @@
       "id": "iroha",
       "name": "이로하",
       "name_en": "IROHA",
-      "real_name": null,
+      "real_name": {
+        "ko": "호카조노 이로하",
+        "en": "Hokazono Iroha",
+        "native": "外薗彩羽"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -5319,7 +5342,11 @@
       "id": "ian-h2h",
       "name": "이안",
       "name_en": "IAN",
-      "real_name": null,
+      "real_name": {
+        "ko": "정이안",
+        "en": "Jeong Leean",
+        "native": "鄭以安"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -5356,7 +5383,11 @@
       "id": "leehan",
       "name": "이한",
       "name_en": "LEEHAN",
-      "real_name": null,
+      "real_name": {
+        "ko": "김동현",
+        "en": "Kim Donghyun",
+        "native": "金桐儇"
+      },
       "former_names": [],
       "gender": "M",
       "memberships": [
@@ -5708,7 +5739,11 @@
       "id": "juun",
       "name": "주은",
       "name_en": "JUUN",
-      "real_name": null,
+      "real_name": {
+        "ko": "김주은",
+        "en": "Kim Jueun",
+        "native": "金主恩"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -5850,7 +5885,11 @@
       "id": "jiwoo-h2h",
       "name": "지우",
       "name_en": "JIWOO",
-      "real_name": null,
+      "real_name": {
+        "ko": "최지우",
+        "en": "Choi Jiwoo",
+        "native": "崔志宇"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -6132,7 +6171,11 @@
       "id": "chiquita",
       "name": "치키타",
       "name_en": "CHIQUITA",
-      "real_name": null,
+      "real_name": {
+        "ko": "리라차 펀데샤피팟",
+        "en": "Riracha Pondechaphiphat",
+        "native": "ริรชา พรเดชาพิพัฒ"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -6444,7 +6487,11 @@
       "id": "pharita",
       "name": "파리타",
       "name_en": "PHARITA",
-      "real_name": null,
+      "real_name": {
+        "ko": "파리따 분팍디타위욧",
+        "en": "Pharita Boonpakdeethaveeyod",
+        "native": "ภริตา บุญภักดีทวียศ"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
