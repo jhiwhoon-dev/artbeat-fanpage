@@ -25,10 +25,10 @@
 | 직접 지정 (person-overrides.json) | 0 | 0.0% |
 | 사람 하나로 정해짐 | 12009 | 93.8% |
 | 성을 뺀 이름으로 정해짐 (확인 필요) | 259 | 2.0% |
-| 단체 파트·솔로 (사람을 정하지 않음, 정상) | 524 | 4.1% |
+| 단체 파트·솔로 (사람을 정하지 않음, 정상) | 530 | 4.1% |
 | 같은 이름이 둘 이상 | 0 | 0.0% |
 | 아티스트의 멤버가 아직 하나도 등록 안 됨 | 0 | 0.0% |
-| 멤버는 등록됐지만 그 이름이 없음 (미등록·오타·다른 표기) | 6 | 0.0% |
+| 멤버는 등록됐지만 그 이름이 없음 (미등록·오타·다른 표기) | 0 | 0.0% |
 | 아티스트 태그부터 정해지지 않음 | 0 | 0.0% |
 
 ### 성을 뺀 이름으로 정해짐 (확인 필요)
@@ -49,10 +49,4 @@
 | PRODUCE 101::크레파스 | 형준 → song-hyeongjun | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
 | PRODUCE 101::크레파스 | 민희 → kang-minhee | 4 | [UaTNjBiIC6U](https://www.youtube.com/watch?v=UaTNjBiIC6U) [8nZlPswld6U](https://www.youtube.com/watch?v=8nZlPswld6U) [3Dd9uQ_iD1w](https://www.youtube.com/watch?v=3Dd9uQ_iD1w) |
 | BABYMONSTER | 하람 → rami | 1 | [3dDxMKiuo0g](https://www.youtube.com/watch?v=3dDxMKiuo0g) |
-
-### 멤버는 등록됐지만 그 이름이 없음
-
-| 아티스트 ID | 이름 | 파트 수 | 예시 |
-|---|---|---:|---|
-| itzy | SGF | 6 | [DkAi2WMT-4I](https://www.youtube.com/watch?v=DkAi2WMT-4I) |
 

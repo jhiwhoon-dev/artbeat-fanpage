@@ -3174,6 +3174,19 @@
         "WE DEM BOYZ"
       ],
       "note": "댄스팀. DUCKWRTH 곡을 이 팀의 안무로 커버한 영상의 파트 이름"
+    },
+    {
+      "id": "street-girls-fighter",
+      "name": "스트릿 걸스 파이터",
+      "label": "스트릿 걸스 파이터",
+      "type": "program",
+      "gender": "F",
+      "aliases": [
+        "스트릿 걸스 파이터",
+        "스걸파",
+        "SGF"
+      ],
+      "note": "Mnet 댄스 프로그램. ITZY Weapon 스걸파 버전처럼 크루 안무를 커버한 영상의 파트 이름"
     }
   ],
   "people": [
