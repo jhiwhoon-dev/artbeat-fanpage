@@ -81,7 +81,7 @@ function peopleOfAct(actId) {
   return res;
 }
 function namesOf(p) {
-  return new Set([p.name, p.name_en, ...(p.former_names ?? []), p.real_name?.ko, p.real_name?.en].filter(Boolean).map(norm));
+  return new Set([p.name, p.name_en, ...(p.former_names ?? []), ...(p.aliases ?? []), p.real_name?.ko, p.real_name?.en].filter(Boolean).map(norm));
 }
 function activeAt(p, actIds, date) {
   const d = ym(date);
@@ -113,13 +113,18 @@ function resolveMember(v, r) {
     return { status: 'ambiguous', cands: hits };
   }
   // 파트 이름이 아티스트 이름 자체 (단체 파트, 솔로 가수) → 사람을 정하지 않음
-  if (actIds.some((id) => isActName(id, r.covered_member)) || r.covered_member.includes('::')) return { status: 'whole' };
+  if (actIds.some((id) => isActName(id, r.covered_member)) || r.covered_member.includes('::') || r.covered_member.includes('×')) return { status: 'whole' };
+  // ARTBEAT v 영상은 나중에 따로 처리, 파트 이름이 등록된 다른 아티스트·댄스팀 이름이면 단체 파트
+  if (actIds.includes('artbeat-v') || (byAlias.get(r.covered_member.toLowerCase()) ?? []).some((id) => acts.get(id)?.type !== 'solo')) return { status: 'whole' };
   // 성을 뺀 이름 ('원영' → 장원영). 그 아티스트 안에서 한 명일 때만
   const short = [...cand].filter((pid) => {
     const p = people.get(pid);
     return [p.name, p.real_name?.ko].filter(Boolean).some((n) => n.length === 3 && n.slice(1) === r.covered_member.trim());
   });
   if (short.length === 1) return { id: short[0], status: 'short' };
+  // 피처링 가수 (예: PSY 곡의 SUGA): 솔로 act가 있는 사람 중 이름이 같은 사람이 한 명일 때
+  const guest = registry.people.filter((p) => p.solo && namesOf(p).has(want));
+  if (guest.length === 1) return { id: guest[0].id, status: 'ok' };
   return { status: 'unknown', acts: actIds, empty: cand.size === 0 };
 }
 
@@ -252,10 +257,10 @@ if (APPLY) {
   let nA = 0, nP = 0;
   for (const v of videos) {
     const e = plan.get(v.youtube_id);
-    if (e.artists && e.artists.length) { v.covered_artists = e.artists; nA++; }
+    if (e.artists && e.artists.length) { v.covered_artists = e.artists; nA++; } else delete v.covered_artists;
     for (const [i, r] of (v.role_mapping ?? []).entries()) {
       const pid = e.persons.get(i);
-      if (pid) { r.covered_person = pid; nP++; }
+      if (pid) { r.covered_person = pid; nP++; } else delete r.covered_person;
     }
   }
   let out = JSON.stringify(videos, null, 2) + '\n';
