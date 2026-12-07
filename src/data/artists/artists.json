@@ -1,6 +1,6 @@
 {
   "_comment": [
-    "아티스트(원곡 주체)와 사람 목록. 구조 설명은 docs/artists.md 참고.",
+    "아티스트(원곡 주체)와 사람 목록. 구조 설명은 docs/artists/README.md 참고.",
     "acts: 커버 태그가 가리키는 대상(그룹·유닛·솔로·프로젝트·프로그램). people: 사람과 소속 기간. 솔로 act는 person으로 사람과 연결.",
     "people의 verified: false 항목은 초안(본명·소속 기간을 검토해야 함). 확인한 항목은 true로 바꿔 주세요."
   ],
@@ -62,6 +62,7 @@
       "name": "A2O LITE",
       "label": "A2O LITE",
       "type": "group",
+      "gender": "F",
       "aliases": [
         "A2O LITE"
       ]
@@ -71,6 +72,7 @@
       "name": "A2O SOUL",
       "label": "A2O SOUL",
       "type": "group",
+      "gender": "M",
       "aliases": [
         "A2O SOUL"
       ]
@@ -176,6 +178,7 @@
       "name": "ARTBEAT v",
       "label": "ARTBEAT v",
       "type": "project",
+      "gender": "F",
       "aliases": [
         "ARTBEAT v",
         "아트비트브이"

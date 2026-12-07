@@ -1,10 +1,10 @@
-# 아티스트 등록부 (`src/data/artists.json`)
+# 아티스트 등록부 (`src/data/artists/artists.json`)
 
 커버한 원곡의 아티스트를 **고유 ID**로 관리하기 위한 파일입니다. 지금까지는 영상의 `covered_group`에 이름 글자(`"소연"`, `"NCT::NCT DREAM"`)만 저장해서
 동명이인을 구분하거나, 그룹을 옮긴 아티스트를 사람 단위로 묶을 수 없었습니다.
 
 > **현재 상태: 초안 (사이트에서 아직 쓰지 않음).**
-> 다음 단계에서 `docs/artist-migration-report.md`를 검토한 뒤 영상 태그를 ID로 옮기고, 자동 태깅(`scripts/sync_videos.mjs`)과 통계 페이지가 이 파일을 쓰도록 바꿀 예정입니다.
+> 다음 단계에서 [변환 리포트](migration-report.md)를 검토한 뒤 영상 태그를 ID로 옮기고, 자동 태깅(`scripts/sync_videos.mjs`)과 통계 페이지가 이 파일을 쓰도록 바꿀 예정입니다.
 
 ## 구조
 
@@ -94,7 +94,7 @@
 ## 변환 리포트
 
 ```bash
-node scripts/artists/report.mjs   # → docs/artist-migration-report.md
+node scripts/artists/report.mjs   # → docs/artists/migration-report.md
 ```
 
 기존 태그가 어느 ID로 옮겨질지, 동명이인·오인식 의심·등록부에 없는 이름을 정리해 줍니다. **데이터는 바꾸지 않습니다.**

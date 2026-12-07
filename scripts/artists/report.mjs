@@ -1,6 +1,6 @@
-// 아티스트 등록부(src/data/artists.json) 변환 리포트 생성기.
+// 아티스트 등록부(src/data/artists/artists.json) 변환 리포트 생성기.
 // 기존 영상의 covered_group 태그(이름 문자열)가 artists.json의 어느 act(고유 ID)로 옮겨질지 미리 보여줌.
-// 데이터는 전혀 바꾸지 않고, 결과를 docs/artist-migration-report.md로만 씀.
+// 데이터는 전혀 바꾸지 않고, 결과를 docs/artists/migration-report.md로만 씀.
 //
 // 실행: node scripts/artists/report.mjs
 
@@ -9,10 +9,10 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
-const registry = read('src/data/artists.json');
+const registry = read('src/data/artists/artists.json');
 const videos = read('src/data/videos.json');
 const dict = read('src/data/covered_groups.json');
-const OUT = path.join(ROOT, 'docs', 'artist-migration-report.md');
+const OUT = path.join(ROOT, 'docs', 'artists', 'migration-report.md');
 
 const acts = new Map(registry.acts.map((a) => [a.id, a]));
 const people = new Map(registry.people.map((p) => [p.id, p]));
@@ -141,7 +141,7 @@ const pct = (n) => `${((n / stats.tags) * 100).toFixed(1)}%`;
 p('# 아티스트 등록부 변환 리포트');
 p();
 p(`> \`node scripts/artists/report.mjs\`로 생성 (${new Date().toISOString().slice(0, 10)}). 이 리포트는 **확인용**이며 데이터는 바뀌지 않았습니다.`);
-p('> 기존 영상의 `covered_group` 태그(이름)를 `src/data/artists.json`의 고유 ID로 옮긴다고 가정했을 때의 결과입니다.');
+p('> 기존 영상의 `covered_group` 태그(이름)를 `src/data/artists/artists.json`의 고유 ID로 옮긴다고 가정했을 때의 결과입니다.');
 p();
 p('## 요약');
 p();

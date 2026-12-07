@@ -1,7 +1,7 @@
 # 아티스트 등록부 변환 리포트
 
 > `node scripts/artists/report.mjs`로 생성 (2026-12-07). 이 리포트는 **확인용**이며 데이터는 바뀌지 않았습니다.
-> 기존 영상의 `covered_group` 태그(이름)를 `src/data/artists.json`의 고유 ID로 옮긴다고 가정했을 때의 결과입니다.
+> 기존 영상의 `covered_group` 태그(이름)를 `src/data/artists/artists.json`의 고유 ID로 옮긴다고 가정했을 때의 결과입니다.
 
 ## 요약
 
@@ -258,7 +258,7 @@
 
 ## 7. 성별이 비어 있는 아티스트
 
-`a2o-lite`(19), `a2o-soul`(1), `artbeat-v`(8), `bellie`(1), `cj`, `daily-direction`(1), `deewunn`(1), `dj-tjaey`(1), `el-cherry-scom`, `nick-and-sammy`(1), `ourbirthday`(3), `produce-101`(5), `shasha`(1), `sia-jiwoo`(1), `produce101-sixc`(10), `soomile`(1), `tobii`(1), `unchild`(3), `xum`(2), `produce101-gotcha`(5), `swf-directors-war`(6), `seo-eve`(1), `girls-on-top`(2), `street-world-fighter`, `woo-jee-won`(1), `leebada`(2), `produce101-crayons`(4), `hitgs`(25)
+`bellie`(1), `cj`, `daily-direction`(1), `deewunn`(1), `dj-tjaey`(1), `el-cherry-scom`, `nick-and-sammy`(1), `ourbirthday`(3), `produce-101`(5), `shasha`(1), `sia-jiwoo`(1), `produce101-sixc`(10), `soomile`(1), `tobii`(1), `unchild`(3), `xum`(2), `produce101-gotcha`(5), `swf-directors-war`(6), `seo-eve`(1), `girls-on-top`(2), `street-world-fighter`, `woo-jee-won`(1), `leebada`(2), `produce101-crayons`(4), `hitgs`(25)
 
 괄호 안은 태그된 횟수. 성별 비율 통계에서 "미분류"로 집계됩니다.
 
