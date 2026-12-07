@@ -15,7 +15,7 @@
 | **등록부에 없음** | 0 | 0.0% | artists.json에 해당 이름이 없음 |
 | 합계 | 6125 | | 영상 6573개, 콜라보는 아티스트별로 따로 셈 |
 
-등록부: 원곡 주체 287개, 사람 175명 (검토 전 175명).
+등록부: 원곡 주체 287개, 사람 321명 (검토 전 321명).
 
 ## 0. 직접 지정한 태그 (src/data/artists/tag-overrides.json)
 
@@ -252,7 +252,7 @@
 | ⬜ `hanjin` 한진 / HANJIN | 한진 (Han Zhen) | 투어스 (2024-01 ~ 현재) | - |
 | ⬜ `haerin` 해린 / HAERIN | 강해린 (Kang Hae-rin) | NewJeans (2022-07 ~ 현재) | - |
 | ⬜ `haewon` 해원 / HAEWON | 오해원 (Oh Hae-won) | NMIXX (2022-02 ~ 현재) | `haewon` |
-| ⬜ `haechan` 해찬 / HAECHAN | 이동혁 (Lee Dong-hyuck) | NCT (2016-04 ~ 현재)<br>NCT 127 (2016-07 ~ 현재)<br>NCT DREAM (2016-08 ~ 현재)<br>NCT DOJAEJUNG (2023-04 ~ 현재) | `haechan` |
+| ⬜ `haechan` 해찬 / HAECHAN | 이동혁 (Lee Dong-hyuck) | NCT (2016-04 ~ 현재)<br>NCT 127 (2016-07 ~ 현재)<br>NCT DREAM (2016-08 ~ 현재) | `haechan` |
 | ⬜ `huh-yunjin` 허윤진 / HUH YUNJIN | 허윤진 (Huh Yun-jin) | LE SSERAFIM (2022-05 ~ 현재) | - |
 | ⬜ `hyuna` 현아 / HyunA | 김현아 (Kim Hyun-a) | Wonder Girls (2007-02 ~ 2007-07)<br>4Minute (2009-06 ~ 2016-06)<br>TROUBLE MAKER (2011-12 ~ 현재) | `hyuna` |
 | ⬜ `hyunjin` 현진 / HYUNJIN | 황현진 (Hwang Hyun-jin) | Stray Kids (2018-03 ~ 현재)<br>DANCERACH (2018-03 ~ 현재) | - |
@@ -262,6 +262,152 @@
 | ⬜ `hwasa` 화사 / HWASA | 안혜진 (Ahn Hye-jin) | 마마무 (2014-06 ~ 현재) | `hwasa` |
 | ⬜ `hyolyn` 효린 / HYOLYN | 김효정 (Kim Hyo-jung) | 씨스타 (2010-06 ~ 2017-06)<br>씨스타19 (2011-05 ~ 현재) | `hyolyn` |
 | ⬜ `hueningkai` 휴닝카이 / HUENINGKAI | 휴닝카이 (Kai Kamal Huening) | 투모로우바이투게더 (2019-03 ~ 현재) | - |
+| ⬜ `martin` 마틴 / MARTIN | null (Martin Edwards Park) | CORTIS (2025-08 ~ 현재) | - |
+| ⬜ `james-cortis` 제임스 / JAMES | null (Chao Yufan) | CORTIS (2025-08 ~ 현재) | - |
+| ⬜ `juhoon` 주훈 / JUHOON | 김주훈 (Kim Ju-hoon) | CORTIS (2025-08 ~ 현재) | - |
+| ⬜ `seonghyeon` 성현 / SEONGHYEON | 엄성현 (Eom Seong-hyeon) | CORTIS (2025-08 ~ 현재) | - |
+| ⬜ `keonho` 건호 / KEONHO | 안건호 (Ahn Geon-ho) | CORTIS (2025-08 ~ 현재) | - |
+| ⬜ `hongjoong` 홍중 / HONGJOONG | 김홍중 (Kim Hong-joong) | ATEEZ (2018-10 ~ 현재) | - |
+| ⬜ `seonghwa` 성화 / SEONGHWA | 박성화 (Park Seong-hwa) | ATEEZ (2018-10 ~ 현재) | - |
+| ⬜ `yunho` 윤호 / YUNHO | 정윤호 (Jeong Yun-ho) | ATEEZ (2018-10 ~ 현재) | - |
+| ⬜ `yeosang` 여상 / YEOSANG | 강여상 (Kang Yeo-sang) | ATEEZ (2018-10 ~ 현재) | - |
+| ⬜ `san-ateez` 산 / SAN | 최산 (Choi San) | ATEEZ (2018-10 ~ 현재) | - |
+| ⬜ `mingi` 민기 / MINGI | 송민기 (Song Min-gi) | ATEEZ (2018-10 ~ 현재) | - |
+| ⬜ `wooyoung` 우영 / WOOYOUNG | 정우영 (Jung Woo-young) | ATEEZ (2018-10 ~ 현재) | - |
+| ⬜ `jongho` 종호 / JONGHO | 최종호 (Choi Jong-ho) | ATEEZ (2018-10 ~ 현재) | - |
+| ⬜ `jiyu` 지유 / JIYU | 서지유 (Seo Ji-yu) | KiiiKiii (2025-03 ~ 현재) | - |
+| ⬜ `leesol` 이솔 / LEESOL | 이수민 (Lee Su-min) | KiiiKiii (2025-03 ~ 현재) | - |
+| ⬜ `sui` 수이 / SUI | 이수빈 (Lee Su-bin) | KiiiKiii (2025-03 ~ 현재) | - |
+| ⬜ `haum` 하음 / HAUM | 곽하음 (Kwak Haeum) | KiiiKiii (2025-03 ~ 현재) | - |
+| ⬜ `kya` 키야 / KYA | 박지우 (Park Jiwoo) | KiiiKiii (2025-03 ~ 현재) | - |
+| ⬜ `saerom` 새롬 / SAEROM | 이새롬 (Lee Sae-rom) | 프로미스나인 (2018-01 ~ 2024-12) | - |
+| ⬜ `hayoung` 하영 / HAYOUNG | 송하영 (Song Ha-young) | 프로미스나인 (2018-01 ~ 현재) | - |
+| ⬜ `jiwon-fromis` 지원 / JIWON | 박지원 (Park Ji-won) | 프로미스나인 (2018-01 ~ 현재) | - |
+| ⬜ `jisun` 지선 / JISUN | 노지선 (Roh Ji-sun) | 프로미스나인 (2018-01 ~ 2024-12) | - |
+| ⬜ `seoyeon-fromis` 서연 / SEOYEON | 이서연 (Lee Seo-yeon) | 프로미스나인 (2018-01 ~ 2024-12) | - |
+| ⬜ `lee-chaeyoung` 채영 / CHAEYOUNG | 이채영 (Lee Chae-young) | 프로미스나인 (2018-01 ~ 현재) | - |
+| ⬜ `nagyung` 나경 / NAGYUNG | 이나경 (Lee Na-gyung) | 프로미스나인 (2018-01 ~ 현재) | - |
+| ⬜ `jiheon` 지헌 / JIHEON | 백지헌 (Baek Ji-heon) | 프로미스나인 (2018-01 ~ 현재) | - |
+| ⬜ `gyuri` 규리 / GYURI | 장규리 (Jang Gyu-ri) | 프로미스나인 (2018-01 ~ 2022-07) | - |
+| ⬜ `sooin` 수인 / SOOIN | 김수인 (Kim Soo-in) | MEOVV (2024-09 ~ 현재) | - |
+| ⬜ `gawon` 가원 / GAWON | 이가원 (Lee Ga-won) | MEOVV (2024-09 ~ 현재) | - |
+| ⬜ `anna-meovv` 안나 / ANNA | 타나카 안나 (Tanaka Anna) | MEOVV (2024-09 ~ 현재) | - |
+| ⬜ `narin` 나린 / NARIN | 나린 (Na Rin) | MEOVV (2024-09 ~ 현재) | - |
+| ⬜ `ella-meovv` 엘라 / ELLA | 엘라 그로스 (Ella McKenzie Gross) | MEOVV (2024-09 ~ 현재) | - |
+| ⬜ `xiumin` 시우민 / XIUMIN | 김민석 (Kim Min-seok) | EXO (2012-04 ~ 현재) | - |
+| ⬜ `suho` 수호 / SUHO | 김준면 (Kim Jun-myeon) | EXO (2012-04 ~ 현재) | - |
+| ⬜ `lay` 레이 / LAY | 장이씽 (Zhang Yixing) | EXO (2012-04 ~ 현재) | - |
+| ⬜ `chen` 첸 / CHEN | 김종대 (Kim Jong-dae) | EXO (2012-04 ~ 현재) | - |
+| ⬜ `chanyeol` 찬열 / CHANYEOL | 박찬열 (Park Chan-yeol) | EXO (2012-04 ~ 현재) | - |
+| ⬜ `sehun` 세훈 / SEHUN | 오세훈 (Oh Se-hun) | EXO (2012-04 ~ 현재) | - |
+| ⬜ `kris` 크리스 / KRIS | 우이판 (Wu Yifan) | EXO (2012-04 ~ 2014-05) | - |
+| ⬜ `luhan` 루한 / LUHAN | 루한 (Lu Han) | EXO (2012-04 ~ 2014-10) | - |
+| ⬜ `tao` 타오 / TAO | 황쯔타오 (Huang Zitao) | EXO (2012-04 ~ 2015-08) | - |
+| ⬜ `lily` 릴리 / LILY | 박진 (Lily Jin Park) | NMIXX (2022-02 ~ 현재) | - |
+| ⬜ `sullyoon` 설윤 / SULLYOON | 설윤아 (Seol Yoon-a) | NMIXX (2022-02 ~ 현재) | - |
+| ⬜ `bae-nmixx` 배이 / BAE | 배진솔 (Bae Jin-sol) | NMIXX (2022-02 ~ 현재) | - |
+| ⬜ `jiwoo-nmixx` 지우 / JIWOO | 김지우 (Kim Jiwoo) | NMIXX (2022-02 ~ 현재) | - |
+| ⬜ `kyujin` 규진 / KYUJIN | 장규진 (Jang Kyu-jin) | NMIXX (2022-02 ~ 현재) | - |
+| ⬜ `jinni` 지니 / JINNI | 최윤진 (Choi Yoon-jin) | NMIXX (2022-02 ~ 2022-12) | - |
+| ⬜ `yuqi` 우기 / YUQI | 송우기 (Song Yuqi) | i-dle (2018-05 ~ 현재) | - |
+| ⬜ `shuhua` 슈화 / SHUHUA | 예슈화 (Yeh Shuhua) | i-dle (2018-05 ~ 현재) | - |
+| ⬜ `mai-izna` 마이 / MAI | 토미오카 마이 (Tomioka Mai) | izna (2024-11 ~ 현재) | - |
+| ⬜ `bang-jeemin` 방지민 / BANG JEEMIN | 방지민 (Bang Jee-min) | izna (2024-11 ~ 현재) | - |
+| ⬜ `koko-izna` 코코 / KOKO | 나라이 코코 (Narai Koko) | izna (2024-11 ~ 현재) | - |
+| ⬜ `ryu-sarang` 유사랑 / RYU SARANG | 유사랑 (Ryu Sa-rang) | izna (2024-11 ~ 현재) | - |
+| ⬜ `choi-jungeun` 최정은 / CHOI JUNGEUN | 최정은 (Choi Jung-eun) | izna (2024-11 ~ 현재) | - |
+| ⬜ `jeong-saebi` 정세비 / JEONG SAEBI | 정세비 (Jeong Sae-bi) | izna (2024-11 ~ 현재) | - |
+| ⬜ `yoon-jiyoon` 윤지윤 / YOON JIYOON | 윤지윤 (Yoon Ji-yoon) | izna (2024-11 ~ 2025-08) | - |
+| ⬜ `woni` 원이 / WONI | 정원이 (Jeong Woni) | RESCENE (2024-03 ~ 현재) | - |
+| ⬜ `liv` 리브 / LIV | 진경은 (Jin Kyung-eun) | RESCENE (2024-03 ~ 현재) | - |
+| ⬜ `minami` 미나미 / MINAMI | 이토 미나미 (Ito Minami) | RESCENE (2024-03 ~ 현재) | - |
+| ⬜ `may-rescene` 메이 / MAY | 이예빈 (Lee Ye-bin) | RESCENE (2024-03 ~ 현재) | - |
+| ⬜ `zena` 제나 / ZENA | 김가영 (Kim Ga-young) | RESCENE (2024-03 ~ 현재) | - |
+| ⬜ `choi-yujin` 최유진 / CHOI YUJIN | 최유진 (Choi Yu-jin) | Kep1er (2022-01 ~ 현재) | - |
+| ⬜ `mashiro` 마시로 / MASHIRO | 사카모토 마시로 (Sakamoto Mashiro) | Kep1er (2022-01 ~ 2024-07) | - |
+| ⬜ `xiaoting` 샤오팅 / XIAOTING | 션샤오팅 (Shen Xiaoting) | Kep1er (2022-01 ~ 현재) | - |
+| ⬜ `kim-chaehyun` 김채현 / KIM CHAEHYUN | 김채현 (Kim Chae-hyun) | Kep1er (2022-01 ~ 현재) | - |
+| ⬜ `kim-dayeon` 김다연 / KIM DAYEON | 김다연 (Kim Da-yeon) | Kep1er (2022-01 ~ 현재) | - |
+| ⬜ `hikaru` 히카루 / HIKARU | 에자키 히카루 (Ezaki Hikaru) | Kep1er (2022-01 ~ 현재) | - |
+| ⬜ `bahiyyih` 휴닝바히에 / HUENING BAHIYYIH | 휴닝바히에 (Huening Bahiyyih) | Kep1er (2022-01 ~ 현재) | - |
+| ⬜ `seo-youngeun` 서영은 / SEO YOUNGEUN | 서영은 (Seo Young-eun) | Kep1er (2022-01 ~ 2026-03) | - |
+| ⬜ `kang-yeseo` 강예서 / KANG YESEO | 강예서 (Kang Ye-seo) | Kep1er (2022-01 ~ 2024-07) | - |
+| ⬜ `sion` 시온 / SION | 오시온 (Oh Si-on) | NCT (2024-02 ~ 현재)<br>NCT WISH (2024-02 ~ 현재) | - |
+| ⬜ `riku` 리쿠 / RIKU | 마에다 리쿠 (Maeda Riku) | NCT (2024-02 ~ 현재)<br>NCT WISH (2024-02 ~ 현재) | - |
+| ⬜ `yushi` 유우시 / YUSHI | 토쿠노 유우시 (Tokuno Yushi) | NCT (2024-02 ~ 현재)<br>NCT WISH (2024-02 ~ 현재) | - |
+| ⬜ `jaehee` 재희 / JAEHEE | 김대영 (Kim Dae-young) | NCT (2024-02 ~ 현재)<br>NCT WISH (2024-02 ~ 현재) | - |
+| ⬜ `ryo` 료 / RYO | 히로세 료 (Hirose Ryo) | NCT (2024-02 ~ 현재)<br>NCT WISH (2024-02 ~ 현재) | - |
+| ⬜ `sakuya` 사쿠야 / SAKUYA | 후지나가 사쿠야 (Fujinaga Sakuya) | NCT (2024-02 ~ 현재)<br>NCT WISH (2024-02 ~ 현재) | - |
+| ⬜ `taeil` 태일 / TAEIL | 문태일 (Moon Tae-il) | NCT (2016-04 ~ 2024-08)<br>NCT 127 (2016-07 ~ 2024-08) | - |
+| ⬜ `johnny` 쟈니 / JOHNNY | 서영호 (John Suh) | NCT (2017-01 ~ 현재)<br>NCT 127 (2017-01 ~ 현재) | - |
+| ⬜ `yuta` 유타 / YUTA | 나카모토 유타 (Nakamoto Yuta) | NCT (2016-07 ~ 현재)<br>NCT 127 (2016-07 ~ 현재) | - |
+| ⬜ `doyoung` 도영 / DOYOUNG | 김동영 (Kim Dong-young) | NCT (2016-04 ~ 현재)<br>NCT 127 (2017-01 ~ 현재)<br>NCT DOJAEJUNG (2023-08 ~ 현재) | - |
+| ⬜ `jaehyun-nct` 재현 / JAEHYUN | 정윤오 (Jeong Yun-oh) | NCT (2016-04 ~ 현재)<br>NCT 127 (2016-07 ~ 현재)<br>NCT DOJAEJUNG (2023-08 ~ 현재) | - |
+| ⬜ `winwin` 윈윈 / WINWIN | 동쓰청 (Dong Sicheng) | NCT (2016-04 ~ 2026-07)<br>NCT 127 (2016-07 ~ 2026-07) | - |
+| ⬜ `jungwoo` 정우 / JUNGWOO | 김정우 (Kim Jung-woo) | NCT (2018-01 ~ 현재)<br>NCT 127 (2018-10 ~ 현재)<br>NCT DOJAEJUNG (2023-08 ~ 현재) | - |
+| ⬜ `wendy` 웬디 / WENDY | 손승완 (Son Seung-wan) | Red Velvet (2014-08 ~ 현재) | - |
+| ⬜ `joy` 조이 / JOY | 박수영 (Park Soo-young) | Red Velvet (2014-08 ~ 현재) | - |
+| ⬜ `yeri` 예리 / YERI | 김예림 (Kim Ye-rim) | Red Velvet (2015-03 ~ 현재) | - |
+| ⬜ `sumin` 수민 / SUMIN | 배수민 (Bae Su-min) | STAYC (2020-11 ~ 현재) | - |
+| ⬜ `sieun` 시은 / SIEUN | 박시은 (Park Si-eun) | STAYC (2020-11 ~ 현재) | - |
+| ⬜ `isa-stayc` 아이사 / ISA | 이채영 (Lee Chae-young) | STAYC (2020-11 ~ 현재) | - |
+| ⬜ `seeun` 세은 / SEEUN | 윤세은 (Yoon Se-eun) | STAYC (2020-11 ~ 현재) | - |
+| ⬜ `yoon-stayc` 윤 / YOON | 심자윤 (Sim Ja-yoon) | STAYC (2020-11 ~ 현재) | - |
+| ⬜ `j-stayc` 재이 / J | 박재이 (Park Jae-i) | STAYC (2020-11 ~ 현재) | - |
+| ⬜ `manon` 마농 / MANON | 메렛 마농 배너먼 (Meret Manon Bannerman) | KATSEYE (2024-06 ~ 현재) | - |
+| ⬜ `sophia` 소피아 / SOPHIA | 소피아 라포르테자 (Sophia Laforteza) | KATSEYE (2024-06 ~ 현재) | - |
+| ⬜ `daniela` 다니엘라 / DANIELA | 다니엘라 아반지니 (Daniela Avanzini) | KATSEYE (2024-06 ~ 현재) | - |
+| ⬜ `lara-katseye` 라라 / LARA | 라라 라지 (Lara Raj) | KATSEYE (2024-06 ~ 현재) | - |
+| ⬜ `megan` 메간 / MEGAN | 메건 스키엔디엘 (Megan Skiendiel) | KATSEYE (2024-06 ~ 현재) | - |
+| ⬜ `yoonchae` 윤채 / YOONCHAE | 정윤채 (Jeung Yoon-chae) | KATSEYE (2024-06 ~ 현재) | - |
+| ⬜ `sung-hanbin` 성한빈 / SUNG HANBIN | 성한빈 (Sung Han-bin) | ZEROBASEONE (2023-07 ~ 현재) | - |
+| ⬜ `kim-jiwoong` 김지웅 / KIM JIWOONG | 김지웅 (Kim Ji-woong) | ZEROBASEONE (2023-07 ~ 현재) | - |
+| ⬜ `zhang-hao` 장하오 / ZHANG HAO | 장하오 (Zhang Hao) | ZEROBASEONE (2023-07 ~ 2026-03) | - |
+| ⬜ `seok-matthew` 석매튜 / SEOK MATTHEW | 석매튜 (Seok Matthew) | ZEROBASEONE (2023-07 ~ 현재) | - |
+| ⬜ `kim-taerae` 김태래 / KIM TAERAE | 김태래 (Kim Tae-rae) | ZEROBASEONE (2023-07 ~ 현재) | - |
+| ⬜ `ricky` 리키 / RICKY | 선취안루이 (Shen Quanrui) | ZEROBASEONE (2023-07 ~ 2026-03) | - |
+| ⬜ `kim-gyuvin` 김규빈 / KIM GYUVIN | 김규빈 (Kim Gyu-vin) | ZEROBASEONE (2023-07 ~ 2026-03) | - |
+| ⬜ `park-gunwook` 박건욱 / PARK GUNWOOK | 박건욱 (Park Gun-wook) | ZEROBASEONE (2023-07 ~ 현재) | - |
+| ⬜ `han-yujin` 한유진 / HAN YUJIN | 한유진 (Han Yu-jin) | ZEROBASEONE (2023-07 ~ 2026-03) | - |
+| ⬜ `hyojung` 효정 / HYOJUNG | 최효정 (Choi Hyo-jung) | 오마이걸 (2015-04 ~ 현재)<br>오마이걸 반하나 (2018-01 ~ 현재) | - |
+| ⬜ `mimi` 미미 / MIMI | 김미현 (Kim Mi-hyun) | 오마이걸 (2015-04 ~ 현재) | - |
+| ⬜ `seunghee` 승희 / SEUNGHEE | 현승희 (Hyun Seung-hee) | 오마이걸 (2015-04 ~ 현재) | - |
+| ⬜ `jiho-omg` 지호 / JIHO | 김지호 (Kim Ji-ho) | 오마이걸 (2015-04 ~ 2022-05) | - |
+| ⬜ `binnie` 유빈 / YUBIN | 배유빈 (Bae Yu-bin) | 오마이걸 (2015-04 ~ 현재)<br>오마이걸 반하나 (2018-01 ~ 현재) | - |
+| ⬜ `arin` 아린 / ARIN | 최예원 (Choi Ye-won) | 오마이걸 (2015-04 ~ 현재)<br>오마이걸 반하나 (2018-01 ~ 현재) | - |
+| ⬜ `jine` 진이 / JINE | 신혜림 (Shin Hye-rim) | 오마이걸 (2015-04 ~ 2017-10) | - |
+| ⬜ `sowon` 소원 / SOWON | 김소정 (Kim So-jung) | 여자친구 (2015-01 ~ 현재) | - |
+| ⬜ `yerin` 예린 / YERIN | 정예린 (Jung Ye-rin) | 여자친구 (2015-01 ~ 현재) | - |
+| ⬜ `eunha` 은하 / EUNHA | 정은비 (Jung Eun-bi) | 여자친구 (2015-01 ~ 현재)<br>VIVIZ (2022-02 ~ 현재) | - |
+| ⬜ `yuju` 유주 / YUJU | 최유나 (Choi Yu-na) | 여자친구 (2015-01 ~ 현재) | - |
+| ⬜ `sinb` 신비 / SINB | 황은비 (Hwang Eun-bi) | 여자친구 (2015-01 ~ 현재)<br>VIVIZ (2022-02 ~ 현재) | - |
+| ⬜ `umji` 엄지 / UMJI | 김예원 (Kim Ye-won) | 여자친구 (2015-01 ~ 현재)<br>VIVIZ (2022-02 ~ 현재) | - |
+| ⬜ `sangyeon` 상연 / SANGYEON | 이상연 (Lee Sang-yeon) | 더보이즈 (2017-12 ~ 현재) | - |
+| ⬜ `jacob-tbz` 제이콥 / JACOB | 배준영 (Jacob Bae) | 더보이즈 (2017-12 ~ 현재) | - |
+| ⬜ `younghoon` 영훈 / YOUNGHOON | 김영훈 (Kim Young-hoon) | 더보이즈 (2017-12 ~ 현재) | - |
+| ⬜ `hyunjae` 현재 / HYUNJAE | 이재현 (Lee Jae-hyun) | 더보이즈 (2017-12 ~ 현재) | - |
+| ⬜ `juyeon` 주연 / JUYEON | 이주연 (Lee Ju-yeon) | 더보이즈 (2017-12 ~ 현재) | - |
+| ⬜ `kevin-tbz` 케빈 / KEVIN | 문형서 (Kevin Moon) | 더보이즈 (2017-12 ~ 현재) | - |
+| ⬜ `new-tbz` 뉴 / NEW | 최찬희 (Choi Chan-hee) | 더보이즈 (2017-12 ~ 현재) | - |
+| ⬜ `q-tbz` 큐 / Q | 지창민 (Ji Chang-min) | 더보이즈 (2017-12 ~ 현재) | - |
+| ⬜ `ju-haknyeon` 주학년 / JU HAKNYEON | 주학년 (Ju Hak-nyeon) | 더보이즈 (2017-12 ~ 2025-06) | - |
+| ⬜ `sunwoo` 선우 / SUNWOO | 김선우 (Kim Sun-woo) | 더보이즈 (2017-12 ~ 현재) | - |
+| ⬜ `eric-tbz` 에릭 / ERIC | 손영재 (Eric Sohn) | 더보이즈 (2017-12 ~ 현재) | - |
+| ⬜ `hwall` 활 / HWALL | 허현준 (Hur Hyun-jun) | 더보이즈 (2017-12 ~ 2019-10) | - |
+| ⬜ `shownu` 셔누 / SHOWNU | 손현우 (Son Hyun-woo) | 몬스타엑스 (2015-05 ~ 현재) | - |
+| ⬜ `wonho` 원호 / WONHO | 이호석 (Lee Ho-seok) | 몬스타엑스 (2015-05 ~ 2019-10) | - |
+| ⬜ `minhyuk-mx` 민혁 / MINHYUK | 이민혁 (Lee Min-hyuk) | 몬스타엑스 (2015-05 ~ 현재) | - |
+| ⬜ `kihyun` 기현 / KIHYUN | 유기현 (Yoo Ki-hyun) | 몬스타엑스 (2015-05 ~ 현재) | - |
+| ⬜ `hyungwon` 형원 / HYUNGWON | 채형원 (Chae Hyung-won) | 몬스타엑스 (2015-05 ~ 현재) | - |
+| ⬜ `joohoney` 주헌 / JOOHONEY | 이주헌 (Lee Joo-heon) | 몬스타엑스 (2015-05 ~ 현재) | - |
+| ⬜ `im-mx` 아이엠 / I.M | 임창균 (Im Chang-kyun) | 몬스타엑스 (2015-05 ~ 현재) | - |
+| ⬜ `seohee` 서희 / SEOHEE | 박서희 (Park Seohee) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `seoyeon-tuide` 서연 / SEOYEON | 박서연 (Park Seoyeon) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `elena` 엘레나 / ELENA | 엘레나 예나 권 (Elena Yena Kwon) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `jia-tuide` 지아 / JIA | 박지아 (Park Jia) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `saki` 사키 / SAKI | 마이타 사키 (Maita Saki) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `seah` 세아 / SEAH | 박세아 (Park Seah) | TUIDE (2026-08 ~ 현재) | - |
+| ⬜ `yi-hani` 이하늬 / YI HANI | 이하늬 (Lee Hani) | TUIDE (2026-08 ~ 현재) | - |
 
 ## 7. 성별이 비어 있는 아티스트
 
