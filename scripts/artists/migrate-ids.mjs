@@ -113,13 +113,16 @@ function resolveMember(v, r) {
     return { status: 'ambiguous', cands: hits };
   }
   // 파트 이름이 아티스트 이름 자체 (단체 파트, 솔로 가수) → 사람을 정하지 않음
-  if (actIds.some((id) => isActName(id, r.covered_member)) || r.covered_member.includes('::')) return { status: 'whole' };
+  if (actIds.some((id) => isActName(id, r.covered_member)) || r.covered_member.includes('::') || r.covered_member.includes('×')) return { status: 'whole' };
   // 성을 뺀 이름 ('원영' → 장원영). 그 아티스트 안에서 한 명일 때만
   const short = [...cand].filter((pid) => {
     const p = people.get(pid);
     return [p.name, p.real_name?.ko].filter(Boolean).some((n) => n.length === 3 && n.slice(1) === r.covered_member.trim());
   });
   if (short.length === 1) return { id: short[0], status: 'short' };
+  // 피처링 가수 (예: PSY 곡의 SUGA): 솔로 act가 있는 사람 중 이름이 같은 사람이 한 명일 때
+  const guest = registry.people.filter((p) => p.solo && namesOf(p).has(want));
+  if (guest.length === 1) return { id: guest[0].id, status: 'ok' };
   return { status: 'unknown', acts: actIds, empty: cand.size === 0 };
 }
 
