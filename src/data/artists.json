@@ -616,9 +616,12 @@
       "name": "EVAN",
       "label": "EVAN",
       "type": "solo",
+      "gender": "M",
+      "person": "heeseung",
       "aliases": [
         "EVAN"
-      ]
+      ],
+      "note": "ENHYPEN 희승이 2026-03 탈퇴 후 솔로 활동명 EVAN으로 활동"
     },
     {
       "id": "everglow",
@@ -3143,6 +3146,109 @@
   ],
   "people": [
     {
+      "id": "heeseung",
+      "name": "EVAN",
+      "name_en": "EVAN",
+      "real_name": {
+        "ko": "이희승",
+        "en": "Lee Hee-seung"
+      },
+      "former_names": [
+        "희승",
+        "HEESEUNG"
+      ],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "enhypen",
+          "from": "2020-11",
+          "to": "2026-03"
+        }
+      ],
+      "solo": "evan",
+      "verified": false
+    },
+    {
+      "id": "rm",
+      "name": "RM",
+      "name_en": "RM",
+      "real_name": {
+        "ko": "김남준",
+        "en": "Kim Nam-joon"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "bts",
+          "from": "2013-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "gaeul",
+      "name": "가을",
+      "name_en": "GAEUL",
+      "real_name": {
+        "ko": "김가을",
+        "en": "Kim Ga-eul"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "ive",
+          "from": "2021-12",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "kyungmin",
+      "name": "경민",
+      "name_en": "KYUNGMIN",
+      "real_name": {
+        "ko": "이경민",
+        "en": "Lee Kyung-min"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "tws",
+          "from": "2024-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "kim-garam",
+      "name": "김가람",
+      "name_en": "KIM GARAM",
+      "real_name": {
+        "ko": "김가람",
+        "en": "Kim Ga-ram"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "le-sserafim",
+          "from": "2022-05",
+          "to": "2022-07"
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "kim-minju",
       "name": "김민주",
       "name_en": "KIM MINJU",
@@ -3160,6 +3266,51 @@
         }
       ],
       "solo": "kim-minju",
+      "verified": false
+    },
+    {
+      "id": "kim-chaewon",
+      "name": "김채원",
+      "name_en": "KIM CHAEWON",
+      "real_name": {
+        "ko": "김채원",
+        "en": "Kim Chae-won"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "izone",
+          "from": "2018-10",
+          "to": "2021-04"
+        },
+        {
+          "act": "le-sserafim",
+          "from": "2022-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "natty",
+      "name": "나띠",
+      "name_en": "NATTY",
+      "real_name": {
+        "ko": "아낫차야 수풋티퐁",
+        "en": "Anatchaya Suputtipong"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "kiss-of-life",
+          "from": "2023-07",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3183,6 +3334,66 @@
       "verified": false
     },
     {
+      "id": "ni-ki",
+      "name": "니키",
+      "name_en": "NI-KI",
+      "real_name": {
+        "ko": "니시무라 리키",
+        "en": "Nishimura Riki"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "enhypen",
+          "from": "2020-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "ningning",
+      "name": "닝닝",
+      "name_en": "NINGNING",
+      "real_name": {
+        "ko": "닝이줘",
+        "en": "Ning Yizhuo"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "aespa",
+          "from": "2020-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "danielle",
+      "name": "다니엘",
+      "name_en": "DANIELLE",
+      "real_name": {
+        "ko": "다니엘 마쉬",
+        "en": "Danielle Marsh"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "newjeans",
+          "from": "2022-07",
+          "to": "2025-12"
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "dayoung",
       "name": "다영",
       "name_en": "DAYOUNG",
@@ -3200,6 +3411,26 @@
         }
       ],
       "solo": "dayoung",
+      "verified": false
+    },
+    {
+      "id": "dahyun",
+      "name": "다현",
+      "name_en": "DAHYUN",
+      "real_name": {
+        "ko": "김다현",
+        "en": "Kim Da-hyun"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "twice",
+          "from": "2015-10",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3231,6 +3462,31 @@
       "verified": false
     },
     {
+      "id": "dk",
+      "name": "도겸",
+      "name_en": "DK",
+      "real_name": {
+        "ko": "이석민",
+        "en": "Lee Seok-min"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        },
+        {
+          "act": "bss",
+          "from": "2018-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "do-kyungsoo",
       "name": "도경수",
       "name_en": "D.O.",
@@ -3248,6 +3504,151 @@
         }
       ],
       "solo": "do-kyungsoo",
+      "verified": false
+    },
+    {
+      "id": "dohoon",
+      "name": "도훈",
+      "name_en": "DOHOON",
+      "real_name": {
+        "ko": "김도훈",
+        "en": "Kim Do-hoon"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "tws",
+          "from": "2024-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "dino",
+      "name": "디노",
+      "name_en": "DINO",
+      "real_name": {
+        "ko": "이찬",
+        "en": "Lee Chan"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "the8",
+      "name": "디에잇",
+      "name_en": "THE 8",
+      "real_name": {
+        "ko": "서명호",
+        "en": "Xu Minghao"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "rami",
+      "name": "라미",
+      "name_en": "RAMI",
+      "real_name": {
+        "ko": "신하람",
+        "en": "Shin Ha-ram"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "babymonster",
+          "from": "2023-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "renjun",
+      "name": "런쥔",
+      "name_en": "RENJUN",
+      "real_name": {
+        "ko": "황인준",
+        "en": "Huang Renjun"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "nct",
+          "from": "2016-08",
+          "to": null
+        },
+        {
+          "act": "nct-dream",
+          "from": "2016-08",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "rei",
+      "name": "레이",
+      "name_en": "REI",
+      "real_name": {
+        "ko": "나오이 레이",
+        "en": "Naoi Rei"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "ive",
+          "from": "2021-12",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "rora",
+      "name": "로라",
+      "name_en": "RORA",
+      "real_name": {
+        "ko": "노윤서",
+        "en": "No Yun-seo"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "babymonster",
+          "from": "2023-11",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3271,6 +3672,26 @@
       "verified": false
     },
     {
+      "id": "ruka",
+      "name": "루카",
+      "name_en": "RUKA",
+      "real_name": {
+        "ko": "카와이 루카",
+        "en": "Kawai Ruka"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "babymonster",
+          "from": "2023-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "ryujin",
       "name": "류진",
       "name_en": "RYUJIN",
@@ -3288,6 +3709,31 @@
         }
       ],
       "solo": "ryujin",
+      "verified": false
+    },
+    {
+      "id": "lee-know",
+      "name": "리노",
+      "name_en": "LEE KNOW",
+      "real_name": {
+        "ko": "이민호",
+        "en": "Lee Min-ho"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "stray-kids",
+          "from": "2018-03",
+          "to": null
+        },
+        {
+          "act": "stray-kids-dancerach",
+          "from": "2018-03",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3311,6 +3757,66 @@
       "verified": false
     },
     {
+      "id": "lia",
+      "name": "리아",
+      "name_en": "LIA",
+      "real_name": {
+        "ko": "최지수",
+        "en": "Choi Ji-su"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "itzy",
+          "from": "2019-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "riwoo",
+      "name": "리우",
+      "name_en": "RIWOO",
+      "real_name": {
+        "ko": "이리우",
+        "en": "Lee Ri-woo"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "boynextdoor",
+          "from": "2023-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "liz",
+      "name": "리즈",
+      "name_en": "LIZ",
+      "real_name": {
+        "ko": "김지원",
+        "en": "Kim Ji-won"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "ive",
+          "from": "2021-12",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "mark-lee",
       "name": "마크",
       "name_en": "MARK",
@@ -3324,17 +3830,22 @@
         {
           "act": "nct",
           "from": "2016-04",
-          "to": null
+          "to": "2026-04"
         },
         {
           "act": "nct-127",
           "from": "2016-07",
-          "to": null
+          "to": "2026-04"
         },
         {
           "act": "nct-dream",
           "from": "2016-08",
-          "to": null
+          "to": "2018-12"
+        },
+        {
+          "act": "nct-dream",
+          "from": "2020-08",
+          "to": "2026-04"
         },
         {
           "act": "superm",
@@ -3343,6 +3854,48 @@
         }
       ],
       "solo": "mark-lee",
+      "verified": false
+    },
+    {
+      "id": "momo",
+      "name": "모모",
+      "name_en": "MOMO",
+      "real_name": {
+        "ko": "히라이 모모",
+        "en": "Hirai Momo"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "twice",
+          "from": "2015-10",
+          "to": null
+        },
+        {
+          "act": "misamo",
+          "from": "2023-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "moka",
+      "name": "모카",
+      "name_en": "MOKA",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "illit",
+          "from": "2024-03",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3366,6 +3919,31 @@
       "verified": false
     },
     {
+      "id": "mina",
+      "name": "미나",
+      "name_en": "MINA",
+      "real_name": {
+        "ko": "묘이 미나",
+        "en": "Myoi Mina"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "twice",
+          "from": "2015-10",
+          "to": null
+        },
+        {
+          "act": "misamo",
+          "from": "2023-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "miyeon",
       "name": "미연",
       "name_en": "MIYEON",
@@ -3383,6 +3961,26 @@
         }
       ],
       "solo": "miyeon",
+      "verified": false
+    },
+    {
+      "id": "mingyu",
+      "name": "민규",
+      "name_en": "MINGYU",
+      "real_name": {
+        "ko": "김민규",
+        "en": "Kim Min-gyu"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3406,6 +4004,46 @@
       "verified": false
     },
     {
+      "id": "minju-illit",
+      "name": "민주",
+      "name_en": "MINJU",
+      "real_name": {
+        "ko": "박민주",
+        "en": "Park Min-ju"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "illit",
+          "from": "2024-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "minji",
+      "name": "민지",
+      "name_en": "MINJI",
+      "real_name": {
+        "ko": "김민지",
+        "en": "Kim Min-ji"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "newjeans",
+          "from": "2022-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "jay-park",
       "name": "박재범",
       "name_en": "Jay Park",
@@ -3423,6 +4061,26 @@
         }
       ],
       "solo": "jay-park",
+      "verified": false
+    },
+    {
+      "id": "bang-chan",
+      "name": "방찬",
+      "name_en": "BANG CHAN",
+      "real_name": {
+        "ko": "방찬",
+        "en": "Christopher Bang"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "stray-kids",
+          "from": "2018-03",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3451,10 +4109,53 @@
       "verified": false
     },
     {
+      "id": "vernon",
+      "name": "버논",
+      "name_en": "VERNON",
+      "real_name": {
+        "ko": "최한솔",
+        "en": "Hansol Vernon Chwe"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "beomgyu",
+      "name": "범규",
+      "name_en": "BEOMGYU",
+      "real_name": {
+        "ko": "최범규",
+        "en": "Choi Beom-gyu"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "txt",
+          "from": "2019-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "bailey",
       "name": "베일리",
       "name_en": "BAILEY",
-      "real_name": null,
+      "real_name": {
+        "ko": "베일리 드루 석",
+        "en": "Bailey Drew Sok"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -3465,6 +4166,46 @@
         }
       ],
       "solo": "bailey",
+      "verified": false
+    },
+    {
+      "id": "belle",
+      "name": "벨",
+      "name_en": "BELLE",
+      "real_name": {
+        "ko": "심혜원",
+        "en": "Shim Hye-won"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "kiss-of-life",
+          "from": "2023-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "v-bts",
+      "name": "뷔",
+      "name_en": "V",
+      "real_name": {
+        "ko": "김태형",
+        "en": "Kim Tae-hyung"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "bts",
+          "from": "2013-06",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3485,6 +4226,56 @@
         }
       ],
       "solo": "b-i",
+      "verified": false
+    },
+    {
+      "id": "sana",
+      "name": "사나",
+      "name_en": "SANA",
+      "real_name": {
+        "ko": "미나토자키 사나",
+        "en": "Minatozaki Sana"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "twice",
+          "from": "2015-10",
+          "to": null
+        },
+        {
+          "act": "misamo",
+          "from": "2023-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "sakura",
+      "name": "사쿠라",
+      "name_en": "SAKURA",
+      "real_name": {
+        "ko": "미야와키 사쿠라",
+        "en": "Miyawaki Sakura"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "izone",
+          "from": "2018-10",
+          "to": "2021-04"
+        },
+        {
+          "act": "le-sserafim",
+          "from": "2022-05",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3533,6 +4324,91 @@
       "verified": false
     },
     {
+      "id": "sunoo",
+      "name": "선우",
+      "name_en": "SUNOO",
+      "real_name": {
+        "ko": "김선우",
+        "en": "Kim Sun-woo"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "enhypen",
+          "from": "2020-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "sungchan",
+      "name": "성찬",
+      "name_en": "SUNGCHAN",
+      "real_name": {
+        "ko": "정성찬",
+        "en": "Jung Sung-chan"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "nct",
+          "from": "2020-10",
+          "to": "2023-05"
+        },
+        {
+          "act": "riize",
+          "from": "2023-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "sungho",
+      "name": "성호",
+      "name_en": "SUNGHO",
+      "real_name": {
+        "ko": "박성호",
+        "en": "Park Sung-ho"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "boynextdoor",
+          "from": "2023-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "sunghoon",
+      "name": "성훈",
+      "name_en": "SUNGHOON",
+      "real_name": {
+        "ko": "박성훈",
+        "en": "Park Sung-hoon"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "enhypen",
+          "from": "2020-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "soyeon-idle",
       "name": "소연",
       "name_en": "SOYEON",
@@ -3553,6 +4429,26 @@
       "verified": false
     },
     {
+      "id": "sohee",
+      "name": "소희",
+      "name_en": "SOHEE",
+      "real_name": {
+        "ko": "이소희",
+        "en": "Lee So-hee"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "riize",
+          "from": "2023-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "mino",
       "name": "송민호",
       "name_en": "MINO",
@@ -3570,6 +4466,51 @@
         }
       ],
       "solo": "mino",
+      "verified": false
+    },
+    {
+      "id": "shotaro",
+      "name": "쇼타로",
+      "name_en": "SHOTARO",
+      "real_name": {
+        "ko": "오사키 쇼타로",
+        "en": "Osaki Shotaro"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "nct",
+          "from": "2020-10",
+          "to": "2023-05"
+        },
+        {
+          "act": "riize",
+          "from": "2023-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "soobin",
+      "name": "수빈",
+      "name_en": "SOOBIN",
+      "real_name": {
+        "ko": "최수빈",
+        "en": "Choi Soo-bin"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "txt",
+          "from": "2019-03",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3613,6 +4554,23 @@
       "verified": false
     },
     {
+      "id": "stella",
+      "name": "스텔라",
+      "name_en": "STELLA",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "hearts2hearts",
+          "from": "2025-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "seulgi",
       "name": "슬기",
       "name_en": "SEULGI",
@@ -3635,6 +4593,111 @@
         }
       ],
       "solo": "seulgi",
+      "verified": false
+    },
+    {
+      "id": "seungkwan",
+      "name": "승관",
+      "name_en": "SEUNGKWAN",
+      "real_name": {
+        "ko": "부승관",
+        "en": "Boo Seung-kwan"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        },
+        {
+          "act": "bss",
+          "from": "2018-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "seungmin",
+      "name": "승민",
+      "name_en": "SEUNGMIN",
+      "real_name": {
+        "ko": "김승민",
+        "en": "Kim Seung-min"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "stray-kids",
+          "from": "2018-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "seunghan",
+      "name": "승한",
+      "name_en": "SEUNGHAN",
+      "real_name": {
+        "ko": "홍승한",
+        "en": "Hong Seung-han"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "riize",
+          "from": "2023-09",
+          "to": "2024-10"
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "shinyu",
+      "name": "신유",
+      "name_en": "SHINYU",
+      "real_name": {
+        "ko": "신정환",
+        "en": "Shin Jung-hwan"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "tws",
+          "from": "2024-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "asa",
+      "name": "아사",
+      "name_en": "ASA",
+      "real_name": {
+        "ko": "에노모토 아사",
+        "en": "Enomoto Asa"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "babymonster",
+          "from": "2023-11",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3663,6 +4726,26 @@
       "verified": false
     },
     {
+      "id": "i-n",
+      "name": "아이엔",
+      "name_en": "I.N",
+      "real_name": {
+        "ko": "양정인",
+        "en": "Yang Jeong-in"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "stray-kids",
+          "from": "2018-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "iu",
       "name": "아이유",
       "name_en": "IU",
@@ -3674,6 +4757,26 @@
       "gender": "F",
       "memberships": [],
       "solo": "iu",
+      "verified": false
+    },
+    {
+      "id": "ahyeon",
+      "name": "아현",
+      "name_en": "AHYEON",
+      "real_name": {
+        "ko": "정아현",
+        "en": "Jung Ah-hyeon"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "babymonster",
+          "from": "2024-04",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3702,6 +4805,83 @@
       "verified": false
     },
     {
+      "id": "annie",
+      "name": "애니",
+      "name_en": "ANNIE",
+      "real_name": {
+        "ko": "문서윤",
+        "en": "Moon Seo-yoon"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "allday-project",
+          "from": "2025-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "anton",
+      "name": "앤톤",
+      "name_en": "ANTON",
+      "real_name": {
+        "ko": "이찬영",
+        "en": "Anton Lee"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "riize",
+          "from": "2023-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "s-coups",
+      "name": "에스쿱스",
+      "name_en": "S.COUPS",
+      "real_name": {
+        "ko": "최승철",
+        "en": "Choi Seung-cheol"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "a-na",
+      "name": "에이나",
+      "name_en": "A-NA",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "hearts2hearts",
+          "from": "2025-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "yeonjun",
       "name": "연준",
       "name_en": "YEONJUN",
@@ -3719,6 +4899,63 @@
         }
       ],
       "solo": "yeonjun",
+      "verified": false
+    },
+    {
+      "id": "youngseo",
+      "name": "영서",
+      "name_en": "YOUNGSEO",
+      "real_name": {
+        "ko": "이영서",
+        "en": "Lee Young-seo"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "allday-project",
+          "from": "2025-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "youngjae-tws",
+      "name": "영재",
+      "name_en": "YOUNGJAE",
+      "real_name": {
+        "ko": "최영재",
+        "en": "Choi Young-jae"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "tws",
+          "from": "2024-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "ye-on",
+      "name": "예온",
+      "name_en": "YE-ON",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "hearts2hearts",
+          "from": "2025-02",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3779,6 +5016,126 @@
       "verified": false
     },
     {
+      "id": "woojin-skz",
+      "name": "우진",
+      "name_en": "WOOJIN",
+      "real_name": {
+        "ko": "김우진",
+        "en": "Kim Woo-jin"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "stray-kids",
+          "from": "2018-03",
+          "to": "2019-10"
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "woochan",
+      "name": "우찬",
+      "name_en": "WOOCHAN",
+      "real_name": {
+        "ko": "조우찬",
+        "en": "Jo Woo-chan"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "allday-project",
+          "from": "2025-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "woonhak",
+      "name": "운학",
+      "name_en": "WOONHAK",
+      "real_name": {
+        "ko": "김운학",
+        "en": "Kim Woon-hak"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "boynextdoor",
+          "from": "2023-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "wonbin",
+      "name": "원빈",
+      "name_en": "WONBIN",
+      "real_name": {
+        "ko": "박원빈",
+        "en": "Park Won-bin"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "riize",
+          "from": "2023-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "wonwoo",
+      "name": "원우",
+      "name_en": "WONWOO",
+      "real_name": {
+        "ko": "전원우",
+        "en": "Jeon Won-woo"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "wonhee",
+      "name": "원희",
+      "name_en": "WONHEE",
+      "real_name": {
+        "ko": "이원희",
+        "en": "Lee Won-hee"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "illit",
+          "from": "2024-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "winter",
       "name": "윈터",
       "name_en": "WINTER",
@@ -3801,6 +5158,26 @@
         }
       ],
       "solo": "winter",
+      "verified": false
+    },
+    {
+      "id": "yuna-itzy",
+      "name": "유나",
+      "name_en": "YUNA",
+      "real_name": {
+        "ko": "신유나",
+        "en": "Shin Yu-na"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "itzy",
+          "from": "2019-02",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3844,6 +5221,117 @@
       "verified": false
     },
     {
+      "id": "yuha",
+      "name": "유하",
+      "name_en": "YUHA",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "hearts2hearts",
+          "from": "2025-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "yunah",
+      "name": "윤아",
+      "name_en": "YUNAH",
+      "real_name": {
+        "ko": "노윤아",
+        "en": "No Yun-a"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "illit",
+          "from": "2024-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "eunseok",
+      "name": "은석",
+      "name_en": "EUNSEOK",
+      "real_name": {
+        "ko": "송은석",
+        "en": "Song Eun-seok"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "riize",
+          "from": "2023-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "iroha",
+      "name": "이로하",
+      "name_en": "IROHA",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "illit",
+          "from": "2024-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "leeseo",
+      "name": "이서",
+      "name_en": "LEESEO",
+      "real_name": {
+        "ko": "이현서",
+        "en": "Lee Hyun-seo"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "ive",
+          "from": "2021-12",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "ian-h2h",
+      "name": "이안",
+      "name_en": "IAN",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "hearts2hearts",
+          "from": "2025-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "lee-chaeyeon",
       "name": "이채연",
       "name_en": "LEE CHAE YEON",
@@ -3864,6 +5352,23 @@
       "verified": false
     },
     {
+      "id": "leehan",
+      "name": "이한",
+      "name_en": "LEEHAN",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "boynextdoor",
+          "from": "2023-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "lee-hyori",
       "name": "이효리",
       "name_en": "LEE HYORI",
@@ -3881,6 +5386,76 @@
         }
       ],
       "solo": "lee-hyori",
+      "verified": false
+    },
+    {
+      "id": "jang-wonyoung",
+      "name": "장원영",
+      "name_en": "JANG WONYOUNG",
+      "real_name": {
+        "ko": "장원영",
+        "en": "Jang Won-young"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "izone",
+          "from": "2018-10",
+          "to": "2021-04"
+        },
+        {
+          "act": "ive",
+          "from": "2021-12",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "jaemin",
+      "name": "재민",
+      "name_en": "JAEMIN",
+      "real_name": {
+        "ko": "나재민",
+        "en": "Na Jae-min"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "nct",
+          "from": "2016-08",
+          "to": null
+        },
+        {
+          "act": "nct-dream",
+          "from": "2016-08",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "jaehyun-bnd",
+      "name": "재현",
+      "name_en": "JAEHYUN",
+      "real_name": {
+        "ko": "명재현",
+        "en": "Myung Jae-hyun"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "boynextdoor",
+          "from": "2023-05",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3921,6 +5496,66 @@
         }
       ],
       "solo": "jungkook",
+      "verified": false
+    },
+    {
+      "id": "jeongyeon",
+      "name": "정연",
+      "name_en": "JEONGYEON",
+      "real_name": {
+        "ko": "유정연",
+        "en": "Yoo Jeong-yeon"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "twice",
+          "from": "2015-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "jungwon",
+      "name": "정원",
+      "name_en": "JUNGWON",
+      "real_name": {
+        "ko": "양정원",
+        "en": "Yang Jung-won"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "enhypen",
+          "from": "2020-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "jeonghan",
+      "name": "정한",
+      "name_en": "JEONGHAN",
+      "real_name": {
+        "ko": "윤정한",
+        "en": "Yoon Jeong-han"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -3969,6 +5604,46 @@
       "verified": false
     },
     {
+      "id": "jay-enhypen",
+      "name": "제이",
+      "name_en": "JAY",
+      "real_name": {
+        "ko": "박종성",
+        "en": "Park Jong-seong"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "enhypen",
+          "from": "2020-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "jake",
+      "name": "제이크",
+      "name_en": "JAKE",
+      "real_name": {
+        "ko": "심재윤",
+        "en": "Sim Jae-yun"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "enhypen",
+          "from": "2020-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "j-hope",
       "name": "제이홉",
       "name_en": "j-hope",
@@ -3986,6 +5661,26 @@
         }
       ],
       "solo": "j-hope",
+      "verified": false
+    },
+    {
+      "id": "joshua",
+      "name": "조슈아",
+      "name_en": "JOSHUA",
+      "real_name": {
+        "ko": "홍지수",
+        "en": "Joshua Hong"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -4009,10 +5704,50 @@
       "verified": false
     },
     {
+      "id": "juun",
+      "name": "주은",
+      "name_en": "JUUN",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "hearts2hearts",
+          "from": "2025-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "jun-svt",
+      "name": "준",
+      "name_en": "JUN",
+      "real_name": {
+        "ko": "문준휘",
+        "en": "Wen Junhui"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "seventeen",
+          "from": "2015-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "julie",
       "name": "쥴리",
       "name_en": "JULIE",
-      "real_name": null,
+      "real_name": {
+        "ko": "한쥴리",
+        "en": "Julie Han"
+      },
       "former_names": [],
       "gender": "F",
       "memberships": [
@@ -4066,6 +5801,31 @@
       "verified": false
     },
     {
+      "id": "jisung",
+      "name": "지성",
+      "name_en": "JISUNG",
+      "real_name": {
+        "ko": "박지성",
+        "en": "Park Ji-sung"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "nct",
+          "from": "2016-08",
+          "to": null
+        },
+        {
+          "act": "nct-dream",
+          "from": "2016-08",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "jisoo",
       "name": "지수",
       "name_en": "JISOO",
@@ -4083,6 +5843,23 @@
         }
       ],
       "solo": "jisoo",
+      "verified": false
+    },
+    {
+      "id": "jiwoo-h2h",
+      "name": "지우",
+      "name_en": "JIWOO",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "hearts2hearts",
+          "from": "2025-02",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -4146,6 +5923,86 @@
       "verified": false
     },
     {
+      "id": "jihoon-tws",
+      "name": "지훈",
+      "name_en": "JIHOON",
+      "real_name": {
+        "ko": "한지훈",
+        "en": "Han Ji-hoon"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "tws",
+          "from": "2024-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "jin-bts",
+      "name": "진",
+      "name_en": "JIN",
+      "real_name": {
+        "ko": "김석진",
+        "en": "Kim Seok-jin"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "bts",
+          "from": "2013-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "tzuyu",
+      "name": "쯔위",
+      "name_en": "TZUYU",
+      "real_name": {
+        "ko": "저우쯔위",
+        "en": "Chou Tzu-yu"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "twice",
+          "from": "2015-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "changbin",
+      "name": "창빈",
+      "name_en": "CHANGBIN",
+      "real_name": {
+        "ko": "서창빈",
+        "en": "Seo Chang-bin"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "stray-kids",
+          "from": "2018-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "chaeryeong",
       "name": "채령",
       "name_en": "CHAERYEONG",
@@ -4163,6 +6020,51 @@
         }
       ],
       "solo": "chaeryeong",
+      "verified": false
+    },
+    {
+      "id": "chaeyoung",
+      "name": "채영",
+      "name_en": "CHAEYOUNG",
+      "real_name": {
+        "ko": "손채영",
+        "en": "Son Chae-young"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "twice",
+          "from": "2015-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "chenle",
+      "name": "천러",
+      "name_en": "CHENLE",
+      "real_name": {
+        "ko": "종천러",
+        "en": "Zhong Chenle"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "nct",
+          "from": "2016-08",
+          "to": null
+        },
+        {
+          "act": "nct-dream",
+          "from": "2016-08",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -4226,6 +6128,43 @@
       "verified": false
     },
     {
+      "id": "chiquita",
+      "name": "치키타",
+      "name_en": "CHIQUITA",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "babymonster",
+          "from": "2023-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "carmen",
+      "name": "카르멘",
+      "name_en": "CARMEN",
+      "real_name": {
+        "ko": null,
+        "en": "Nyoman Ayu Carmenita"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "hearts2hearts",
+          "from": "2025-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "karina",
       "name": "카리나",
       "name_en": "KARINA",
@@ -4276,6 +6215,26 @@
       "verified": false
     },
     {
+      "id": "kazuha",
+      "name": "카즈하",
+      "name_en": "KAZUHA",
+      "real_name": {
+        "ko": "나카무라 카즈하",
+        "en": "Nakamura Kazuha"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "le-sserafim",
+          "from": "2022-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "key",
       "name": "키",
       "name_en": "KEY",
@@ -4293,6 +6252,26 @@
         }
       ],
       "solo": "key",
+      "verified": false
+    },
+    {
+      "id": "tarzzan",
+      "name": "타잔",
+      "name_en": "TARZZAN",
+      "real_name": {
+        "ko": "이채원",
+        "en": "Lee Chae-won"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "allday-project",
+          "from": "2025-06",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -4318,6 +6297,26 @@
         }
       ],
       "solo": "taemin",
+      "verified": false
+    },
+    {
+      "id": "taesan",
+      "name": "태산",
+      "name_en": "TAESAN",
+      "real_name": {
+        "ko": "한태산",
+        "en": "Han Tae-san"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "boynextdoor",
+          "from": "2023-05",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -4396,6 +6395,26 @@
       "verified": false
     },
     {
+      "id": "taehyun",
+      "name": "태현",
+      "name_en": "TAEHYUN",
+      "real_name": {
+        "ko": "강태현",
+        "en": "Kang Tae-hyun"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "txt",
+          "from": "2019-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "ten",
       "name": "텐",
       "name_en": "TEN",
@@ -4418,6 +6437,148 @@
         }
       ],
       "solo": "ten",
+      "verified": false
+    },
+    {
+      "id": "pharita",
+      "name": "파리타",
+      "name_en": "PHARITA",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "babymonster",
+          "from": "2023-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "felix",
+      "name": "필릭스",
+      "name_en": "FELIX",
+      "real_name": {
+        "ko": "이용복",
+        "en": "Felix Lee"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "stray-kids",
+          "from": "2018-03",
+          "to": null
+        },
+        {
+          "act": "stray-kids-dancerach",
+          "from": "2018-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "haneul-kol",
+      "name": "하늘",
+      "name_en": "HANEUL",
+      "real_name": {
+        "ko": "원하늘",
+        "en": "Won Ha-neul"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "kiss-of-life",
+          "from": "2023-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "hanni",
+      "name": "하니",
+      "name_en": "HANNI",
+      "real_name": {
+        "ko": "팜하니",
+        "en": "Pham Ngoc Han"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "newjeans",
+          "from": "2022-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "han-skz",
+      "name": "한",
+      "name_en": "HAN",
+      "real_name": {
+        "ko": "한지성",
+        "en": "Han Ji-sung"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "stray-kids",
+          "from": "2018-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "hanjin",
+      "name": "한진",
+      "name_en": "HANJIN",
+      "real_name": {
+        "ko": "한진",
+        "en": "Han Zhen"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "tws",
+          "from": "2024-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "haerin",
+      "name": "해린",
+      "name_en": "HAERIN",
+      "real_name": {
+        "ko": "강해린",
+        "en": "Kang Hae-rin"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "newjeans",
+          "from": "2022-07",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -4476,6 +6637,26 @@
       "verified": false
     },
     {
+      "id": "huh-yunjin",
+      "name": "허윤진",
+      "name_en": "HUH YUNJIN",
+      "real_name": {
+        "ko": "허윤진",
+        "en": "Huh Yun-jin"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "le-sserafim",
+          "from": "2022-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "hyuna",
       "name": "현아",
       "name_en": "HyunA",
@@ -4506,6 +6687,51 @@
       "verified": false
     },
     {
+      "id": "hyunjin",
+      "name": "현진",
+      "name_en": "HYUNJIN",
+      "real_name": {
+        "ko": "황현진",
+        "en": "Hwang Hyun-jin"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "stray-kids",
+          "from": "2018-03",
+          "to": null
+        },
+        {
+          "act": "stray-kids-dancerach",
+          "from": "2018-03",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
+      "id": "hyein",
+      "name": "혜인",
+      "name_en": "HYEIN",
+      "real_name": {
+        "ko": "이혜인",
+        "en": "Lee Hye-in"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "newjeans",
+          "from": "2022-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false
+    },
+    {
       "id": "hoshi",
       "name": "호시",
       "name_en": "HOSHI",
@@ -4528,6 +6754,26 @@
         }
       ],
       "solo": "hoshi",
+      "verified": false
+    },
+    {
+      "id": "hong-eunchae",
+      "name": "홍은채",
+      "name_en": "HONG EUNCHAE",
+      "real_name": {
+        "ko": "홍은채",
+        "en": "Hong Eun-chae"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "le-sserafim",
+          "from": "2022-05",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     },
     {
@@ -4573,6 +6819,26 @@
         }
       ],
       "solo": "hyolyn",
+      "verified": false
+    },
+    {
+      "id": "hueningkai",
+      "name": "휴닝카이",
+      "name_en": "HUENINGKAI",
+      "real_name": {
+        "ko": "휴닝카이",
+        "en": "Kai Kamal Huening"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "txt",
+          "from": "2019-03",
+          "to": null
+        }
+      ],
+      "solo": null,
       "verified": false
     }
   ]
