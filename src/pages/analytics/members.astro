@@ -62,7 +62,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
     <p class="section-desc">
       현재 멤버(댄서) <span id="chem-n"></span>명이 같은 곡에 함께 참여한 횟수예요. 색이 짙을수록 함께한 곡이 많아요.
       같은 곡의 본편·쇼츠·버스킹은 한 곡으로 묶어요(커버 아티스트 태그와 업로드 시기로 추정). 칸을 누르면 두 멤버의 상세 정보가 아래에 나와요.
-      이 표는 필터 바의 기간·종류를 따르고, 멤버 범위와는 무관하게 항상 현재 멤버만 보여줘요.
+      이 표는 필터 바의 기간과 무관하게 항상 전체 기간으로 집계하고(종류는 필터 바를 따름), 멤버 범위와 무관하게 항상 현재 멤버만 보여줘요.
     </p>
     <div class="chem-legend" id="chem-legend"></div>
     <div class="chem-scroll" id="chem-scroll"><div class="chem-grid" id="chem-grid"></div></div>
@@ -152,8 +152,9 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
   let order: number[] = []; // 화면 순서 → 히트맵 위치
   let selected: [number, number] | null = null; // 히트맵 위치 쌍
 
+  // 케미는 쌓인 기록 전체를 보는 지표라 기간 필터와 무관하게 항상 전체 기간 (종류 필터만 적용)
   function computeChem(s: FilterState): Chem {
-    const list = videos.filter((v) => typeOk(v, s.type) && inRange(v, s.from, s.to));
+    const list = videos.filter((v) => typeOk(v, s.type));
     const pairSongs = new Map<number, Set<number>>();
     const vids = new Uint16Array(N * N);
     const memberSongs: Set<number>[] = Array.from({ length: N }, () => new Set());
@@ -336,11 +337,10 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
     const A = members[dancers[pa]], B = members[dancers[pb]];
     const ma = dancers[pa], mb = dancers[pb];
     const both = (v: Row) => v[MEMBERS].includes(ma) && v[MEMBERS].includes(mb);
-    const shared = chem.list.filter(both);
-    const allShared = videos.filter(both); // 기간과 무관한 통산 기록
+    const shared = chem.list.filter(both); // 전체 기간 (종류 필터만 적용)
     const songSet = (list: Row[]) => new Set(list.filter((v) => v[SONG] >= 0).map((v) => v[SONG])).size;
     const thisYear = today.slice(0, 4);
-    const last = allShared.reduce((m, v) => (v[DATE] > m ? v[DATE] : m), '');
+    const last = shared.reduce((m, v) => (v[DATE] > m ? v[DATE] : m), '');
     const recent60 = addDaysLocal(today, -59);
 
     // 함께 많이 커버한 아티스트 (곡 기준)
@@ -372,10 +372,10 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
         <a class="cd-member" href="${base}/members/${B.id}">${avatar(B, base, 56)}<b>${esc(B.name)}</b></a>
       </div>
       <div class="cd-stats">
-        <div class="ms"><span>선택 기간</span><b>${songSet(shared)}곡</b><small>영상 ${fmt(shared.length)}개</small></div>
-        <div class="ms"><span>통산</span><b>${songSet(allShared)}곡</b><small>영상 ${fmt(allShared.length)}개</small></div>
-        <div class="ms"><span>올해</span><b>${songSet(allShared.filter((v) => v[DATE].startsWith(thisYear)))}곡</b><small>${thisYear}년</small></div>
-        <div class="ms"><span>최근 60일</span><b>${songSet(allShared.filter((v) => v[DATE] >= recent60))}곡</b><small>${last ? `마지막 ${dot(last)}` : '함께한 기록 없음'}</small></div>
+        <div class="ms"><span>통산</span><b>${songSet(shared)}곡</b><small>영상 ${fmt(shared.length)}개</small></div>
+        <div class="ms"><span>올해</span><b>${songSet(shared.filter((v) => v[DATE].startsWith(thisYear)))}곡</b><small>${thisYear}년</small></div>
+        <div class="ms"><span>최근 60일</span><b>${songSet(shared.filter((v) => v[DATE] >= recent60))}곡</b><small>${dot(recent60)} 이후</small></div>
+        <div class="ms"><span>마지막 함께 출연</span><b>${last ? dot(last) : '-'}</b><small>${last ? '' : '함께한 기록 없음'}</small></div>
       </div>
       <div class="cd-cols">
         <div>
@@ -388,7 +388,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
         </div>
         <div>
           <h3 class="sub">함께 많이 커버한 아티스트</h3>
-          ${topArtists.length ? topArtists.map(([a, n]) => `<div class="cd-line"><span>${esc(artists[a])}</span><b>${n}곡</b></div>`).join('') : '<p class="empty-note">선택 기간에 함께한 곡이 없어요.</p>'}
+          ${topArtists.length ? topArtists.map(([a, n]) => `<div class="cd-line"><span>${esc(artists[a])}</span><b>${n}곡</b></div>`).join('') : '<p class="empty-note">함께한 곡이 없어요.</p>'}
         </div>
       </div>
       ${topVideos.length ? `<h3 class="sub">함께한 인기 영상</h3>
@@ -413,7 +413,7 @@ const dataJson = JSON.stringify(data).replace(/</g, '\\u003c');
   }
 
   function renderChem(s: FilterState) {
-    document.getElementById('chem-range')!.textContent = rangeLabel(s);
+    document.getElementById('chem-range')!.textContent = `전체 기간 (${dot(firstDate)} ~ ${dot(today)})`;
     chem = computeChem(s);
     order = computeOrder(chemSort.value);
     // 기본 선택: 가장 케미가 높은 두 멤버 (이전에 고른 쌍이 있으면 유지)
