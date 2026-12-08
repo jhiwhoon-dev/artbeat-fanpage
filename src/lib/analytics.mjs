@@ -1,13 +1,63 @@
 // Analytics 탭용 데이터 가공 (빌드 시 한 번 실행).
 // 브라우저에서 기간/정렬을 바꿔가며 다시 계산할 수 있도록, 필요한 값만 담은 작은 배열로 만들어 넘김.
 
-/** group_gender.json → Map(이름 → 'F' | 'M' | 'X') */
-export function buildGenderMap(groupGender) {
-  const map = new Map();
-  for (const n of groupGender.F ?? []) map.set(n, 'F');
-  for (const n of groupGender.M ?? []) map.set(n, 'M');
-  for (const n of groupGender.mixed ?? []) map.set(n, 'X');
-  return map;
+/**
+ * 아티스트 등록부(artists.json) 조회 도구.
+ *   영상의 covered_artists(act ID)가 있으면 그걸 쓰고, 없으면 covered_group 이름을 등록부 별칭으로 찾아봄.
+ */
+export function createArtistLookup(registry) {
+  const acts = new Map(registry.acts.map((a) => [a.id, a]));
+  const byAlias = new Map();
+  for (const a of registry.acts) {
+    for (const al of new Set([a.name, ...(a.aliases ?? [])])) {
+      const k = al.toLowerCase();
+      if (!byAlias.has(k)) byAlias.set(k, []);
+      if (!byAlias.get(k).includes(a.id)) byAlias.get(k).push(a.id);
+    }
+  }
+  // 이름 → act ID (등록부에서 한 개로 정해질 때만)
+  const idOfName = (name) => {
+    const ids = byAlias.get(String(name).toLowerCase());
+    return ids?.length === 1 ? ids[0] : null;
+  };
+  // 성별: act에 없으면 상위 act(유닛 → 그룹)에서 찾음. 'F' | 'M' | 'X' | null
+  const genderOf = (id) => {
+    for (let a = acts.get(id), guard = 0; a && guard < 5; a = acts.get(a.parent), guard++) {
+      if (a.gender) return a.gender;
+    }
+    return null;
+  };
+  const labelOf = (id) => acts.get(id)?.label ?? acts.get(id)?.name ?? id;
+  const typeOf = (id) => acts.get(id)?.type ?? null;
+  const parentOf = (id) => acts.get(id)?.parent ?? null;
+  return { acts, idOfName, genderOf, labelOf, parentOf, typeOf };
+}
+
+/** 이름 태그 조각(splitTag 결과) → act ID. 하위 → 상위 이름 순서로 찾음 */
+function idOfPiece(piece, lookup) {
+  for (const key of piece.lookup) {
+    const id = lookup.idOfName(key);
+    if (id) return id;
+  }
+  return null;
+}
+
+/**
+ * 영상의 커버 아티스트 목록: [{ key, label, gender, id }]
+ *   covered_artists가 있으면 ID 기준, 없으면(아직 ID를 정하지 못한 영상) 이름 태그 기준.
+ */
+export function videoArtists(v, lookup) {
+  if (Array.isArray(v.covered_artists)) {
+    return v.covered_artists.map((id) => ({ key: `id:${id}`, label: lookup.labelOf(id), gender: lookup.genderOf(id), type: lookup.typeOf(id), id }));
+  }
+  return (v.covered_group ?? []).flatMap((tag) =>
+    splitTag(tag).map((p) => {
+      const id = idOfPiece(p, lookup);
+      return id
+        ? { key: `id:${id}`, label: lookup.labelOf(id), gender: lookup.genderOf(id), type: lookup.typeOf(id), id }
+        : { key: `name:${p.label}`, label: p.label, gender: null, type: null, id: null };
+    }),
+  );
 }
 
 // 태그 하나를 실제 아티스트 단위로 쪼갬.
@@ -25,18 +75,17 @@ export function splitTag(tag) {
     });
 }
 
-function genderOfArtist(artist, map) {
-  for (const key of artist.lookup) if (map.has(key)) return map.get(key);
-  return null;
-}
-
-/** 영상 하나의 커버 성별: 'F' | 'M' | 'X'(혼성) | 'U'(미분류) | ''(커버 태그 없음) */
-export function videoGender(coveredGroups, map) {
-  if (!coveredGroups?.length) return '';
-  const set = new Set();
-  for (const tag of coveredGroups) {
-    for (const a of splitTag(tag)) set.add(genderOfArtist(a, map) ?? 'U');
-  }
+/**
+ * 영상 하나의 커버 성별: 'F' | 'M' | 'X'(혼성) | 'U'(미분류) | ''(커버 태그 없음)
+ * 프로그램 태그(예: 스트릿 월드 파이터)는 무대의 출처일 뿐이라, 다른 아티스트 태그가 있으면 성별 판단에서 뺌.
+ * 프로그램 태그만 있으면 그 프로그램의 성별(없으면 미분류).
+ */
+export function videoGender(v, lookup) {
+  const all = videoArtists(v, lookup);
+  if (!all.length) return '';
+  const nonProgram = all.filter((a) => a.type !== 'program');
+  const list = nonProgram.length ? nonProgram : all;
+  const set = new Set(list.map((a) => a.gender ?? 'U'));
   if (set.has('U')) return 'U';
   if (set.has('X') || (set.has('F') && set.has('M'))) return 'X';
   return set.has('F') ? 'F' : 'M';
@@ -46,10 +95,11 @@ const TYPE_CODE = { video: 'v', short: 's', live: 'l' };
 
 /**
  * @returns {{ artists: string[], artistGender: string[], members: object[], videos: any[][] }}
+ * registry: 아티스트 등록부(src/data/artists/artists.json). 아티스트 이름·성별은 여기서 가져옴
  * videos 행: [youtube_id, 제목, 업로드일, 종류(v/s/l), 조회수, 좋아요, 성별코드, 아티스트 index[], 멤버 index[], 곡 id(-1: 커버 아님)]
  */
-export function buildAnalyticsData(videos, members, groupGender, hasPhoto = () => false, songList = []) {
-  const map = buildGenderMap(groupGender);
+export function buildAnalyticsData(videos, members, registry, hasPhoto = () => false, songList = []) {
+  const lookup = createArtistLookup(registry);
   const artistIdx = new Map();
   const artists = [];
   const artistGender = [];
@@ -58,12 +108,12 @@ export function buildAnalyticsData(videos, members, groupGender, hasPhoto = () =
   const memberById = new Map(members.map((m) => [m.id, m]));
 
   const artistIndex = (a) => {
-    if (!artistIdx.has(a.label)) {
-      artistIdx.set(a.label, artists.length);
+    if (!artistIdx.has(a.key)) {
+      artistIdx.set(a.key, artists.length);
       artists.push(a.label);
-      artistGender.push(genderOfArtist(a, map) ?? 'U');
+      artistGender.push(a.gender ?? 'U');
     }
-    return artistIdx.get(a.label);
+    return artistIdx.get(a.key);
   };
   const memberIndex = (id) => {
     if (!memberIdx.has(id)) {
@@ -81,9 +131,9 @@ export function buildAnalyticsData(videos, members, groupGender, hasPhoto = () =
     return memberIdx.get(id);
   };
 
-  const songIds = assignSongIds(videos, songList);
+  const songIds = assignSongIds(videos, songList, lookup);
   const rows = videos.map((v, i) => {
-    const artistIds = [...new Set((v.covered_group ?? []).flatMap((t) => splitTag(t).map(artistIndex)))];
+    const artistIds = [...new Set(videoArtists(v, lookup).map(artistIndex))];
     const memberIds = [...new Set(v.tagged_members ?? [])].map(memberIndex);
     return [
       v.youtube_id,
@@ -92,7 +142,7 @@ export function buildAnalyticsData(videos, members, groupGender, hasPhoto = () =
       TYPE_CODE[v.content_type] ?? '',
       v.view_count ?? 0,
       v.like_count ?? 0,
-      videoGender(v.covered_group, map),
+      videoGender(v, lookup),
       artistIds,
       memberIds,
       songIds[i],
@@ -112,6 +162,13 @@ const addDaysStr = (d, n) => {
 };
 export const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
+// 곡의 아티스트(songs.json의 artist 이름)를 영상이 커버했는지. 유닛 영상은 상위 그룹 곡으로도 인정
+function coversSongArtist(v, song, lookup) {
+  const sid = lookup.idOfName(song.artist);
+  return videoArtists(v, lookup).some((a) =>
+    a.id ? sid !== null && (a.id === sid || lookup.parentOf(a.id) === sid) : a.label === song.artist);
+}
+
 // 곡명/별칭 → 제목에서 찾을 정규식 (원래 표기 + 띄어쓰기 없는 해시태그 표기, 앞뒤가 다른 글자와 붙어 있으면 불일치)
 function songMatcher(song) {
   const names = [song.title, ...(song.aliases ?? [])];
@@ -123,7 +180,8 @@ function songMatcher(song) {
  * @returns 곡별 [{artist, title, release, covers: [{id, date, type, views}], first, days}]
  *   days: 발매일 → 첫 커버까지 일수 (선공개 챌린지 등으로 음수일 수 있음), 커버 없으면 null
  */
-export function buildCoverSpeed(videos, songList) {
+export function buildCoverSpeed(videos, songList, registry) {
+  const lookup = createArtistLookup(registry);
   return songList
     .map((song) => {
       const re = songMatcher(song);
@@ -131,7 +189,7 @@ export function buildCoverSpeed(videos, songList) {
       const covers = videos
         .filter((v) =>
           v.published_date >= earliest &&
-          (v.covered_group ?? []).some((tag) => splitTag(tag).some((a) => a.lookup.includes(song.artist))) &&
+          coversSongArtist(v, song, lookup) &&
           re.test(v.title))
         .map((v) => ({ id: v.youtube_id, date: v.published_date, type: TYPE_CODE[v.content_type] ?? '', views: v.view_count ?? 0 }))
         .sort((a, b) => a.date.localeCompare(b.date) || b.views - a.views);
@@ -156,19 +214,20 @@ export function buildCoverSpeed(videos, songList) {
 // 커버 태그가 없는 영상(브이로그·예능 등)은 곡이 아니므로 -1.
 export const SONG_WINDOW_DAYS = 60;
 
-export function assignSongIds(videos, songList = []) {
+export function assignSongIds(videos, songList = [], lookup = null) {
   const ids = new Array(videos.length).fill(-1);
   const matchers = songList.map((song) => ({ song, re: songMatcher(song), earliest: addDaysStr(song.release_date, -14) }));
   const groups = new Map();
   videos.forEach((v, i) => {
-    if (!v.covered_group?.length) return;
+    const artistKeys = videoArtists(v, lookup).map((a) => a.key);
+    if (!artistKeys.length) return;
     const hit = matchers.find(
       ({ song, re, earliest }) =>
         v.published_date >= earliest &&
-        v.covered_group.some((tag) => splitTag(tag).some((a) => a.lookup.includes(song.artist))) &&
+        coversSongArtist(v, song, lookup) &&
         re.test(v.title),
     );
-    const key = hit ? `song:${hit.song.artist}|${hit.song.title}` : `tags:${[...v.covered_group].sort().join('|')}`;
+    const key = hit ? `song:${hit.song.artist}|${hit.song.title}` : `tags:${[...new Set(artistKeys)].sort().join('|')}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(i);
   });

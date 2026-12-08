@@ -5,7 +5,7 @@ import path from 'node:path';
 import AnalyticsShell from '../../components/AnalyticsShell.astro';
 import videos from '../../data/videos.json';
 import members from '../../data/members.json';
-import groupGender from '../../data/group_gender.json';
+import artistRegistry from '../../data/artists/artists.json';
 import songs from '../../data/songs.json';
 import { buildAnalyticsData, buildSongNames, mergeSongsByName } from '../../lib/analytics.mjs';
 import { kstDateString } from '../../lib/stats.mjs';
@@ -13,7 +13,7 @@ import { kstDateString } from '../../lib/stats.mjs';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const today = kstDateString();
 const hasPhoto = (f: string) => fs.existsSync(path.join(process.cwd(), 'public', 'photos', f));
-const built = buildAnalyticsData(videos, members, groupGender, hasPhoto, songs.songs);
+const built = buildAnalyticsData(videos, members, artistRegistry, hasPhoto, songs.songs);
 const firstDate = built.videos.reduce((m, v) => (v[2] && v[2] < m ? v[2] : m), today);
 
 // 케미 히트맵 대상: 현재 멤버(활동·군복무) 중 댄서. 태그된 영상이 아직 없는 멤버도 빠지지 않게 목록에 추가.
