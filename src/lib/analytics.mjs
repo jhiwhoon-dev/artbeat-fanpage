@@ -28,8 +28,9 @@ export function createArtistLookup(registry) {
     return null;
   };
   const labelOf = (id) => acts.get(id)?.label ?? acts.get(id)?.name ?? id;
+  const typeOf = (id) => acts.get(id)?.type ?? null;
   const parentOf = (id) => acts.get(id)?.parent ?? null;
-  return { acts, idOfName, genderOf, labelOf, parentOf };
+  return { acts, idOfName, genderOf, labelOf, parentOf, typeOf };
 }
 
 /** 이름 태그 조각(splitTag 결과) → act ID. 하위 → 상위 이름 순서로 찾음 */
@@ -47,14 +48,14 @@ function idOfPiece(piece, lookup) {
  */
 export function videoArtists(v, lookup) {
   if (Array.isArray(v.covered_artists)) {
-    return v.covered_artists.map((id) => ({ key: `id:${id}`, label: lookup.labelOf(id), gender: lookup.genderOf(id), id }));
+    return v.covered_artists.map((id) => ({ key: `id:${id}`, label: lookup.labelOf(id), gender: lookup.genderOf(id), type: lookup.typeOf(id), id }));
   }
   return (v.covered_group ?? []).flatMap((tag) =>
     splitTag(tag).map((p) => {
       const id = idOfPiece(p, lookup);
       return id
-        ? { key: `id:${id}`, label: lookup.labelOf(id), gender: lookup.genderOf(id), id }
-        : { key: `name:${p.label}`, label: p.label, gender: null, id: null };
+        ? { key: `id:${id}`, label: lookup.labelOf(id), gender: lookup.genderOf(id), type: lookup.typeOf(id), id }
+        : { key: `name:${p.label}`, label: p.label, gender: null, type: null, id: null };
     }),
   );
 }
@@ -74,10 +75,16 @@ export function splitTag(tag) {
     });
 }
 
-/** 영상 하나의 커버 성별: 'F' | 'M' | 'X'(혼성) | 'U'(미분류) | ''(커버 태그 없음) */
+/**
+ * 영상 하나의 커버 성별: 'F' | 'M' | 'X'(혼성) | 'U'(미분류) | ''(커버 태그 없음)
+ * 프로그램 태그(예: 스트릿 월드 파이터)는 무대의 출처일 뿐이라, 다른 아티스트 태그가 있으면 성별 판단에서 뺌.
+ * 프로그램 태그만 있으면 그 프로그램의 성별(없으면 미분류).
+ */
 export function videoGender(v, lookup) {
-  const list = videoArtists(v, lookup);
-  if (!list.length) return '';
+  const all = videoArtists(v, lookup);
+  if (!all.length) return '';
+  const nonProgram = all.filter((a) => a.type !== 'program');
+  const list = nonProgram.length ? nonProgram : all;
   const set = new Set(list.map((a) => a.gender ?? 'U'));
   if (set.has('U')) return 'U';
   if (set.has('X') || (set.has('F') && set.has('M'))) return 'X';
