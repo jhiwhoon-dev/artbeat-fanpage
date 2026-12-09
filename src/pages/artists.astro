@@ -1,0 +1,158 @@
+---
+// Artists 목록: ARTBEAT가 커버한 아티스트(그룹·유닛·솔로 등)와 사람. 검색·정렬은 브라우저에서 처리
+import Layout from '../layouts/Layout.astro';
+import { createArtistData } from '../lib/artistPages.mjs';
+import videos from '../data/videos.json';
+import registry from '../data/artists/artists.json';
+import members from '../data/members.json';
+
+const data = createArtistData(videos, registry, members).indexData();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const safeJson = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
+const typeCounts: Record<string, number> = {};
+for (const a of data.acts) typeCounts[a.typeLabel] = (typeCounts[a.typeLabel] ?? 0) + 1;
+const typeOrder = ['그룹', '유닛', '솔로', '프로젝트', '댄서·크루', '프로그램'].filter((t) => typeCounts[t]);
+---
+<Layout title="Artists">
+  <div class="wrap">
+    <p class="eyebrow">ARTBEAT</p>
+    <h1>Artist<span>s</span></h1>
+    <p class="lead">ARTBEAT가 커버한 아티스트 {data.acts.length.toLocaleString('ko-KR')}팀 · {data.persons.length.toLocaleString('ko-KR')}명</p>
+
+    <div class="controls">
+      <div class="mode-tabs">
+        <button class="filter-btn tab active" data-tab="acts">아티스트</button>
+        <button class="filter-btn tab" data-tab="people">사람</button>
+      </div>
+      <div class="controls-right">
+        <input type="text" class="search" id="q" placeholder="이름 검색 (예: IVE, 안유진)" />
+        <select id="sort" class="sort">
+          <option value="count">커버 많은 순</option>
+          <option value="views">조회수 순</option>
+          <option value="name">이름 순</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="types" id="types">
+      <button class="filter-btn small active" data-type="">전체</button>
+      {typeOrder.map((t) => <button class="filter-btn small" data-type={t}>{t} <em>{typeCounts[t]}</em></button>)}
+    </div>
+
+    <p class="count-label" id="count"></p>
+    <div class="list" id="list"></div>
+    <button class="more" id="more" hidden>더 보기</button>
+  </div>
+
+  <script type="application/json" id="artists-data" set:html={safeJson(data)} />
+  <script type="application/json" id="base-data" set:html={safeJson(base)} />
+</Layout>
+
+<script>
+  interface Act { id: string; label: string; aliases: string[]; type: string; typeLabel: string; gender: string; count: number; views: number; parent: string | null }
+  interface Person { id: string; name: string; nameEn: string | null; realName: string | null; aliases: string[]; group: string | null; count: number }
+  const DATA: { acts: Act[]; persons: Person[] } = JSON.parse(document.getElementById('artists-data')!.textContent!);
+  const BASE: string = JSON.parse(document.getElementById('base-data')!.textContent!);
+  const PAGE = 60;
+
+  const params = new URLSearchParams(location.search);
+  let tab: 'acts' | 'people' = params.get('tab') === 'people' ? 'people' : 'acts';
+  let q = (params.get('q') ?? '').normalize('NFC').toLowerCase();
+  let sort = ['views', 'name'].includes(params.get('sort') ?? '') ? params.get('sort')! : 'count';
+  let type = params.get('type') ?? '';
+  let shown = PAGE;
+
+  const listEl = document.getElementById('list')!;
+  const countEl = document.getElementById('count')!;
+  const moreBtn = document.getElementById('more') as HTMLButtonElement;
+  const qInput = document.getElementById('q') as HTMLInputElement;
+  const sortSel = document.getElementById('sort') as HTMLSelectElement;
+  const typesEl = document.getElementById('types')!;
+  qInput.value = params.get('q') ?? '';
+  sortSel.value = sort;
+  // 사람 탭은 조회수 합계가 없어서 정렬에서 뺌
+  const viewsOpt = sortSel.querySelector('option[value="views"]') as HTMLOptionElement;
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] ?? c));
+  const norm = (s: string | null | undefined) => (s ?? '').normalize('NFC').toLowerCase();
+  const short = (n: number) => (n >= 1e8 ? `${(n / 1e8).toFixed(1)}억` : n >= 1e4 ? `${Math.round(n / 1e4).toLocaleString('ko-KR')}만` : n.toLocaleString('ko-KR'));
+  const byName = (a: string, b: string) => a.localeCompare(b, 'ko');
+
+  function saveUrl() {
+    const u = new URL(location.href);
+    const p = u.searchParams;
+    tab === 'people' ? p.set('tab', 'people') : p.delete('tab');
+    q ? p.set('q', qInput.value.trim()) : p.delete('q');
+    sort !== 'count' ? p.set('sort', sort) : p.delete('sort');
+    type && tab === 'acts' ? p.set('type', type) : p.delete('type');
+    history.replaceState(null, '', u);
+  }
+
+  function render() {
+    document.querySelectorAll<HTMLButtonElement>('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+    typesEl.style.display = tab === 'acts' ? '' : 'none';
+    typesEl.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.classList.toggle('active', (b.dataset.type ?? '') === type));
+    viewsOpt.hidden = tab === 'people';
+    if (tab === 'people' && sort === 'views') { sort = 'count'; sortSel.value = 'count'; }
+
+    let html = '';
+    let total = 0;
+    if (tab === 'acts') {
+      let items = DATA.acts.filter((a) => (!type || a.typeLabel === type) && (!q || [a.label, ...a.aliases].some((x) => norm(x).includes(q))));
+      items = [...items].sort((a, b) => (sort === 'name' ? byName(a.label, b.label) : sort === 'views' ? b.views - a.views : b.count - a.count));
+      total = items.length;
+      html = items.slice(0, shown).map((a) => `
+        <a class="row" href="${BASE}/artists/${a.id}">
+          <span class="row-main"><span class="row-name">${esc(a.label)}</span><span class="row-sub">${esc([a.typeLabel, a.gender, a.parent].filter(Boolean).join(' · '))}</span></span>
+          <span class="row-num"><b>${a.count.toLocaleString('ko-KR')}</b> 커버</span>
+          <span class="row-num muted">${short(a.views)}회</span>
+        </a>`).join('');
+    } else {
+      let items = DATA.persons.filter((p) => !q || [p.name, p.nameEn, p.realName, ...p.aliases].some((x) => norm(x).includes(q)));
+      items = [...items].sort((a, b) => (sort === 'name' ? byName(a.name, b.name) : b.count - a.count));
+      total = items.length;
+      html = items.slice(0, shown).map((p) => `
+        <a class="row" href="${BASE}/people/${p.id}">
+          <span class="row-main"><span class="row-name">${esc(p.name)}</span><span class="row-sub">${esc([p.group, p.nameEn && p.nameEn !== p.name ? p.nameEn : null].filter(Boolean).join(' · '))}</span></span>
+          <span class="row-num"><b>${p.count.toLocaleString('ko-KR')}</b> 커버</span>
+        </a>`).join('');
+    }
+    listEl.innerHTML = html || '<p class="empty">검색 결과가 없어요.</p>';
+    countEl.textContent = `${total.toLocaleString('ko-KR')}${tab === 'acts' ? '팀' : '명'}`;
+    moreBtn.hidden = shown >= total;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.tab').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab as typeof tab; shown = PAGE; render(); saveUrl(); }));
+  typesEl.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => { type = b.dataset.type ?? ''; shown = PAGE; render(); saveUrl(); }));
+  qInput.addEventListener('input', () => { q = norm(qInput.value.trim()); shown = PAGE; render(); saveUrl(); });
+  sortSel.addEventListener('change', () => { sort = sortSel.value; render(); saveUrl(); });
+  moreBtn.addEventListener('click', () => { shown += PAGE; render(); });
+  render();
+</script>
+
+<style>
+  .lead { color: var(--muted); font-size: 14px; margin: -32px 0 28px; }
+  .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .mode-tabs, .controls-right, .types { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .types { margin-bottom: 16px; }
+  .filter-btn { font-family: var(--font-body); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .filter-btn.small { font-size: 12px; padding: 6px 12px; }
+  .filter-btn em { font-style: normal; font-weight: 500; opacity: 0.7; margin-left: 2px; }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #0e0e10; }
+  .search, .sort { font-family: var(--font-body); font-size: 13px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .search { width: 220px; }
+  .sort { font-weight: 700; cursor: pointer; }
+  .count-label { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); column-gap: 24px; }
+  :global(.row) { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  :global(.row:hover .row-name) { text-decoration: underline; }
+  :global(.row-main) { display: grid; min-width: 0; }
+  :global(.row-name) { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :global(.row-sub) { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :global(.row-num) { font-size: 12px; color: var(--muted); white-space: nowrap; text-align: right; }
+  :global(.row-num b) { font-size: 15px; color: var(--ink); }
+  :global(.row-num.muted) { min-width: 56px; }
+  :global(.list .empty) { color: var(--muted); font-size: 13px; }
+  .more { display: block; margin: 24px auto 0; font-family: var(--font-body); font-size: 13px; font-weight: 700; padding: 10px 24px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+  @media (max-width: 480px) { .list { grid-template-columns: 1fr; } .search { width: 100%; } }
+</style>

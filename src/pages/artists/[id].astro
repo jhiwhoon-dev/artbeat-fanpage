@@ -1,0 +1,219 @@
+---
+// 아티스트(그룹·유닛·솔로·프로젝트 등) 페이지: ARTBEAT 커버 통계 / 멤버 변천사 / ARTBEAT 멤버별 참여
+import Layout from '../../layouts/Layout.astro';
+import ArtistStats from '../../components/ArtistStats.astro';
+import MemberAvatar from '../../components/MemberAvatar.astro';
+
+export async function getStaticPaths() {
+  const { createArtistData } = await import('../../lib/artistPages.mjs');
+  const videos = (await import('../../data/videos.json')).default;
+  const registry = (await import('../../data/artists/artists.json')).default;
+  const members = (await import('../../data/members.json')).default;
+  const data = createArtistData(videos, registry, members);
+  return data.actPageIds.map((id) => ({ params: { id }, props: { page: data.actPage(id) } }));
+}
+
+const { page } = Astro.props as { page: any };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const enc = (s: string) => encodeURIComponent(s);
+const gpath = page.filterPath.map(enc).join('|');
+const links = [
+  { href: `${base}/videos?gpath=${gpath}`, label: 'Video에서 모두 보기' },
+  { href: `${base}/shorts?gpath=${gpath}`, label: 'Shorts에서 모두 보기' },
+];
+
+// ── 멤버 변천사: 가로 타임라인 (월 단위) ──
+const toM = (ym: string) => { const [y, m] = ym.split('-').map(Number); return y * 12 + ((m || 1) - 1); };
+const lu = page.lineup;
+const hasTimeline = lu.rows.length > 0 && lu.start;
+const startM = hasTimeline ? toM(lu.start) : 0;
+const endM = hasTimeline ? toM(lu.end) + 1 : 1;
+const span = Math.max(1, endM - startM);
+const pct = (m: number) => ((Math.min(Math.max(m, startM), endM) - startM) / span) * 100;
+const startYear = Math.floor(startM / 12);
+const endYear = Math.floor((endM - 1) / 12);
+const tickStep = Math.max(1, Math.ceil((endYear - startYear + 1) / 10));
+const ticks: number[] = [];
+for (let y = startYear + (startM % 12 ? 1 : 0); y <= endYear; y += tickStep) ticks.push(y);
+const fmtYM = (s: string | null) => (s ? s.replace('-', '.') : '?');
+const rows = lu.rows.map((r: any) => {
+  const from = r.from ? toM(r.from) : startM;
+  const to = r.to ? toM(r.to) + 1 : endM;
+  return { ...r, left: pct(from), width: Math.max(0.8, pct(to) - pct(from)), unknownFrom: !r.from, active: !r.to };
+});
+const currentCount = lu.rows.filter((r: any) => !r.to).length;
+---
+<Layout title={page.label}>
+  <div class="wrap">
+    <a class="back-link" href={`${base}/artists`}>← Artists</a>
+    <p class="eyebrow">{[page.typeLabel, page.gender].filter(Boolean).join(' · ')}</p>
+    <h1>{page.label}</h1>
+
+    <div class="info">
+      {page.aliases.length > 0 && <p><span class="k">다른 이름</span>{page.aliases.join(', ')}</p>}
+      {page.parent && (
+        <p><span class="k">소속</span>{page.parent.hasPage ? <a href={`${base}/artists/${page.parent.id}`}>{page.parent.label}</a> : page.parent.label}</p>
+      )}
+      {page.person && (
+        <p><span class="k">아티스트</span>{page.person.hasPage ? <a href={`${base}/people/${page.person.id}`}>{page.person.name}</a> : page.person.name}</p>
+      )}
+      {page.note && <p class="note">{page.note}</p>}
+    </div>
+
+    {page.children.length > 0 && (
+      <div class="chips">
+        <span class="k">하위 유닛</span>
+        {page.children.map((c: any) => (
+          c.hasPage
+            ? <a class="chip" href={`${base}/artists/${c.id}`}>{c.label} <em>{c.count}</em></a>
+            : <span class="chip dim">{c.label}</span>
+        ))}
+      </div>
+    )}
+
+    <section class="block">
+      <h2>ARTBEAT 커버 통계</h2>
+      {page.children.length > 0 && page.ownCount !== page.stats.count && (
+        <p class="hint">하위 유닛 커버까지 포함한 숫자예요. ({page.label} 단독 {page.ownCount.toLocaleString('ko-KR')}개)</p>
+      )}
+      <ArtistStats stats={page.stats} links={links} />
+    </section>
+
+    {rows.length > 0 && (
+      <section class="block">
+        <h2>멤버 변천사 <span class="h2-sub">현재 {currentCount}명 · 전체 {rows.length}명</span></h2>
+        {hasTimeline ? (
+          <div class="timeline">
+            <div class="tl-axis">
+              {ticks.map((y) => <span class="tl-tick" style={`left:${pct(y * 12)}%`}>{y}</span>)}
+            </div>
+            {rows.map((r: any) => (
+              <div class="tl-row">
+                <div class="tl-name">
+                  {r.hasPage ? <a href={`${base}/people/${r.id}`}>{r.name}</a> : <span>{r.name}</span>}
+                </div>
+                <div class="tl-track">
+                  {ticks.map((y) => <span class="tl-grid" style={`left:${pct(y * 12)}%`}></span>)}
+                  <span
+                    class={`tl-bar${r.active ? ' active' : ''}${r.unknownFrom ? ' unknown' : ''}`}
+                    style={`left:${r.left}%;width:${r.width}%`}
+                    title={`${r.name}: ${fmtYM(r.from)} ~ ${r.to ? fmtYM(r.to) : '현재'}`}
+                  ></span>
+                </div>
+                <div class="tl-period">{fmtYM(r.from)} ~ {r.to ? fmtYM(r.to) : '현재'}</div>
+              </div>
+            ))}
+            {rows.some((r: any) => r.unknownFrom) && <p class="hint">점선 막대는 합류 시기가 등록부에 아직 없는 멤버예요.</p>}
+          </div>
+        ) : (
+          <div class="chips">
+            {rows.map((r: any) => (r.hasPage ? <a class="chip" href={`${base}/people/${r.id}`}>{r.name}</a> : <span class="chip dim">{r.name}</span>))}
+          </div>
+        )}
+      </section>
+    )}
+
+    {page.ranking.length > 0 && (
+      <section class="block">
+        <h2>ARTBEAT 멤버별 참여</h2>
+        <p class="hint">{page.label} 커버에 참여한 횟수</p>
+        <div class="rank-grid">
+          {page.ranking.map((m: any, i: number) => (
+            <a class="rank-card" href={`${base}/members/${m.id}`}>
+              <span class="rank-no">{i + 1}</span>
+              <MemberAvatar member={m} size={44} />
+              <span class="rank-name">{m.name}</span>
+              <span class="rank-count">{m.count}회</span>
+            </a>
+          ))}
+        </div>
+
+        {page.parts.length > 0 && (
+          <>
+            <p class="sub-title">원곡 멤버 파트를 맡은 ARTBEAT 멤버</p>
+            <div class="parts">
+              {page.parts.map((p: any) => (
+                <div class="part-row">
+                  <div class="part-orig">
+                    {p.person.hasPage ? <a href={`${base}/people/${p.person.id}`}>{p.person.name}</a> : p.person.name}
+                    <span class="part-total">{p.total}회</span>
+                  </div>
+                  <div class="part-takers">
+                    {p.takers.map((m: any) => (
+                      <a class="taker" href={`${base}/members/${m.id}`}>
+                        <MemberAvatar member={m} size={24} />
+                        <span>{m.name}</span><em>{m.count}</em>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+    )}
+  </div>
+</Layout>
+
+<style>
+  .back-link { font-size: 13px; color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 20px; }
+  .back-link:hover { color: var(--ink); }
+  h1 { margin-bottom: 20px; overflow-wrap: anywhere; }
+  .info { font-size: 14px; margin-bottom: 16px; }
+  .info p { margin: 4px 0; }
+  .info a { color: var(--ink); }
+  .k { color: var(--muted); font-size: 12px; margin-right: 10px; }
+  .note { color: var(--muted); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+  .chip { font-size: 13px; font-weight: 700; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); }
+  .chip:hover { border-color: var(--ink); }
+  .chip em { font-style: normal; color: var(--muted); font-weight: 500; margin-left: 4px; }
+  .chip.dim { color: var(--muted); font-weight: 500; }
+
+  .block { margin: 32px 0 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .block h2 { font-size: 18px; margin: 0 0 16px; }
+  .h2-sub { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 8px; }
+  .hint { font-size: 12px; color: var(--muted); margin: -8px 0 14px; }
+  .sub-title { font-size: 13px; font-weight: 700; margin: 28px 0 12px; }
+
+  .timeline { display: grid; gap: 6px; }
+  .tl-axis { position: relative; height: 18px; margin-left: 120px; margin-right: 130px; }
+  .tl-tick { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--muted); }
+  .tl-row { display: grid; grid-template-columns: 120px 1fr 130px; align-items: center; }
+  .tl-name { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 10px; }
+  .tl-name a { color: var(--ink); text-decoration: none; }
+  .tl-name a:hover { text-decoration: underline; }
+  .tl-track { position: relative; height: 14px; }
+  .tl-grid { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--line); }
+  .tl-bar { position: absolute; top: 2px; height: 10px; border-radius: 5px; background: var(--muted); }
+  .tl-bar.active { background: #22d3ee; }
+  .tl-bar.unknown { background: transparent; border: 1px dashed currentColor; color: var(--muted); }
+  .tl-bar.active.unknown { color: #22d3ee; }
+  .tl-period { font-size: 11px; color: var(--muted); padding-left: 10px; white-space: nowrap; }
+
+  .rank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .rank-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; }
+  .rank-card:hover { border-color: var(--ink); }
+  .rank-no { font-family: var(--font-display); font-size: 14px; color: var(--muted); width: 18px; text-align: right; }
+  .rank-name { font-size: 14px; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rank-count { font-size: 12px; color: var(--muted); }
+
+  .parts { display: grid; gap: 8px; }
+  .part-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .part-orig { font-size: 14px; font-weight: 700; }
+  .part-orig a { color: var(--ink); text-decoration: none; }
+  .part-orig a:hover { text-decoration: underline; }
+  .part-total { font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .part-takers { display: flex; flex-wrap: wrap; gap: 8px; }
+  .taker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 10px 3px 3px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); }
+  .taker:hover { border-color: var(--ink); }
+  .taker em { font-style: normal; color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .tl-axis { margin-left: 84px; margin-right: 0; }
+    .tl-row { grid-template-columns: 84px 1fr; }
+    .tl-period { display: none; }
+    .part-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
