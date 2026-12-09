@@ -4,6 +4,8 @@ import MemberAvatar from '../../components/MemberAvatar.astro';
 import PlatformIcon from '../../components/PlatformIcon.astro';
 import members from '../../data/members.json';
 import allVideos from '../../data/videos.json';
+import { createArtistLookup, artistTagPaths, roleTagPath } from '../../lib/analytics.mjs';
+import artistRegistry from '../../data/artists/artists.json';
 import contentSeriesDict from '../../data/content_series.json';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -90,13 +92,14 @@ const allStatsVideos = allVideos.filter((v) => getType(v) === 'video');
 // 영상 하나당 covered_group 태그 하나씩 풀어서 나열 (누가 했는지는 안 따지고, 그룹+영상+날짜만).
 // song_group은 안 쓰고, 영상 자체(youtube_id)를 그대로 단위로 씀 — video 카테고리만 대상이라 role_mapping이
 // 전부 채워져 있으므로, 곡 단위로 묶을 필요 없이 "영상 하나 = 1회"로 세면 됨.
+const artistLookup = createArtistLookup(artistRegistry); // 그룹 이름·상위 관계는 아티스트 등록부 기준
 const allGroupEvents = allStatsVideos.flatMap((v) => {
-  return (v.covered_group ?? []).map((g) => ({ group: g, videoId: v.youtube_id, date: v.published_date }));
+  return artistTagPaths(v, artistLookup).map((g) => ({ group: g, videoId: v.youtube_id, date: v.published_date }));
 });
 
 // "이 그룹을 실제로 몇 명이 나눠 맡았는지"(평균 담당 비율 계산용) — role_mapping 기준으로 그룹+멤버+영상을 나열
 const allGroupRoleEvents = allStatsVideos.flatMap((v) => {
-  return (v.role_mapping ?? []).map((rm) => ({ group: rm.covered_group, memberId: rm.member_id, videoId: v.youtube_id, date: v.published_date }));
+  return (v.role_mapping ?? []).map((rm) => ({ group: roleTagPath(v, rm, artistLookup), memberId: rm.member_id, videoId: v.youtube_id, date: v.published_date }));
 });
 
 // 출연 영상 필터 엔진(videos.astro와 동일)에 넘길 데이터
@@ -106,7 +109,7 @@ const taggedVideosData = taggedVideos.map((v) => ({
   id: v.youtube_id,
   title: v.title,
   thumbnailUrl: v.thumbnail_url ?? null,
-  groups: v.covered_group ?? [],
+  groups: artistTagPaths(v, artistLookup), // 등록부 ID 기준 "상위::하위" 경로
   series: v.content_series ?? [],
   members: (v.tagged_members ?? []).filter((id) => id !== member.id), // 본인 태그는 빼고 "같이 출연한 멤버(메인)"만
   specialDancers: (v.special_dancers ?? []).filter((id) => id !== member.id), // 본인 태그는 빼고 "같이 백업 댄서였던 멤버"만
@@ -116,7 +119,7 @@ const taggedVideosData = taggedVideos.map((v) => ({
   support: v.support ?? [], // 지원
   choreography: v.choreography ?? [], // 안무가
   contentType: getType(v), // 'video' | 'short' | 'live' — 타입별 숨기기 필터용
-  myRoles: (v.role_mapping ?? []).filter((rm) => rm.member_id === member.id).map((rm) => ({ group: rm.covered_group, member: rm.covered_member })), // 본인이 이 영상에서 맡은 역할 전부(그룹별로)
+  myRoles: (v.role_mapping ?? []).filter((rm) => rm.member_id === member.id).map((rm) => ({ group: roleTagPath(v, rm, artistLookup), member: rm.covered_member })), // 본인이 이 영상에서 맡은 역할 전부(그룹별로)
   date: v.published_date,
   views: v.view_count ?? 0,
 }));

@@ -3,6 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import MemberCard from '../../components/MemberCard.astro';
 import VideoTrend from '../../components/VideoTrend.astro';
 import allVideos from '../../data/videos.json';
+import { createArtistLookup, artistTagPaths, roleTagPath } from '../../lib/analytics.mjs';
+import artistRegistry from '../../data/artists/artists.json';
 import { getViewHistory } from '../../lib/viewHistory.mjs';
 import members from '../../data/members.json';
 
@@ -27,6 +29,7 @@ interface VideoEntry {
   youtube_id: string;
   title: string;
   covered_group?: string[];
+  covered_artists?: string[];
   content_series?: string[];
   tagged_members?: string[];
   special_dancers?: string[];
@@ -57,11 +60,13 @@ const TYPE_LABEL: Record<string, string> = { video: '영상', short: '쇼츠', l
 const TYPE_PAGE: Record<string, string> = { video: 'videos', short: 'shorts', live: 'live' };
 
 const memberMap = Object.fromEntries(members.map((m: any) => [m.id, m]));
+const artistLookup = createArtistLookup(artistRegistry); // 그룹 이름·상위 관계는 아티스트 등록부 기준
+const groupPaths = artistTagPaths(video, artistLookup);
 
 // 참여 멤버가 누구를 맡았는지(role_mapping) — 멤버 사진+이름과 함께 보여줌.
 // role_mapping에 없지만 tagged_members에는 있는 사람(역할 특정 안 된 메인 댄서)과, special_dancers(백업)는 따로 묶음.
 const roleEntries = (video.role_mapping ?? [])
-  .map((rm) => ({ member: memberMap[rm.member_id], covered: rm.covered_member, group: rm.covered_group }))
+  .map((rm) => ({ member: memberMap[rm.member_id], covered: rm.covered_member, group: roleTagPath(video, rm, artistLookup) }))
   .filter((e) => e.member);
 const roledIds = new Set((video.role_mapping ?? []).map((rm) => rm.member_id));
 const plainMainMembers = (video.tagged_members ?? [])
@@ -71,11 +76,14 @@ const specialMembers = (video.special_dancers ?? [])
   .filter((id) => memberMap[id])
   .map((id) => memberMap[id]);
 
-// 추천 영상: 같은 그룹을 공유하면 2점, 같은 멤버가 나오면 1점 — 점수 합이 높은 순, 같으면 최신순.
+// 추천 영상: 같은 아티스트를 공유하면 2점, 같은 멤버가 나오면 1점 — 점수 합이 높은 순, 같으면 최신순.
+// 아티스트는 등록부 ID(covered_artists)로 비교하고, ID가 없는 영상은 이름 태그로 비교함.
+const artistKeys = (v: VideoEntry) => (Array.isArray(v.covered_artists) ? v.covered_artists.map((id) => `id:${id}`) : (v.covered_group ?? []).map((g) => `name:${g}`));
+const myArtistKeys = new Set(artistKeys(video));
 const related = (allVideos as VideoEntry[])
   .filter((v) => v.youtube_id !== video.youtube_id)
   .map((v) => {
-    const groupScore = (v.covered_group ?? []).some((g) => (video.covered_group ?? []).includes(g)) ? 2 : 0;
+    const groupScore = artistKeys(v).some((k) => myArtistKeys.has(k)) ? 2 : 0;
     const memberScore = (v.tagged_members ?? []).some((m) => (video.tagged_members ?? []).includes(m)) ? 1 : 0;
     return { v, score: groupScore + memberScore };
   })
@@ -136,7 +144,7 @@ function displayTagPath(tag: string) {
     </p>
 
     <div class="tags">
-      {(video.covered_group ?? []).map((g) => <span class="tag tag-group">{displayTagPath(g)}</span>)}
+      {groupPaths.map((g) => <span class="tag tag-group">{displayTagPath(g)}</span>)}
       {(video.content_series ?? []).map((s) => <span class="tag tag-series">{displayTagPath(s)}</span>)}
       {(video.choreography ?? [])
         .filter((id) => memberMap[id])

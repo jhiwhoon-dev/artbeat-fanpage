@@ -143,3 +143,15 @@ node scripts/artists/migrate-ids.mjs --apply --accept-short   # videos.json 에 
 - 등록부에 없는 이름·동명이인이면 그 영상의 ID 칸은 비워 두고, 실행 로그에 영상 ID를 남깁니다.
 - 변환 규칙은 `scripts/artists/resolve.mjs` 한 곳에 있고, `migrate-ids.mjs`도 같은 규칙을 씁니다.
 - 새 영상의 아티스트 태그 자동 추천은 `scripts/lib/tag-matcher.mjs` 규칙을 씁니다. 영문은 단어 경계로 찾고, 한글은 앞뒤에 다른 한글이 붙으면 제외합니다(조사만 붙은 경우는 인정, 한 글자 이름은 조사도 불가).
+
+## 피처링 (`videos.json`의 `featuring`)
+
+피처링한 가수는 `covered_group`에 태그로 넣어서 그 가수의 개인 곡으로도 세고, 같은 이름을 `featuring`에도 적습니다.
+
+```json
+"covered_group": ["싸이", "SUGA"],
+"featuring": ["SUGA"]
+```
+
+- 사이트의 성별 집계는 `featuring`에 적힌 가수를 빼고 메인 아티스트 기준으로 정합니다.
+- 그 외 집계(아티스트별 영상 수, 사람별 보기 등)에는 피처링 가수도 포함됩니다.

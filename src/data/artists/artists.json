@@ -3188,6 +3188,47 @@
         "SGF"
       ],
       "note": "Mnet 댄스 프로그램. ITZY Weapon 스걸파 버전처럼 크루 안무를 커버한 영상의 파트 이름"
+    },
+    {
+      "id": "hoshi-woozi",
+      "name": "호시X우지",
+      "label": "호시X우지",
+      "type": "unit",
+      "gender": "M",
+      "parent": "seventeen",
+      "aliases": [
+        "호시X우지",
+        "호시 X 우지",
+        "HOSHI X WOOZI",
+        "HOSHIXWOOZI"
+      ],
+      "note": "SEVENTEEN 호시·우지 유닛 (동갑내기, STUPID IDIOT 등)"
+    },
+    {
+      "id": "irene-seulgi-karina-winter",
+      "name": "아이린 & 슬기 & KARINA & 윈터",
+      "label": "아이린 & 슬기 & KARINA & 윈터",
+      "type": "project",
+      "gender": "F",
+      "aliases": [
+        "아이린 & 슬기 & KARINA & 윈터",
+        "IRENE & SEULGI & KARINA & WINTER",
+        "아이린 슬기 카리나 윈터"
+      ],
+      "note": "Red Velvet 아이린·슬기, aespa 카리나·윈터 프로젝트 (Chu~♡)"
+    },
+    {
+      "id": "halsey",
+      "name": "Halsey",
+      "label": "Halsey",
+      "type": "solo",
+      "gender": "F",
+      "aliases": [
+        "Halsey",
+        "홀지",
+        "할시"
+      ],
+      "note": "방탄소년단 Boy With Luv 피처링"
     }
   ],
   "people": [
@@ -4633,6 +4674,11 @@
           "act": "got-the-beat",
           "from": "2022-01",
           "to": null
+        },
+        {
+          "act": "irene-seulgi-karina-winter",
+          "from": null,
+          "to": null
         }
       ],
       "solo": "seulgi",
@@ -4762,6 +4808,11 @@
         {
           "act": "irene-seulgi",
           "from": "2020-07",
+          "to": null
+        },
+        {
+          "act": "irene-seulgi-karina-winter",
+          "from": null,
           "to": null
         }
       ],
@@ -5070,6 +5121,11 @@
           "act": "seventeen",
           "from": "2015-05",
           "to": null
+        },
+        {
+          "act": "hoshi-woozi",
+          "from": null,
+          "to": null
         }
       ],
       "solo": "woozi",
@@ -5214,6 +5270,11 @@
         {
           "act": "got-the-beat",
           "from": "2022-01",
+          "to": null
+        },
+        {
+          "act": "irene-seulgi-karina-winter",
+          "from": null,
           "to": null
         }
       ],
@@ -6272,6 +6333,11 @@
           "act": "got-the-beat",
           "from": "2022-01",
           "to": null
+        },
+        {
+          "act": "irene-seulgi-karina-winter",
+          "from": null,
+          "to": null
         }
       ],
       "solo": "karina",
@@ -6837,6 +6903,11 @@
         {
           "act": "bss",
           "from": "2018-03",
+          "to": null
+        },
+        {
+          "act": "hoshi-woozi",
+          "from": null,
           "to": null
         }
       ],

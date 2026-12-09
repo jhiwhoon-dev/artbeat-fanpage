@@ -30164,7 +30164,7 @@
     "youtube_id": "F1AO6A2HHZQ",
     "title": "매일 수백 번 상상하며, 기다려왔던 츄~✨ #chu #ARTBEAT #방구석여기서요",
     "covered_group": [
-      "아이린 × 슬기 × KARINA × 윈터"
+      "아이린 & 슬기 & KARINA & 윈터"
     ],
     "tagged_members": [
       "lee-gaeun",
@@ -30184,17 +30184,14 @@
     "thumbnail_url": "https://i.ytimg.com/vi/F1AO6A2HHZQ/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "irene",
-      "seulgi",
-      "karina",
-      "winter"
+      "irene-seulgi-karina-winter"
     ]
   },
   {
     "youtube_id": "0yciXCwlU54",
     "title": "보면 볼수록 빠져드는걸요~ #chu #ARTBEAT #방구석여기서요",
     "covered_group": [
-      "아이린 × 슬기 × KARINA × 윈터"
+      "아이린 & 슬기 & KARINA & 윈터"
     ],
     "tagged_members": [
       "lee-gaeun",
@@ -30214,17 +30211,14 @@
     "thumbnail_url": "https://i.ytimg.com/vi/0yciXCwlU54/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "irene",
-      "seulgi",
-      "karina",
-      "winter"
+      "irene-seulgi-karina-winter"
     ]
   },
   {
     "youtube_id": "h7cWSaD0jDw",
     "title": "귀여운 소녀들의 설렘 가득 Chu~❤️ #chu #ARTBEAT #방구석여기서요",
     "covered_group": [
-      "아이린 × 슬기 × KARINA × 윈터"
+      "아이린 & 슬기 & KARINA & 윈터"
     ],
     "tagged_members": [
       "lee-gaeun",
@@ -30244,17 +30238,14 @@
     "thumbnail_url": "https://i.ytimg.com/vi/h7cWSaD0jDw/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "irene",
-      "seulgi",
-      "karina",
-      "winter"
+      "irene-seulgi-karina-winter"
     ]
   },
   {
     "youtube_id": "-dWZ4K9ZaY4",
     "title": "[방구석 여기서요?] IRENE, SEULGI, KARINA, WINTER - Chu~♡ | 커버댄스 Dance Cover",
     "covered_group": [
-      "아이린 × 슬기 × KARINA × 윈터"
+      "아이린 & 슬기 & KARINA & 윈터"
     ],
     "tagged_members": [
       "lee-gaeun",
@@ -30267,25 +30258,25 @@
     "role_mapping": [
       {
         "member_id": "lee-gaeun",
-        "covered_group": "아이린 × 슬기 × KARINA × 윈터",
+        "covered_group": "아이린 & 슬기 & KARINA & 윈터",
         "covered_member": "아이린",
         "covered_person": "irene"
       },
       {
         "member_id": "kang-yejin",
-        "covered_group": "아이린 × 슬기 × KARINA × 윈터",
+        "covered_group": "아이린 & 슬기 & KARINA & 윈터",
         "covered_member": "슬기",
         "covered_person": "seulgi"
       },
       {
         "member_id": "yun-haeun",
-        "covered_group": "아이린 × 슬기 × KARINA × 윈터",
+        "covered_group": "아이린 & 슬기 & KARINA & 윈터",
         "covered_member": "윈터",
         "covered_person": "winter"
       },
       {
         "member_id": "ha-seyoung",
-        "covered_group": "아이린 × 슬기 × KARINA × 윈터",
+        "covered_group": "아이린 & 슬기 & KARINA & 윈터",
         "covered_member": "카리나",
         "covered_person": "karina"
       }
@@ -30303,10 +30294,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/-dWZ4K9ZaY4/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "irene",
-      "seulgi",
-      "karina",
-      "winter"
+      "irene-seulgi-karina-winter"
     ]
   },
   {
@@ -76063,7 +76051,7 @@
     "youtube_id": "mx_N05lOR78",
     "title": "#윤수 '호시X우지 (SEVENTEEN) - ECHO! (Prod. WOOZI)' Dance Cover #Yunsu",
     "covered_group": [
-      "세븐틴::호시 × 우지"
+      "세븐틴::호시X우지"
     ],
     "tagged_members": [
       "chae-yunsu"
@@ -76078,8 +76066,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/mx_N05lOR78/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "hoshi",
-      "woozi"
+      "hoshi-woozi"
     ]
   },
   {
@@ -89294,6 +89281,9 @@
       "마크리",
       "해찬"
     ],
+    "featuring": [
+      "해찬"
+    ],
     "tagged_members": [
       "kim-taehwan",
       "chae-yunsu"
@@ -89972,7 +89962,13 @@
   {
     "youtube_id": "VZAeF_ZmjKE",
     "title": "#윤수 'MARK - +82 Pressin' Dance Cover #Yunsu",
-    "covered_group": [],
+    "covered_group": [
+      "마크리",
+      "해찬"
+    ],
+    "featuring": [
+      "해찬"
+    ],
     "tagged_members": [
       "chae-yunsu"
     ],
@@ -89984,7 +89980,11 @@
     "duration_seconds": 24,
     "has_captions": false,
     "thumbnail_url": "https://i.ytimg.com/vi/VZAeF_ZmjKE/maxresdefault.jpg",
-    "privacy_status": "public"
+    "privacy_status": "public",
+    "covered_artists": [
+      "mark-lee",
+      "haechan"
+    ]
   },
   {
     "youtube_id": "nxAIpE8nm-I",
@@ -90585,7 +90585,7 @@
     "youtube_id": "i8nYnNU0HuU",
     "title": "#서아 #주연 '호시X우지 (SEVENTEEN) - 동갑내기' Dance Cover #Seoa #Jooyeon",
     "covered_group": [
-      "세븐틴::호시 × 우지"
+      "세븐틴::호시X우지"
     ],
     "tagged_members": [
       "bang-jooyeon",
@@ -90601,8 +90601,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/i8nYnNU0HuU/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "hoshi",
-      "woozi"
+      "hoshi-woozi"
     ]
   },
   {
@@ -90808,7 +90807,7 @@
     "youtube_id": "yaxb6v6x5tM",
     "title": "#태환 #윤수 '호시X우지 (SEVENTEEN) - 동갑내기' Dance Cover #Taehwan #Yunsu",
     "covered_group": [
-      "세븐틴::호시 × 우지"
+      "세븐틴::호시X우지"
     ],
     "tagged_members": [
       "kim-taehwan",
@@ -90824,8 +90823,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/yaxb6v6x5tM/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "hoshi",
-      "woozi"
+      "hoshi-woozi"
     ]
   },
   {
@@ -91005,7 +91003,6 @@
     "youtube_id": "lWgvLUiTA4E",
     "title": "#동훈 'j-hope - MONA LISA' Dance Cover #Donghun",
     "covered_group": [
-      "LISA",
       "j-hope"
     ],
     "tagged_members": [
@@ -91021,7 +91018,6 @@
     "thumbnail_url": "https://i.ytimg.com/vi/lWgvLUiTA4E/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "lisa",
       "j-hope"
     ]
   },
@@ -91945,7 +91941,7 @@
     "youtube_id": "ST5CCucFvyo",
     "title": "#환희 #서아 '호시X우지 (SEVENTEEN) - STUPID IDIOT' Dance Cover #Hwanhee #Seoa",
     "covered_group": [
-      "세븐틴::호시 × 우지"
+      "세븐틴::호시X우지"
     ],
     "tagged_members": [
       "yang-hwanhee",
@@ -91961,8 +91957,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/ST5CCucFvyo/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "hoshi",
-      "woozi"
+      "hoshi-woozi"
     ]
   },
   {
@@ -92618,7 +92613,13 @@
   {
     "youtube_id": "zGLqLY6jBsA",
     "title": "#태환 'MARK - +82 Pressin' Dance Cover #Taehwan",
-    "covered_group": [],
+    "covered_group": [
+      "마크리",
+      "해찬"
+    ],
+    "featuring": [
+      "해찬"
+    ],
     "tagged_members": [
       "kim-taehwan"
     ],
@@ -92630,7 +92631,11 @@
     "duration_seconds": 24,
     "has_captions": false,
     "thumbnail_url": "https://i.ytimg.com/vi/zGLqLY6jBsA/maxresdefault.jpg",
-    "privacy_status": "public"
+    "privacy_status": "public",
+    "covered_artists": [
+      "mark-lee",
+      "haechan"
+    ]
   },
   {
     "youtube_id": "9haJAdYwFKI",
@@ -92780,7 +92785,7 @@
     "youtube_id": "0uGsd4Hf1_w",
     "title": "#동훈 #대현 '호시X우지 (SEVENTEEN) - 동갑내기' Dance Cover #Donghun #Daehyeon",
     "covered_group": [
-      "세븐틴::호시 × 우지"
+      "세븐틴::호시X우지"
     ],
     "tagged_members": [
       "lim-donghun",
@@ -92796,8 +92801,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/0uGsd4Hf1_w/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "hoshi",
-      "woozi"
+      "hoshi-woozi"
     ]
   },
   {
@@ -149890,6 +149894,9 @@
       "LISA",
       "태양"
     ],
+    "featuring": [
+      "LISA"
+    ],
     "tagged_members": [
       "chae-yunsu",
       "yuna"
@@ -149923,6 +149930,9 @@
       "LISA",
       "태양"
     ],
+    "featuring": [
+      "LISA"
+    ],
     "tagged_members": [
       "chae-yunsu",
       "yuna"
@@ -149955,6 +149965,9 @@
     "covered_group": [
       "LISA",
       "태양"
+    ],
+    "featuring": [
+      "LISA"
     ],
     "tagged_members": [
       "chae-yunsu",
@@ -174282,7 +174295,11 @@
     "youtube_id": "YlWmAOpj6vw",
     "title": "[AB | 방구석 여기서요?] 싸이 PSY - That That (feat. SUGA of BTS) | 커버댄스 Dance Cover",
     "covered_group": [
-      "싸이"
+      "싸이",
+      "SUGA"
+    ],
+    "featuring": [
+      "SUGA"
     ],
     "tagged_members": [
       "lee-sieun",
@@ -174326,7 +174343,8 @@
     "thumbnail_url": "https://i.ytimg.com/vi/YlWmAOpj6vw/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "psy"
+      "psy",
+      "suga"
     ]
   },
   {
@@ -178407,7 +178425,11 @@
     "youtube_id": "-jYejv8sG9s",
     "title": "[AB 직캠] 싸이 PSY - That That (feat. SUGA of BTS) | 커버댄스 Dance Cover @‘2022 동성로핫축제",
     "covered_group": [
-      "싸이"
+      "싸이",
+      "SUGA"
+    ],
+    "featuring": [
+      "SUGA"
     ],
     "tagged_members": [
       "lee-sieun",
@@ -178452,7 +178474,8 @@
     "thumbnail_url": "https://i.ytimg.com/vi/-jYejv8sG9s/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "psy"
+      "psy",
+      "suga"
     ]
   },
   {
@@ -180436,7 +180459,11 @@
     "youtube_id": "xtKsoJUVkKI",
     "title": "[A2be 여기서요?] 싸이 PSY - That That (feat. SUGA of BTS) | 커버댄스 Dance Cover @20220529 Busking",
     "covered_group": [
-      "싸이"
+      "싸이",
+      "SUGA"
+    ],
+    "featuring": [
+      "SUGA"
     ],
     "tagged_members": [
       "seo-danbi",
@@ -180488,7 +180515,8 @@
     "thumbnail_url": "https://i.ytimg.com/vi/xtKsoJUVkKI/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "psy"
+      "psy",
+      "suga"
     ]
   },
   {
@@ -181672,7 +181700,11 @@
     "youtube_id": "s9dekRZoNtg",
     "title": "[AB 여기서요?] 싸이 PSY - That That (feat. SUGA of BTS) | 커버댄스 Dance Cover @20220521 Busking",
     "covered_group": [
-      "싸이"
+      "싸이",
+      "SUGA"
+    ],
+    "featuring": [
+      "SUGA"
     ],
     "tagged_members": [
       "lee-sieun",
@@ -181717,14 +181749,19 @@
     "thumbnail_url": "https://i.ytimg.com/vi/s9dekRZoNtg/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "psy"
+      "psy",
+      "suga"
     ]
   },
   {
     "youtube_id": "ZGXf-7R88n0",
     "title": "[AB x 청양군] 싸이 PSY - That That (feat. SUGA of BTS) | 커버댄스 Dance Cover",
     "covered_group": [
-      "싸이"
+      "싸이",
+      "SUGA"
+    ],
+    "featuring": [
+      "SUGA"
     ],
     "tagged_members": [
       "lee-sieun"
@@ -181765,7 +181802,8 @@
     "thumbnail_url": "https://i.ytimg.com/vi/ZGXf-7R88n0/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "psy"
+      "psy",
+      "suga"
     ]
   },
   {
@@ -245529,7 +245567,11 @@
     "youtube_id": "CaAHtyy_Ivk",
     "title": "[여기서요?] BTS 방탄소년단 - Boy With Luv 작은 것들을 위한 시 (feat. Halsey) | 커버댄스 DANCE COVER | KPOP IN PUBLIC",
     "covered_group": [
-      "방탄소년단"
+      "방탄소년단",
+      "Halsey"
+    ],
+    "featuring": [
+      "Halsey"
     ],
     "tagged_members": [
       "yun-jihong",
@@ -245597,7 +245639,8 @@
     "thumbnail_url": "https://i.ytimg.com/vi/CaAHtyy_Ivk/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "bts"
+      "bts",
+      "halsey"
     ]
   },
   {
@@ -245679,7 +245722,11 @@
     "youtube_id": "YjiVrcBsbDI",
     "title": "[AB] BTS 방탄소년단 - Boy With Luv 작은 것들을 위한 시 (feat.Halsey) | 커버댄스 DANCE COVER_",
     "covered_group": [
-      "방탄소년단"
+      "방탄소년단",
+      "Halsey"
+    ],
+    "featuring": [
+      "Halsey"
     ],
     "tagged_members": [
       "yun-jihong",
@@ -245751,7 +245798,8 @@
     "thumbnail_url": "https://i.ytimg.com/vi/YjiVrcBsbDI/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "bts"
+      "bts",
+      "halsey"
     ]
   },
   {

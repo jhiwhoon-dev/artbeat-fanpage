@@ -29,8 +29,25 @@ export function createArtistLookup(registry) {
   };
   const labelOf = (id) => acts.get(id)?.label ?? acts.get(id)?.name ?? id;
   const typeOf = (id) => acts.get(id)?.type ?? null;
+  const people = new Map((registry.people ?? []).map((p) => [p.id, p]));
+  // 사람의 "대표 그룹": 지금 활동 중인 그룹 중 가장 먼저 들어간 그룹, 없으면 가장 최근에 나온 그룹
+  const primaryGroupOf = (personId) => {
+    const ms = (people.get(personId)?.memberships ?? []).filter((m) => acts.get(m.act)?.type === 'group');
+    const active = ms.filter((m) => m.to === null).sort((a, b) => String(a.from ?? '').localeCompare(String(b.from ?? '')));
+    if (active.length) return active[0].act;
+    const ended = [...ms].sort((a, b) => String(b.to ?? '').localeCompare(String(a.to ?? '')));
+    return ended[0]?.act ?? null;
+  };
+  // 화면 트리에서의 상위: 등록부의 상위가 있으면 그것, 멤버 솔로면 그 사람의 대표 그룹
+  const displayParentOf = (id) => {
+    const a = acts.get(id);
+    if (!a) return null;
+    if (a.parent) return a.parent;
+    if (a.type === 'solo' && a.person) return primaryGroupOf(a.person);
+    return null;
+  };
   const parentOf = (id) => acts.get(id)?.parent ?? null;
-  return { acts, idOfName, genderOf, labelOf, parentOf, typeOf };
+  return { acts, people, idOfName, genderOf, labelOf, parentOf, typeOf, primaryGroupOf, displayParentOf };
 }
 
 /** 이름 태그 조각(splitTag 결과) → act ID. 하위 → 상위 이름 순서로 찾음 */
@@ -75,16 +92,103 @@ export function splitTag(tag) {
     });
 }
 
+// ───────── 목록·상세 페이지용 태그 경로 ─────────
+// 화면의 그룹 필터 트리는 "상위::하위" 문자열을 씀 (예: "NCT::NCT DREAM").
+// 등록부의 상위 관계(유닛 → 그룹, 팀 → 프로그램)와 표시 이름으로 이 문자열을 만듦.
+
+/** act ID → "상위::…::자기" 표시 경로. 멤버 솔로는 그 사람의 대표 그룹 아래에 둠 (예: "aespa::KARINA") */
+export function actPath(id, lookup) {
+  const chain = [];
+  for (let cur = id, guard = 0; cur && guard < 6; cur = lookup.displayParentOf(cur), guard++) chain.unshift(lookup.labelOf(cur));
+  return chain.join('::');
+}
+
+/** 영상의 그룹 태그 경로 목록. covered_artists가 없는 영상은 이름 태그를 그대로 씀 */
+export function artistTagPaths(v, lookup) {
+  if (!Array.isArray(v.covered_artists)) return v.covered_group ?? [];
+  return [...new Set(v.covered_artists.map((id) => actPath(id, lookup)))];
+}
+
+/** role_mapping 한 줄의 그룹 태그 경로. 정하지 못하면 적힌 이름 그대로 */
+export function roleTagPath(v, rm, lookup) {
+  const tag = rm.covered_group ?? '';
+  const pieces = splitTag(tag);
+  if (pieces.length !== 1) return tag;
+  let id = idOfPiece(pieces[0], lookup);
+  // 직접 지정(tag-overrides)으로 영상의 아티스트가 바뀐 경우: 영상에 아티스트가 하나뿐이면 그걸 따름
+  if (Array.isArray(v.covered_artists) && v.covered_artists.length === 1 && !(id && v.covered_artists.includes(id))) id = v.covered_artists[0];
+  return id ? actPath(id, lookup) : tag;
+}
+
+// ───────── 사람별 보기 ─────────
+// "사람::활동" 경로 (예: "안유진::IVE", "안유진::IZ*ONE", "안유진::솔로").
+//   - 그룹·유닛 곡: 그 act에 소속 기록이 있는 사람 전원
+//   - 솔로 곡: 그 솔로 act의 주인
+//   - 파트(role_mapping)에 사람 ID가 있으면 그 사람도 (예: NCT U 곡의 마크 파트 → "마크::NCT U")
+// 같은 활동명이 여럿이면 대표 그룹을 붙여 구분 (예: "레이 (IVE)", "레이 (EXO)")
+export function createPersonLabels(lookup) {
+  const byName = new Map();
+  for (const p of lookup.people.values()) byName.set(p.name, (byName.get(p.name) ?? 0) + 1);
+  const cache = new Map();
+  return (pid) => {
+    if (cache.has(pid)) return cache.get(pid);
+    const p = lookup.people.get(pid);
+    let label = p?.name ?? pid;
+    if (p && byName.get(p.name) > 1) {
+      const g = lookup.primaryGroupOf(pid) ?? p.memberships[0]?.act;
+      label = g ? `${p.name} (${lookup.labelOf(g)})` : `${p.name} (${pid})`;
+    }
+    cache.set(pid, label);
+    return label;
+  };
+}
+
+export function personTagPaths(v, lookup, personLabel, membersOfAct) {
+  if (!Array.isArray(v.covered_artists)) return [];
+  const out = new Set();
+  for (const id of v.covered_artists) {
+    const a = lookup.acts.get(id);
+    if (!a) continue;
+    if (a.type === 'solo' && a.person) out.add(`${personLabel(a.person)}::솔로`);
+    for (const pid of membersOfAct(id)) out.add(`${personLabel(pid)}::${lookup.labelOf(id)}`);
+  }
+  for (const rm of v.role_mapping ?? []) {
+    if (!rm.covered_person) continue;
+    const path = roleTagPath(v, rm, lookup).split('::');
+    const actLabel = path[path.length - 1];
+    const label = personLabel(rm.covered_person);
+    if (![...out].some((x) => x.startsWith(`${label}::`))) out.add(`${label}::${actLabel}`);
+  }
+  return [...out];
+}
+
+/** act ID → 그 act에 소속 기록이 있는 사람 ID 목록 (미리 계산) */
+export function createMembersOfAct(lookup) {
+  const map = new Map();
+  for (const p of lookup.people.values()) {
+    for (const m of p.memberships ?? []) {
+      if (!map.has(m.act)) map.set(m.act, new Set());
+      map.get(m.act).add(p.id);
+    }
+  }
+  return (id) => map.get(id) ?? [];
+}
+
 /**
  * 영상 하나의 커버 성별: 'F' | 'M' | 'X'(혼성) | 'U'(미분류) | ''(커버 태그 없음)
+ * 피처링 가수(featuring 칸)도 빼고 메인 아티스트 기준으로 정함.
  * 프로그램 태그(예: 스트릿 월드 파이터)는 무대의 출처일 뿐이라, 다른 아티스트 태그가 있으면 성별 판단에서 뺌.
  * 프로그램 태그만 있으면 그 프로그램의 성별(없으면 미분류).
  */
 export function videoGender(v, lookup) {
   const all = videoArtists(v, lookup);
   if (!all.length) return '';
-  const nonProgram = all.filter((a) => a.type !== 'program');
-  const list = nonProgram.length ? nonProgram : all;
+  // 피처링 가수(영상의 featuring 칸에 적힌 이름)는 성별 판단에서 뺌 — 메인 아티스트 기준
+  const featured = new Set((v.featuring ?? []).flatMap((n) => splitTag(n).map((p) => idOfPiece(p, lookup)).filter(Boolean)));
+  const main = all.filter((a) => !(a.id && featured.has(a.id)));
+  const base = main.length ? main : all;
+  const nonProgram = base.filter((a) => a.type !== 'program');
+  const list = nonProgram.length ? nonProgram : base;
   const set = new Set(list.map((a) => a.gender ?? 'U'));
   if (set.has('U')) return 'U';
   if (set.has('X') || (set.has('F') && set.has('M'))) return 'X';
