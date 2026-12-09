@@ -30136,7 +30136,7 @@
     "youtube_id": "F1AO6A2HHZQ",
     "title": "매일 수백 번 상상하며, 기다려왔던 츄~✨ #chu #ARTBEAT #방구석여기서요",
     "covered_group": [
-      "아이린 × 슬기 × KARINA × 윈터"
+      "아이린 & 슬기 & KARINA & 윈터"
     ],
     "tagged_members": [
       "lee-gaeun",
@@ -30156,17 +30156,14 @@
     "thumbnail_url": "https://i.ytimg.com/vi/F1AO6A2HHZQ/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "irene",
-      "seulgi",
-      "karina",
-      "winter"
+      "irene-seulgi-karina-winter"
     ]
   },
   {
     "youtube_id": "0yciXCwlU54",
     "title": "보면 볼수록 빠져드는걸요~ #chu #ARTBEAT #방구석여기서요",
     "covered_group": [
-      "아이린 × 슬기 × KARINA × 윈터"
+      "아이린 & 슬기 & KARINA & 윈터"
     ],
     "tagged_members": [
       "lee-gaeun",
@@ -30186,17 +30183,14 @@
     "thumbnail_url": "https://i.ytimg.com/vi/0yciXCwlU54/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "irene",
-      "seulgi",
-      "karina",
-      "winter"
+      "irene-seulgi-karina-winter"
     ]
   },
   {
     "youtube_id": "h7cWSaD0jDw",
     "title": "귀여운 소녀들의 설렘 가득 Chu~❤️ #chu #ARTBEAT #방구석여기서요",
     "covered_group": [
-      "아이린 × 슬기 × KARINA × 윈터"
+      "아이린 & 슬기 & KARINA & 윈터"
     ],
     "tagged_members": [
       "lee-gaeun",
@@ -30216,17 +30210,14 @@
     "thumbnail_url": "https://i.ytimg.com/vi/h7cWSaD0jDw/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "irene",
-      "seulgi",
-      "karina",
-      "winter"
+      "irene-seulgi-karina-winter"
     ]
   },
   {
     "youtube_id": "-dWZ4K9ZaY4",
     "title": "[방구석 여기서요?] IRENE, SEULGI, KARINA, WINTER - Chu~♡ | 커버댄스 Dance Cover",
     "covered_group": [
-      "아이린 × 슬기 × KARINA × 윈터"
+      "아이린 & 슬기 & KARINA & 윈터"
     ],
     "tagged_members": [
       "lee-gaeun",
@@ -30239,25 +30230,25 @@
     "role_mapping": [
       {
         "member_id": "lee-gaeun",
-        "covered_group": "아이린 × 슬기 × KARINA × 윈터",
+        "covered_group": "아이린 & 슬기 & KARINA & 윈터",
         "covered_member": "아이린",
         "covered_person": "irene"
       },
       {
         "member_id": "kang-yejin",
-        "covered_group": "아이린 × 슬기 × KARINA × 윈터",
+        "covered_group": "아이린 & 슬기 & KARINA & 윈터",
         "covered_member": "슬기",
         "covered_person": "seulgi"
       },
       {
         "member_id": "yun-haeun",
-        "covered_group": "아이린 × 슬기 × KARINA × 윈터",
+        "covered_group": "아이린 & 슬기 & KARINA & 윈터",
         "covered_member": "윈터",
         "covered_person": "winter"
       },
       {
         "member_id": "ha-seyoung",
-        "covered_group": "아이린 × 슬기 × KARINA × 윈터",
+        "covered_group": "아이린 & 슬기 & KARINA & 윈터",
         "covered_member": "카리나",
         "covered_person": "karina"
       }
@@ -30275,10 +30266,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/-dWZ4K9ZaY4/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "irene",
-      "seulgi",
-      "karina",
-      "winter"
+      "irene-seulgi-karina-winter"
     ]
   },
   {

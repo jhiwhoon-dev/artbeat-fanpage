@@ -3203,6 +3203,19 @@
         "HOSHIXWOOZI"
       ],
       "note": "SEVENTEEN 호시·우지 유닛 (동갑내기, STUPID IDIOT 등)"
+    },
+    {
+      "id": "irene-seulgi-karina-winter",
+      "name": "아이린 & 슬기 & KARINA & 윈터",
+      "label": "아이린 & 슬기 & KARINA & 윈터",
+      "type": "project",
+      "gender": "F",
+      "aliases": [
+        "아이린 & 슬기 & KARINA & 윈터",
+        "IRENE & SEULGI & KARINA & WINTER",
+        "아이린 슬기 카리나 윈터"
+      ],
+      "note": "Red Velvet 아이린·슬기, aespa 카리나·윈터 프로젝트 (Chu~♡)"
     }
   ],
   "people": [
@@ -4648,6 +4661,11 @@
           "act": "got-the-beat",
           "from": "2022-01",
           "to": null
+        },
+        {
+          "act": "irene-seulgi-karina-winter",
+          "from": null,
+          "to": null
         }
       ],
       "solo": "seulgi",
@@ -4777,6 +4795,11 @@
         {
           "act": "irene-seulgi",
           "from": "2020-07",
+          "to": null
+        },
+        {
+          "act": "irene-seulgi-karina-winter",
+          "from": null,
           "to": null
         }
       ],
@@ -5234,6 +5257,11 @@
         {
           "act": "got-the-beat",
           "from": "2022-01",
+          "to": null
+        },
+        {
+          "act": "irene-seulgi-karina-winter",
+          "from": null,
           "to": null
         }
       ],
@@ -6291,6 +6319,11 @@
         {
           "act": "got-the-beat",
           "from": "2022-01",
+          "to": null
+        },
+        {
+          "act": "irene-seulgi-karina-winter",
+          "from": null,
           "to": null
         }
       ],
