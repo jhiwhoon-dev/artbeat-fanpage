@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import MemberCard from '../../components/MemberCard.astro';
 import VideoTrend from '../../components/VideoTrend.astro';
 import allVideos from '../../data/videos.json';
-import { createArtistLookup, artistTagPaths, roleTagPath } from '../../lib/analytics.mjs';
+import { createArtistLookup, artistTagPaths, roleTagPath, actPath } from '../../lib/analytics.mjs';
 import artistRegistry from '../../data/artists/artists.json';
 import { getViewHistory } from '../../lib/viewHistory.mjs';
 import members from '../../data/members.json';
@@ -62,11 +62,15 @@ const TYPE_PAGE: Record<string, string> = { video: 'videos', short: 'shorts', li
 const memberMap = Object.fromEntries(members.map((m: any) => [m.id, m]));
 const artistLookup = createArtistLookup(artistRegistry); // 그룹 이름·상위 관계는 아티스트 등록부 기준
 const groupPaths = artistTagPaths(video, artistLookup);
+// 그룹 태그: 등록부 ID가 있으면 아티스트 페이지(/artists/ID)로 연결, 없으면 글자만
+const groupTags = Array.isArray(video.covered_artists)
+  ? [...new Map(video.covered_artists.map((id) => [actPath(id, artistLookup), id])).entries()].map(([path, id]) => ({ path, href: `${base}/artists/${id}` }))
+  : groupPaths.map((path) => ({ path, href: null as string | null }));
 
 // 참여 멤버가 누구를 맡았는지(role_mapping) — 멤버 사진+이름과 함께 보여줌.
 // role_mapping에 없지만 tagged_members에는 있는 사람(역할 특정 안 된 메인 댄서)과, special_dancers(백업)는 따로 묶음.
 const roleEntries = (video.role_mapping ?? [])
-  .map((rm) => ({ member: memberMap[rm.member_id], covered: rm.covered_member, group: roleTagPath(video, rm, artistLookup) }))
+  .map((rm) => ({ member: memberMap[rm.member_id], covered: rm.covered_member, person: (rm as any).covered_person as string | undefined, group: roleTagPath(video, rm, artistLookup) }))
   .filter((e) => e.member);
 const roledIds = new Set((video.role_mapping ?? []).map((rm) => rm.member_id));
 const plainMainMembers = (video.tagged_members ?? [])
@@ -144,7 +148,7 @@ function displayTagPath(tag: string) {
     </p>
 
     <div class="tags">
-      {groupPaths.map((g) => <span class="tag tag-group">{displayTagPath(g)}</span>)}
+      {groupTags.map((g) => (g.href ? <a class="tag tag-group" href={g.href}>{displayTagPath(g.path)}</a> : <span class="tag tag-group">{displayTagPath(g.path)}</span>))}
       {(video.content_series ?? []).map((s) => <span class="tag tag-series">{displayTagPath(s)}</span>)}
       {(video.choreography ?? [])
         .filter((id) => memberMap[id])
@@ -166,7 +170,7 @@ function displayTagPath(tag: string) {
             {roleEntries.map((e) => (
               <div class="role-card-wrap">
                 <MemberCard member={e.member} />
-                <span class="role-caption">담당: {e.covered} ({displayTagPath(e.group)})</span>
+                <span class="role-caption">담당: {e.person ? <a href={`${base}/people/${e.person}`}>{e.covered}</a> : e.covered} ({displayTagPath(e.group)})</span>
               </div>
             ))}
           </div>
@@ -262,6 +266,8 @@ function displayTagPath(tag: string) {
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
   .tag { font-size: 11px; border-radius: 4px; padding: 3px 8px; text-decoration: none; }
   .tag-group { color: var(--muted); border: 1px solid var(--line); }
+  a.tag-group:hover { color: var(--ink); border-color: var(--ink); }
+  .role-caption a { color: var(--ink); }
   .tag-series { color: var(--ink); border: 1px solid var(--ink); }
   .tag-choreo { border: 1px dashed var(--muted); background: transparent; color: var(--muted); }
   .tag-choreo:hover { border-color: var(--ink); color: var(--ink); }

@@ -103,6 +103,13 @@ export function actPath(id, lookup) {
   return chain.join('::');
 }
 
+/** 그룹 태그 경로("상위::하위") → 아티스트 ID. 목록 카드의 그룹 태그를 아티스트 페이지로 연결할 때 씀 */
+export function artistPathIds(videos, lookup) {
+  const out = {};
+  for (const v of videos) for (const id of v.covered_artists ?? []) out[actPath(id, lookup)] ??= id;
+  return out;
+}
+
 /** 영상의 그룹 태그 경로 목록. covered_artists가 없는 영상은 이름 태그를 그대로 씀 */
 export function artistTagPaths(v, lookup) {
   if (!Array.isArray(v.covered_artists)) return v.covered_group ?? [];

@@ -4,7 +4,7 @@ import StatsPanel from '../components/StatsPanel.astro';
 import { buildStats } from '../lib/stats.mjs';
 import { getViewHistory } from '../lib/viewHistory.mjs';
 import allVideos from '../data/videos.json';
-import { createArtistLookup, artistTagPaths, createPersonLabels, createMembersOfAct, personTagPaths } from '../lib/analytics.mjs';
+import { createArtistLookup, artistPathIds, artistTagPaths, createPersonLabels, createMembersOfAct, personTagPaths } from '../lib/analytics.mjs';
 import artistRegistry from '../data/artists/artists.json';
 const artistLookup = createArtistLookup(artistRegistry);
 // 사람별 보기용 "사람::활동" 경로. 같은 문자열이 많아서 표(peopleTable)에 한 번만 두고 영상에는 번호만 넣음
@@ -168,6 +168,7 @@ function safeJson(obj) {
 
   <script type="application/json" id="videos-data" set:html={safeJson(videosData)} />
   <script type="application/json" id="member-map-data" set:html={safeJson(memberMap)} />
+  <script type="application/json" id="artist-ids-data" set:html={safeJson(artistPathIds(allVideos, artistLookup))} />
   <script type="application/json" id="people-table-data" set:html={safeJson(peopleTable)} />
   <script type="application/json" id="base-data" set:html={safeJson(base)} />
   <script type="application/json" id="series-status-data" set:html={safeJson(seriesStatusMap)} />
@@ -194,6 +195,8 @@ function safeJson(obj) {
 
   const DATA: VideoItem[] = JSON.parse(document.getElementById('videos-data')!.textContent!);
   const MEMBER_MAP: Record<string, string> = JSON.parse(document.getElementById('member-map-data')!.textContent!);
+  // 그룹 태그 경로 → 아티스트 ID (태그를 누르면 아티스트 페이지로)
+  const ARTIST_IDS: Record<string, string> = JSON.parse(document.getElementById('artist-ids-data')?.textContent ?? '{}');
   // 사람별 경로는 번호로 넘어오므로 문자열로 되돌림
   const PEOPLE_TABLE: string[] = JSON.parse(document.getElementById('people-table-data')?.textContent ?? '[]');
   for (const v of DATA as unknown as { people: (number | string)[] }[]) v.people = (v.people ?? []).map((i) => (typeof i === 'number' ? PEOPLE_TABLE[i] : i));
@@ -508,7 +511,7 @@ function safeJson(obj) {
   }
 
   function cardHTML(v: VideoItem): string {
-    const groupTags = v.groups.map((g) => `<span class="tag tag-group">${escapeHtml(displayTagPath(g))}</span>`).join('');
+    const groupTags = v.groups.map((g) => (ARTIST_IDS[g] ? `<a class="tag tag-group" href="${BASE}/artists/${ARTIST_IDS[g]}">${escapeHtml(displayTagPath(g))}</a>` : `<span class="tag tag-group">${escapeHtml(displayTagPath(g))}</span>`)).join('');
     const choreoTags = v.choreography
       .filter((id) => MEMBER_MAP[id])
       .map((id) => `<a class="tag tag-choreo" href="${BASE}/members/${id}">안무: ${escapeHtml(MEMBER_MAP[id])}</a>`)
@@ -1030,6 +1033,7 @@ function safeJson(obj) {
     text-decoration: none;
   }
   .tag-group { color: var(--muted); border: 1px solid var(--line); }
+  a.tag-group:hover { color: var(--ink); border-color: var(--ink); }
   .tag-series { color: var(--ink); border: 1px solid var(--ink); }
   .tag-member { color: var(--ink); background: var(--line); }
   .tag-member:hover { background: var(--accent); color: #0e0e10; }
