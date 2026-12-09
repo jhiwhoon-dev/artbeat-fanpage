@@ -1,0 +1,112 @@
+---
+// 사람(원곡 아티스트 개인) 페이지: 소속 이력 / 활동별 커버 / 이 사람 파트를 맡은 ARTBEAT 멤버
+import Layout from '../../layouts/Layout.astro';
+import ArtistStats from '../../components/ArtistStats.astro';
+import MemberAvatar from '../../components/MemberAvatar.astro';
+
+export async function getStaticPaths() {
+  const { createArtistData } = await import('../../lib/artistPages.mjs');
+  const videos = (await import('../../data/videos.json')).default;
+  const registry = (await import('../../data/artists/artists.json')).default;
+  const members = (await import('../../data/members.json')).default;
+  const data = createArtistData(videos, registry, members);
+  return data.personPageIds.map((id) => ({ params: { id }, props: { page: data.personPage(id) } }));
+}
+
+const { page } = Astro.props as { page: any };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ppath = encodeURIComponent(page.filterLabel);
+const links = [
+  { href: `${base}/videos?mode=person&ppath=${ppath}`, label: 'Video에서 모두 보기' },
+  { href: `${base}/shorts?mode=person&ppath=${ppath}`, label: 'Shorts에서 모두 보기' },
+];
+const fmtYM = (s: string | null) => (s ? s.replace('-', '.') : '?');
+const period = (a: any) => (a.kind === 'solo' ? '솔로 활동' : `${fmtYM(a.from)} ~ ${a.to ? fmtYM(a.to) : '현재'}`);
+const actType = (a: any) => (a.kind === 'solo' ? '솔로' : ({ group: '그룹', unit: '유닛', project: '프로젝트' } as Record<string, string>)[a.type] ?? '팀');
+const real = page.realName ?? {};
+const realText = [real.ko, real.en, real.native].filter(Boolean).filter((x: string) => x !== page.name).join(' · ');
+const eyebrow = [page.group?.label, page.gender].filter(Boolean).join(' · ');
+---
+<Layout title={page.name}>
+  <div class="wrap">
+    <a class="back-link" href={`${base}/artists?tab=people`}>← Artists</a>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{page.name}</h1>
+
+    <div class="info">
+      {page.nameEn && page.nameEn !== page.name && <p><span class="k">영문</span>{page.nameEn}</p>}
+      {realText && <p><span class="k">본명</span>{realText}</p>}
+      {page.formerNames.length > 0 && <p><span class="k">이전 활동명</span>{page.formerNames.join(', ')}</p>}
+      {page.aliases.length > 0 && <p><span class="k">다른 이름</span>{page.aliases.join(', ')}</p>}
+    </div>
+
+    {page.activities.length > 0 && (
+      <section class="block">
+        <h2>활동</h2>
+        <div class="acts">
+          {page.activities.map((a: any) => (
+            <a class={`act${a.to ? ' ended' : ''}${a.hasPage ? '' : ' dim'}`} href={a.hasPage ? `${base}/artists/${a.id}` : undefined}>
+              <span class="act-type">{actType(a)}</span>
+              <span class="act-name">{a.label}</span>
+              <span class="act-period">{period(a)}</span>
+              <span class="act-count">커버 {a.stats.count.toLocaleString('ko-KR')}개{a.stats.count > 0 ? ` · 평균 ${a.stats.avgViews.toLocaleString('ko-KR')}회` : ''}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="block">
+      <h2>ARTBEAT 커버 통계</h2>
+      <p class="hint">위 활동들의 커버를 모두 합친 숫자예요.</p>
+      <ArtistStats stats={page.stats} links={links} />
+    </section>
+
+    {page.takers.length > 0 && (
+      <section class="block">
+        <h2>{page.name} 파트를 맡은 ARTBEAT 멤버</h2>
+        <p class="hint">역할 정보가 있는 커버 {page.partStats.count.toLocaleString('ko-KR')}개 기준</p>
+        <div class="rank-grid">
+          {page.takers.map((m: any, i: number) => (
+            <a class="rank-card" href={`${base}/members/${m.id}`}>
+              <span class="rank-no">{i + 1}</span>
+              <MemberAvatar member={m} size={44} />
+              <span class="rank-name">{m.name}</span>
+              <span class="rank-count">{m.count}회</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Layout>
+
+<style>
+  .back-link { font-size: 13px; color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 20px; }
+  .back-link:hover { color: var(--ink); }
+  h1 { margin-bottom: 20px; overflow-wrap: anywhere; }
+  .info { font-size: 14px; margin-bottom: 16px; }
+  .info p { margin: 4px 0; }
+  .k { color: var(--muted); font-size: 12px; margin-right: 10px; }
+
+  .block { margin: 32px 0 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .block h2 { font-size: 18px; margin: 0 0 16px; }
+  .hint { font-size: 12px; color: var(--muted); margin: -8px 0 14px; }
+
+  .acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .act { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit; background: #131318; }
+  a.act[href]:hover { border-color: var(--ink); }
+  .act.ended { opacity: 0.75; }
+  .act.dim { opacity: 0.55; }
+  .act-type { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+  .act-name { font-size: 18px; font-weight: 700; }
+  .act-period { font-size: 12px; color: var(--muted); }
+  .act-count { font-size: 12px; color: #22d3ee; margin-top: 4px; }
+
+  .rank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .rank-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; }
+  .rank-card:hover { border-color: var(--ink); }
+  .rank-no { font-family: var(--font-display); font-size: 14px; color: var(--muted); width: 18px; text-align: right; }
+  .rank-name { font-size: 14px; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rank-count { font-size: 12px; color: var(--muted); }
+</style>

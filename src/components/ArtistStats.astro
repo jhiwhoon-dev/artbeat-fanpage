@@ -1,0 +1,119 @@
+---
+// 아티스트·사람 페이지 공통: ARTBEAT 커버 통계 (숫자 카드 + 연도별 막대 그래프 + 인기/최근 커버)
+interface Video { id: string; title: string; date: string; type: string; views: number; thumb: string }
+interface Props {
+  stats: {
+    count: number;
+    byType: Record<string, number>;
+    views: number;
+    avgViews: number;
+    years: Record<string, number>;
+    first: string | null;
+    last: string | null;
+    top: Video[];
+    recent: Video[];
+  };
+  links?: { href: string; label: string }[];
+}
+const { stats, links = [] } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const fmt = (n: number) => n.toLocaleString('ko-KR');
+const short = (n: number) => (n >= 1e8 ? `${(n / 1e8).toFixed(1)}억` : n >= 1e4 ? `${Math.round(n / 1e4).toLocaleString('ko-KR')}만` : fmt(n));
+
+// 연도별 막대: 첫 커버 연도 ~ 올해 (커버 없는 해는 0)
+const nowYear = new Date().getFullYear();
+const ys = Object.keys(stats.years).map(Number);
+const startY = ys.length ? Math.min(...ys) : nowYear;
+const years = Array.from({ length: nowYear - startY + 1 }, (_, i) => String(startY + i));
+const max = Math.max(1, ...years.map((y) => stats.years[y] ?? 0));
+const W = 640, H = 160, PB = 22, PT = 18;
+const bw = Math.min(48, (W / years.length) * 0.6);
+const xOf = (i: number) => (W / years.length) * (i + 0.5);
+const labelEvery = Math.max(1, Math.ceil(years.length / 12));
+
+const typeName: Record<string, string> = { video: '영상', short: '쇼츠', live: '라이브' };
+const typeParts = Object.entries(stats.byType).filter(([, n]) => n > 0).map(([t, n]) => `${typeName[t] ?? t} ${fmt(n)}`);
+---
+<div class="tiles">
+  <div class="tile"><p class="tile-label">커버</p><p class="tile-num">{fmt(stats.count)}</p><p class="tile-sub">{typeParts.join(' · ') || '—'}</p></div>
+  <div class="tile"><p class="tile-label">총 조회수</p><p class="tile-num">{short(stats.views)}</p><p class="tile-sub">{fmt(stats.views)}회</p></div>
+  <div class="tile"><p class="tile-label">평균 조회수</p><p class="tile-num">{short(stats.avgViews)}</p><p class="tile-sub">영상 1개당</p></div>
+  <div class="tile"><p class="tile-label">커버 기간</p><p class="tile-num small">{stats.first ? stats.first.slice(0, 7) : '—'}</p><p class="tile-sub">{stats.last ? `최근 ${stats.last}` : ''}</p></div>
+</div>
+
+{stats.count > 0 && (
+  <div class="year-box">
+    <p class="box-title">연도별 커버 수</p>
+    <svg viewBox={`0 0 ${W} ${H}`} class="year-svg" role="img" aria-label="연도별 커버 수">
+      {years.map((y, i) => {
+        const n = stats.years[y] ?? 0;
+        const h = (n / max) * (H - PB - PT);
+        return (
+          <g>
+            <rect x={xOf(i) - bw / 2} y={H - PB - h} width={bw} height={Math.max(h, n ? 1 : 0)} rx="3" class="bar"><title>{`${y}년 ${n}개`}</title></rect>
+            {n > 0 && <text x={xOf(i)} y={H - PB - h - 5} class="bar-num">{n}</text>}
+            {i % labelEvery === 0 && <text x={xOf(i)} y={H - 6} class="bar-year">{y}</text>}
+          </g>
+        );
+      })}
+      <line x1="0" x2={W} y1={H - PB} y2={H - PB} class="axis" />
+    </svg>
+  </div>
+)}
+
+{links.length > 0 && (
+  <p class="see-all">{links.map((l) => <a href={l.href}>{l.label} →</a>)}</p>
+)}
+
+{stats.top.length > 0 && (
+  <>
+    <p class="box-title">조회수 높은 커버</p>
+    <div class="vgrid">
+      {stats.top.map((v) => (
+        <a class={`vcard${v.type === 'short' ? ' short' : ''}`} href={`${base}/videos/${v.id}`}>
+          <div class="vthumb"><img src={v.thumb} alt={v.title} loading="lazy" /></div>
+          <p class="vtitle">{v.title}</p>
+          <p class="vmeta">{fmt(v.views)}회 · {v.date}</p>
+        </a>
+      ))}
+    </div>
+    <p class="box-title">최근 커버</p>
+    <div class="vgrid">
+      {stats.recent.map((v) => (
+        <a class={`vcard${v.type === 'short' ? ' short' : ''}`} href={`${base}/videos/${v.id}`}>
+          <div class="vthumb"><img src={v.thumb} alt={v.title} loading="lazy" /></div>
+          <p class="vtitle">{v.title}</p>
+          <p class="vmeta">{fmt(v.views)}회 · {v.date}</p>
+        </a>
+      ))}
+    </div>
+  </>
+)}
+
+<style>
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .tile { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: #131318; }
+  .tile-label { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .tile-num { font-family: var(--font-display); font-size: 30px; margin: 0; line-height: 1.1; }
+  .tile-num.small { font-size: 24px; }
+  .tile-sub { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .year-box { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: #131318; margin-bottom: 16px; }
+  .box-title { font-size: 13px; font-weight: 700; margin: 24px 0 12px; }
+  .year-box .box-title { margin-top: 0; }
+  .year-svg { width: 100%; height: auto; display: block; }
+  .bar { fill: #22d3ee; }
+  .bar-num { fill: var(--ink); font-size: 11px; text-anchor: middle; }
+  .bar-year { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+  .axis { stroke: var(--line); }
+  .see-all { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; margin: 0 0 8px; }
+  .see-all a { color: var(--muted); }
+  .see-all a:hover { color: var(--ink); }
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .vcard { text-decoration: none; color: inherit; display: block; min-width: 0; }
+  .vthumb { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #1a1a1c; }
+  .vcard.short .vthumb img { object-position: center; }
+  .vthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vtitle { font-size: 12px; margin: 8px 0 2px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .vmeta { font-size: 11px; color: var(--muted); margin: 0; }
+</style>
