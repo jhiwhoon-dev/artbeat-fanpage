@@ -4,9 +4,18 @@ import StatsPanel from '../components/StatsPanel.astro';
 import { buildStats } from '../lib/stats.mjs';
 import { getViewHistory } from '../lib/viewHistory.mjs';
 import allVideos from '../data/videos.json';
-import { createArtistLookup, artistTagPaths } from '../lib/analytics.mjs';
+import { createArtistLookup, artistTagPaths, createPersonLabels, createMembersOfAct, personTagPaths } from '../lib/analytics.mjs';
 import artistRegistry from '../data/artists/artists.json';
 const artistLookup = createArtistLookup(artistRegistry);
+// 사람별 보기용 "사람::활동" 경로. 같은 문자열이 많아서 표(peopleTable)에 한 번만 두고 영상에는 번호만 넣음
+const personLabel = createPersonLabels(artistLookup);
+const membersOfAct = createMembersOfAct(artistLookup);
+const peopleTable: string[] = [];
+const peopleIdx = new Map<string, number>();
+const personIndex = (t: string) => {
+  if (!peopleIdx.has(t)) { peopleIdx.set(t, peopleTable.length); peopleTable.push(t); }
+  return peopleIdx.get(t)!;
+};
 import members from '../data/members.json';
 import contentSeriesDict from '../data/content_series.json';
 
@@ -28,6 +37,7 @@ const videosData = videos.map((v) => ({
   title: v.title,
   thumbnailUrl: v.thumbnail_url ?? null,
   groups: artistTagPaths(v, artistLookup), // 등록부 ID 기준 "상위::하위" 경로 (ID 없는 영상은 이름 태그)
+  people: personTagPaths(v, artistLookup, personLabel, membersOfAct).map(personIndex), // 사람별 보기 (peopleTable 번호)
   series: v.content_series ?? [],
   members: v.tagged_members ?? [],
   specialDancers: v.special_dancers ?? [],
@@ -118,6 +128,7 @@ function safeJson(obj) {
       <div class="mode-tabs" id="mode-tabs">
         <button class="mode-btn active" data-mode="group">그룹별</button>
         <button class="mode-btn" data-mode="series">콘텐츠별</button>
+        <button class="mode-btn" data-mode="person">사람별</button>
       </div>
       <div class="controls-right">
         <input type="text" class="title-search" id="title-search" placeholder="영상 제목 검색..." />
@@ -132,6 +143,13 @@ function safeJson(obj) {
     <!-- 그룹별 / 콘텐츠별 둘 다 같은 트리형 필터 엔진을 씀. JS가 단계별 버튼 행을 동적으로 채움 -->
     <div class="filter-panel" id="panel-group">
       <div id="group-levels"></div>
+    </div>
+
+    <!-- 사람별: 원곡 아티스트의 사람 기준 ("안유진" → IZ*ONE 활동 / IVE 활동 / 솔로). 이름 검색으로 사람을 찾음 -->
+    <div class="filter-panel" id="panel-person" style="display:none">
+      <input type="text" class="title-search person-search" id="person-search" placeholder="이름 검색 (예: 안유진)" />
+      <p class="person-hint" id="person-hint"></p>
+      <div id="person-levels"></div>
     </div>
 
     <div class="filter-panel" id="panel-series" style="display:none">
@@ -150,6 +168,7 @@ function safeJson(obj) {
 
   <script type="application/json" id="videos-data" set:html={safeJson(videosData)} />
   <script type="application/json" id="member-map-data" set:html={safeJson(memberMap)} />
+  <script type="application/json" id="people-table-data" set:html={safeJson(peopleTable)} />
   <script type="application/json" id="base-data" set:html={safeJson(base)} />
   <script type="application/json" id="series-status-data" set:html={safeJson(seriesStatusMap)} />
   <script type="application/json" id="founded-year-data" set:html={safeJson(foundedYear)} />
@@ -161,6 +180,7 @@ function safeJson(obj) {
     title: string;
     thumbnailUrl: string | null;
     groups: string[];
+    people: string[];
     series: string[];
     members: string[];
     specialDancers: string[];
@@ -174,17 +194,23 @@ function safeJson(obj) {
 
   const DATA: VideoItem[] = JSON.parse(document.getElementById('videos-data')!.textContent!);
   const MEMBER_MAP: Record<string, string> = JSON.parse(document.getElementById('member-map-data')!.textContent!);
+  // 사람별 경로는 번호로 넘어오므로 문자열로 되돌림
+  const PEOPLE_TABLE: string[] = JSON.parse(document.getElementById('people-table-data')?.textContent ?? '[]');
+  for (const v of DATA as unknown as { people: (number | string)[] }[]) v.people = (v.people ?? []).map((i) => (typeof i === 'number' ? PEOPLE_TABLE[i] : i));
   const BASE: string = JSON.parse(document.getElementById('base-data')!.textContent!);
   const SERIES_STATUS: Record<string, string> = JSON.parse(document.getElementById('series-status-data')!.textContent!);
 
   const PAGE_SIZE = 30;
   let currentPage = 1;
-  let activeMode: 'group' | 'series' = 'group';
+  type Mode = 'group' | 'series' | 'person';
+  let activeMode: Mode = 'group';
   let activeGroupPath: string[] = [];
+  let activePersonPath: string[] = [];
+  let personQuery = '';
   let activeSeriesPath: string[] = [];
   // 선택 카테고리 그래프에서 점을 클릭해 고른 연도 (예: '2023'). null이면 연도 필터 없음.
   let activeYear: string | null = null;
-  const currentPath = () => (activeMode === 'group' ? activeGroupPath : activeSeriesPath);
+  const currentPath = () => (activeMode === 'group' ? activeGroupPath : activeMode === 'person' ? activePersonPath : activeSeriesPath);
   let sortMode = 'newest';
   let titleQuery = '';
 
@@ -192,7 +218,8 @@ function safeJson(obj) {
   function currentUrlWithState(): URL {
     const url = new URL(window.location.href);
     const p = url.searchParams;
-    if (activeMode === 'series') p.set('mode', 'series'); else p.delete('mode');
+    if (activeMode !== 'group') p.set('mode', activeMode); else p.delete('mode');
+    if (activePersonPath.length) p.set('ppath', activePersonPath.join('|')); else p.delete('ppath');
     if (activeGroupPath.length) p.set('gpath', activeGroupPath.join('|')); else p.delete('gpath');
     if (activeSeriesPath.length) p.set('spath', activeSeriesPath.join('|')); else p.delete('spath');
     if (activeYear) p.set('year', activeYear); else p.delete('year');
@@ -208,7 +235,8 @@ function safeJson(obj) {
   function readUrlState() {
     const params = new URLSearchParams(window.location.search);
     return {
-      mode: (params.get('mode') === 'series' ? 'series' : 'group') as 'group' | 'series',
+      mode: (params.get('mode') === 'series' ? 'series' : params.get('mode') === 'person' ? 'person' : 'group') as Mode,
+      ppath: params.get('ppath') ? params.get('ppath')!.split('|') : [],
       gpath: params.get('gpath') ? params.get('gpath')!.split('|') : [],
       spath: params.get('spath') ? params.get('spath')!.split('|') : [],
       year: params.get('year') || '',
@@ -280,6 +308,11 @@ function safeJson(obj) {
 
   const groupTree = buildTree(DATA.map((v) => v.groups));
   const seriesTree = buildTree(DATA.map((v) => v.series));
+  const personTree = buildTree(DATA.map((v) => v.people));
+  // 사람별 첫 단계는 사람이 수백 명이라, 검색어가 없으면 영상이 많은 사람만 보여줌
+  const PERSON_TOP_N = 40;
+  const personCount = new Map<string, number>();
+  for (const v of DATA) for (const name of new Set(v.people.map((t) => splitTagLevels(t)[0]))) personCount.set(name, (personCount.get(name) ?? 0) + 1);
 
   // "기타": 탭마다 따로 판단함. 그룹별 탭의 기타 = 그룹이 비어있는 영상, 콘텐츠별 탭의 기타 = 콘텐츠가 비어있는 영상.
   // (둘 다 비어있는 영상은 두 탭의 기타에 모두 나옴.) 해당하는 영상이 하나도 없으면 그 탭의 기타 버튼은 안 보여줌.
@@ -297,7 +330,8 @@ function safeJson(obj) {
     tree: TreeNode,
     path: string[],
     onChange: (newPath: string[]) => void,
-    extraButtons: { label: string; value: string }[] = []
+    extraButtons: { label: string; value: string }[] = [],
+    showSelf = true // 사람별 보기처럼 "자기 자신만" 단계가 의미 없는 트리는 false
   ) {
     let rowsHtml = '';
     let node = tree;
@@ -315,7 +349,7 @@ function safeJson(obj) {
       // 하위 유닛이 있는 그룹(예: NCT)을 누르면, 처음엔 하위 유닛까지 포함해서 다 보여줌(=이 "전체"가 기본 활성 상태).
       // 그 아래 단계에서 "NCT"(자기 자신, 본팀만) 버튼을 따로 눌러야만 본팀만으로 좁혀짐.
       const selfHtml =
-        depth > 0 && parentLabel !== null
+        showSelf && depth > 0 && parentLabel !== null
           ? `<button class="filter-btn ${activeKeyAtDepth === EXACT_ONLY ? 'active' : ''}" data-depth="${depth}" data-value="__self__">${escapeHtml(parentLabel)}</button>`
           : '';
       const extraHtml = extras
@@ -363,6 +397,10 @@ function safeJson(obj) {
   const panelGroup = document.getElementById('panel-group');
   const panelSeries = document.getElementById('panel-series');
   const groupLevelsEl = document.getElementById('group-levels')!;
+  const panelPerson = document.getElementById('panel-person');
+  const personLevelsEl = document.getElementById('person-levels')!;
+  const personHintEl = document.getElementById('person-hint');
+  const personSearchInput = document.getElementById('person-search') as HTMLInputElement | null;
   const seriesLevelsEl = document.getElementById('series-levels')!;
   const seriesStatusEl = document.getElementById('series-status');
 
@@ -392,6 +430,33 @@ function safeJson(obj) {
       pushUrlState();
     }, groupEtcButtons);
   }
+
+  function renderPersonLevels() {
+    const q = personQuery;
+    const selected = activePersonPath[0];
+    let keys = [...personTree.keys()];
+    if (q) keys = keys.filter((k) => k.normalize('NFC').toLowerCase().includes(q) || k === selected);
+    else keys = keys.sort((a, b) => (personCount.get(b) ?? 0) - (personCount.get(a) ?? 0)).slice(0, PERSON_TOP_N).concat(selected && !keys.slice(0, PERSON_TOP_N).includes(selected) ? [selected] : []);
+    const tree: TreeNode = new Map(keys.filter((k) => personTree.has(k)).map((k) => [k, personTree.get(k)!]));
+    if (personHintEl) {
+      personHintEl.textContent = q
+        ? keys.length ? '' : '검색 결과가 없어요.'
+        : `영상이 많은 ${Math.min(PERSON_TOP_N, personTree.size)}명만 보여주고 있어요. 다른 사람은 이름으로 검색하세요.`;
+    }
+    renderLevels(personLevelsEl, tree, activePersonPath, (newPath) => {
+      activePersonPath = newPath;
+      activeYear = null;
+      currentPage = 1;
+      renderPersonLevels();
+      render();
+      pushUrlState();
+    }, [], false);
+  }
+
+  personSearchInput?.addEventListener('input', () => {
+    personQuery = personSearchInput.value.trim().normalize('NFC').toLowerCase();
+    renderPersonLevels();
+  });
 
   function renderSeriesLevels() {
     renderLevels(seriesLevelsEl, seriesTree, activeSeriesPath, (newPath) => {
@@ -501,6 +566,10 @@ function safeJson(obj) {
         if (activeGroupPath[0] === ETC_VALUE) return isEtcGroup(v);
         return v.groups.some((tag) => matchesSelection(tag, activeGroupPath));
       }
+      if (activeMode === 'person') {
+        if (activePersonPath.length === 0) return true;
+        return v.people.some((tag) => matchesSelection(tag, activePersonPath));
+      }
       if (activeSeriesPath.length === 0) return true;
       if (activeSeriesPath[0] === ETC_VALUE) return isEtcSeries(v);
       return v.series.some((tag) => matchesSelection(tag, activeSeriesPath));
@@ -545,13 +614,13 @@ function safeJson(obj) {
       selectionChartEl.innerHTML = '';
     };
 
-    const path = activeMode === 'group' ? activeGroupPath : activeSeriesPath;
+    const path = currentPath();
     if (path.length === 0) return hide();
 
     const isEtc = path[0] === ETC_VALUE;
     const matched = DATA.filter((v) => {
       if (isEtc) return activeMode === 'group' ? isEtcGroup(v) : isEtcSeries(v);
-      const tags = activeMode === 'group' ? v.groups : v.series;
+      const tags = activeMode === 'group' ? v.groups : activeMode === 'person' ? v.people : v.series;
       return tags.some((tag) => matchesSelection(tag, path));
     });
 
@@ -651,12 +720,13 @@ function safeJson(obj) {
     btn.addEventListener('click', () => {
       modeButtons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      activeMode = (btn.dataset.mode as 'group' | 'series') ?? 'group';
+      activeMode = (btn.dataset.mode as Mode) ?? 'group';
       activeYear = null;
       currentPage = 1;
 
       if (panelGroup) panelGroup.style.display = activeMode === 'group' ? '' : 'none';
       if (panelSeries) panelSeries.style.display = activeMode === 'series' ? '' : 'none';
+      if (panelPerson) panelPerson.style.display = activeMode === 'person' ? '' : 'none';
 
       render();
       pushUrlState();
@@ -683,6 +753,7 @@ function safeJson(obj) {
     activeMode = state.mode;
     activeGroupPath = state.gpath;
     activeSeriesPath = state.spath;
+    activePersonPath = state.ppath;
     // 연도 필터는 그룹/콘텐츠가 하나 선택돼 있을 때만 의미가 있음
     activeYear = /^\d{4}$/.test(state.year) && currentPath().length > 0 ? state.year : null;
     sortMode = state.sort;
@@ -692,12 +763,14 @@ function safeJson(obj) {
     modeButtons.forEach((b) => b.classList.toggle('active', b.dataset.mode === activeMode));
     if (panelGroup) panelGroup.style.display = activeMode === 'group' ? '' : 'none';
     if (panelSeries) panelSeries.style.display = activeMode === 'series' ? '' : 'none';
+    if (panelPerson) panelPerson.style.display = activeMode === 'person' ? '' : 'none';
     if (sortSelect) sortSelect.value = sortMode;
     if (titleSearchInput) titleSearchInput.value = titleQuery;
 
     updateSeriesStatus();
     renderGroupLevels();
     renderSeriesLevels();
+    renderPersonLevels();
     render();
   }
 
@@ -770,6 +843,9 @@ function safeJson(obj) {
   .mode-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
 
   .filter-panel { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .person-search { max-width: 320px; }
+  .person-hint { margin: 0; font-size: 12px; color: var(--muted); }
+  .person-hint:empty { display: none; }
 
   #group-levels, #series-levels { display: flex; flex-direction: column; gap: 10px; }
   .series-level:not(:first-child) { padding-left: 20px; border-left: 2px solid var(--line); }
