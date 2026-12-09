@@ -135,6 +135,15 @@ node scripts/artists/migrate-ids.mjs --apply --accept-short   # videos.json 에 
 
 연결이 틀린 파트는 `src/data/artists/person-overrides.json`에 `{ youtube_id, member_id, covered_member, person }`로 적으면 그 값을 우선합니다.
 
+## 자동 동기화와 ID 칸 (`scripts/sync_videos.mjs`)
+
+봇이 돌 때마다 모든 영상의 ID 칸(`covered_artists`, `role_mapping[].covered_person`)을 이름 칸과 등록부로 다시 맞춥니다. 이름 칸은 건드리지 않습니다.
+
+- 태그나 파트 이름을 손으로 고치면 다음 동기화 때 ID 칸이 따라 바뀝니다.
+- 등록부에 없는 이름·동명이인이면 그 영상의 ID 칸은 비워 두고, 실행 로그에 영상 ID를 남깁니다.
+- 변환 규칙은 `scripts/artists/resolve.mjs` 한 곳에 있고, `migrate-ids.mjs`도 같은 규칙을 씁니다.
+- 새 영상의 아티스트 태그 자동 추천은 `scripts/lib/tag-matcher.mjs` 규칙을 씁니다. 영문은 단어 경계로 찾고, 한글은 앞뒤에 다른 한글이 붙으면 제외합니다(조사만 붙은 경우는 인정, 한 글자 이름은 조사도 불가).
+
 ## 피처링 (`videos.json`의 `featuring`)
 
 피처링한 가수는 `covered_group`에 태그로 넣어서 그 가수의 개인 곡으로도 세고, 같은 이름을 `featuring`에도 적습니다.

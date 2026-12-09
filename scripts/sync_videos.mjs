@@ -4,12 +4,15 @@
 // 3) 기존 videos.json과 병합한다.
 //    - 이미 있던 영상: view_count만 갱신, content_type은 없을 때만 채움,
 //      covered_group / tagged_members 등 손으로 넣은 값은 절대 안 건드림
+//      (covered_artists / role_mapping[].covered_person ID 칸만 이름 칸과 등록부로 다시 맞춤)
 //    - 새로 발견된 영상: 제목+설명란을 스캔해서 covered_group / tagged_members를
 //      "자동 추천"으로 채워 넣음 (틀릴 수 있으니 꼭 검수 필요)
 
 import fs from "node:fs";
 import path from "node:path";
 import { snapshotDate } from "./snapshot_date.mjs";
+import { buildLooseMatcher, buildTagMatchers, suggestTags } from "./lib/tag-matcher.mjs";
+import { createResolver } from "./artists/resolve.mjs";
 
 const CHANNEL_ID = "UCgZlBRLRB1-0l-qL9BkecLQ"; // ARTBEAT (@artbeat.official)
 const UPLOADS_PLAYLIST_ID = CHANNEL_ID.replace(/^UC/, "UU");
@@ -20,6 +23,7 @@ const MEMBERS_PATH = path.join(process.cwd(), "src", "data", "members.json");
 const ARTBEAT_V_VIDEOS_PATH = path.join(process.cwd(), "src", "data", "artbeat_v_videos.json"); // 이쪽에 있는 영상은 여기(videos.json)에서 제외함
 const GROUPS_PATH = path.join(process.cwd(), "src", "data", "covered_groups.json");
 const SERIES_PATH = path.join(process.cwd(), "src", "data", "content_series.json");
+const ARTISTS_DIR = path.join(process.cwd(), "src", "data", "artists");
 const SHORTS_MAX_SECONDS = 180;
 
 if (!API_KEY) {
@@ -31,51 +35,17 @@ const members = JSON.parse(fs.readFileSync(MEMBERS_PATH, "utf-8"));
 const coveredGroups = JSON.parse(fs.readFileSync(GROUPS_PATH, "utf-8"));
 const contentSeries = JSON.parse(fs.readFileSync(SERIES_PATH, "utf-8"));
 
-// 대소문자 무시 + 공백 전부 제거 후 비교 ("New Jeans" === "newjeans") — 한글 등에 사용
-function normalize(s) {
-  return s.toLowerCase().replace(/\s+/g, "");
-}
+// 아티스트 등록부 → 영상의 ID 칸(covered_artists, role_mapping[].covered_person)을 이름 칸에 맞춰 채움.
+// 이름 칸(covered_group, covered_member)은 건드리지 않고, ID 칸만 이름 칸에서 다시 계산한다.
+const readJsonIfExists = (p, fallback) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf-8")) : fallback);
+const artistResolver = createResolver({
+  registry: JSON.parse(fs.readFileSync(path.join(ARTISTS_DIR, "artists.json"), "utf-8")),
+  overrides: readJsonIfExists(path.join(ARTISTS_DIR, "tag-overrides.json"), { overrides: [] }).overrides,
+  personOverrides: readJsonIfExists(path.join(ARTISTS_DIR, "person-overrides.json"), { overrides: [] }).overrides,
+});
 
-// 후보 문자열(그룹명/별칭) 하나에 대한 매칭 함수를 만든다.
-// - 영문/숫자/공백으로만 된 이름(예: "IVE", "New Jeans")은 "단어 경계" 매칭을 써서,
-//   "LIVE" 안의 "ive"처럼 다른 단어 속에 우연히 낀 경우를 걸러낸다.
-//   여러 단어(New Jeans)는 단어 사이에 공백이 있어도/없어도 매칭되게 \s*를 넣는다.
-// - 한글 등 그 외 이름은 기존처럼 공백 무시 부분일치를 그대로 쓴다 (오탐 위험이 낮음).
-function buildMatcher(candidate) {
-  const isAsciiOnly = /^[\x00-\x7F\s]+$/.test(candidate);
-  if (isAsciiOnly) {
-    const pattern = candidate
-      .trim()
-      .split(/\s+/)
-      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-      .join("\\s*");
-    const re = new RegExp(`\\b${pattern}\\b`, "i");
-    return (text) => re.test(text);
-  }
-  const norm = normalize(candidate);
-  return (text) => normalize(text).includes(norm);
-}
-
-// covered_groups.json / content_series.json처럼 [{name, aliases}] 형태의 "태그 사전"을
-// 매칭 함수 목록으로 미리 변환해두는 공용 헬퍼 (그룹, 콘텐츠 시리즈 둘 다 이걸로 처리)
-function buildTagMatchers(tagList) {
-  return tagList.map((t) => ({
-    name: t.name,
-    matchers: [t.name, ...(t.aliases ?? [])].map(buildMatcher),
-  }));
-}
-
-// 텍스트 안에서 사전에 등록된 태그(그룹 또는 콘텐츠 시리즈)를 찾아서 추천
-function suggestTags(text, tagMatchers) {
-  const found = [];
-  for (const t of tagMatchers) {
-    if (t.matchers.some((match) => match(text))) {
-      found.push(t.name);
-    }
-  }
-  return found;
-}
-
+// 태그 사전에서 이름 찾기 규칙은 lib/tag-matcher.mjs에 있음
+// (영문은 단어 경계, 한글은 앞뒤에 다른 한글이 붙으면 제외하되 조사는 허용)
 const groupMatchers = buildTagMatchers(coveredGroups);
 
 // 콘텐츠 시리즈는 그룹과 달리 규칙이 더 복잡해서(겹치는 시리즈 배제, 위치태그 필요, 시즌/하위그룹 추출)
@@ -88,7 +58,7 @@ function suggestContentSeries(title) {
     if (s.exclusiveGroup && consumedGroups.has(s.exclusiveGroup)) continue;
 
     const candidates = s.titleContains ?? [s.name];
-    let matched = candidates.some((c) => buildMatcher(c)(title));
+    let matched = candidates.some((c) => buildLooseMatcher(c)(title));
 
     if (matched && s.requiresLocationTag) {
       matched = /@\S+/.test(title); // "@홍대" 같은 위치 태그가 있어야만 인정
@@ -103,7 +73,7 @@ function suggestContentSeries(title) {
       const seasonMatch = title.match(/S(\d{1,3})\b/i);
       if (seasonMatch) tagName = `${s.name} S${seasonMatch[1]}`;
     } else if (s.subgroups && s.subgroups.length > 0) {
-      const sub = s.subgroups.find((g) => buildMatcher(g)(title));
+      const sub = s.subgroups.find((g) => buildLooseMatcher(g)(title));
       if (sub) tagName = `${s.name}::${sub}`;
     }
 
@@ -409,6 +379,19 @@ async function main() {
       privacy_status: d ? d.privacy_status : "public",
     };
   });
+
+  // 등록부 ID 칸 맞추기 (새 영상 포함). 이름 칸이 등록부로 다 정해지지 않으면 ID 칸은 비워 둠
+  let idChanged = 0;
+  const idMissing = [];
+  for (const v of merged) {
+    if (artistResolver.applyIds(v)) idChanged++;
+    if (artistResolver.videoIds(v).artists === null) idMissing.push(`${v.youtube_id} ${v.covered_group.join(", ")}`);
+  }
+  console.log(`ID 칸 갱신: ${idChanged}개 영상`);
+  if (idMissing.length) {
+    console.log(`아티스트 ID를 정하지 못한 영상 ${idMissing.length}개 (등록부에 없거나 동명이인 — node scripts/artists/migrate-ids.mjs 리포트 참고):`);
+    for (const line of idMissing.slice(0, 20)) console.log(`  ${line}`);
+  }
 
   flushSnapshots(); // 이번 실행에서 모아둔 연도별 조회수/좋아요 스냅샷을 파일로 저장
   fs.writeFileSync(VIDEOS_PATH, JSON.stringify(merged, null, 2) + "\n", "utf-8");
