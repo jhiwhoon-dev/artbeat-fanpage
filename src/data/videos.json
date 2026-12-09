@@ -89253,6 +89253,9 @@
       "마크리",
       "해찬"
     ],
+    "featuring": [
+      "해찬"
+    ],
     "tagged_members": [
       "kim-taehwan",
       "chae-yunsu"
@@ -89931,7 +89934,13 @@
   {
     "youtube_id": "VZAeF_ZmjKE",
     "title": "#윤수 'MARK - +82 Pressin' Dance Cover #Yunsu",
-    "covered_group": [],
+    "covered_group": [
+      "마크리",
+      "해찬"
+    ],
+    "featuring": [
+      "해찬"
+    ],
     "tagged_members": [
       "chae-yunsu"
     ],
@@ -89943,7 +89952,11 @@
     "duration_seconds": 24,
     "has_captions": false,
     "thumbnail_url": "https://i.ytimg.com/vi/VZAeF_ZmjKE/maxresdefault.jpg",
-    "privacy_status": "public"
+    "privacy_status": "public",
+    "covered_artists": [
+      "mark-lee",
+      "haechan"
+    ]
   },
   {
     "youtube_id": "nxAIpE8nm-I",
@@ -92572,7 +92585,13 @@
   {
     "youtube_id": "zGLqLY6jBsA",
     "title": "#태환 'MARK - +82 Pressin' Dance Cover #Taehwan",
-    "covered_group": [],
+    "covered_group": [
+      "마크리",
+      "해찬"
+    ],
+    "featuring": [
+      "해찬"
+    ],
     "tagged_members": [
       "kim-taehwan"
     ],
@@ -92584,7 +92603,11 @@
     "duration_seconds": 24,
     "has_captions": false,
     "thumbnail_url": "https://i.ytimg.com/vi/zGLqLY6jBsA/maxresdefault.jpg",
-    "privacy_status": "public"
+    "privacy_status": "public",
+    "covered_artists": [
+      "mark-lee",
+      "haechan"
+    ]
   },
   {
     "youtube_id": "9haJAdYwFKI",
@@ -149843,6 +149866,9 @@
       "LISA",
       "태양"
     ],
+    "featuring": [
+      "LISA"
+    ],
     "tagged_members": [
       "chae-yunsu",
       "yuna"
@@ -149876,6 +149902,9 @@
       "LISA",
       "태양"
     ],
+    "featuring": [
+      "LISA"
+    ],
     "tagged_members": [
       "chae-yunsu",
       "yuna"
@@ -149908,6 +149937,9 @@
     "covered_group": [
       "LISA",
       "태양"
+    ],
+    "featuring": [
+      "LISA"
     ],
     "tagged_members": [
       "chae-yunsu",
@@ -174238,6 +174270,9 @@
       "싸이",
       "SUGA"
     ],
+    "featuring": [
+      "SUGA"
+    ],
     "tagged_members": [
       "lee-sieun",
       "kwon-dohyun"
@@ -178365,6 +178400,9 @@
       "싸이",
       "SUGA"
     ],
+    "featuring": [
+      "SUGA"
+    ],
     "tagged_members": [
       "lee-sieun",
       "kwon-dohyun"
@@ -180396,6 +180434,9 @@
       "싸이",
       "SUGA"
     ],
+    "featuring": [
+      "SUGA"
+    ],
     "tagged_members": [
       "seo-danbi",
       "jeong-hyungwoo",
@@ -181634,6 +181675,9 @@
       "싸이",
       "SUGA"
     ],
+    "featuring": [
+      "SUGA"
+    ],
     "tagged_members": [
       "lee-sieun",
       "kwon-dohyun"
@@ -181686,6 +181730,9 @@
     "title": "[AB x 청양군] 싸이 PSY - That That (feat. SUGA of BTS) | 커버댄스 Dance Cover",
     "covered_group": [
       "싸이",
+      "SUGA"
+    ],
+    "featuring": [
       "SUGA"
     ],
     "tagged_members": [
@@ -245492,7 +245539,11 @@
     "youtube_id": "CaAHtyy_Ivk",
     "title": "[여기서요?] BTS 방탄소년단 - Boy With Luv 작은 것들을 위한 시 (feat. Halsey) | 커버댄스 DANCE COVER | KPOP IN PUBLIC",
     "covered_group": [
-      "방탄소년단"
+      "방탄소년단",
+      "Halsey"
+    ],
+    "featuring": [
+      "Halsey"
     ],
     "tagged_members": [
       "yun-jihong",
@@ -245560,7 +245611,8 @@
     "thumbnail_url": "https://i.ytimg.com/vi/CaAHtyy_Ivk/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "bts"
+      "bts",
+      "halsey"
     ]
   },
   {
@@ -245642,7 +245694,11 @@
     "youtube_id": "YjiVrcBsbDI",
     "title": "[AB] BTS 방탄소년단 - Boy With Luv 작은 것들을 위한 시 (feat.Halsey) | 커버댄스 DANCE COVER_",
     "covered_group": [
-      "방탄소년단"
+      "방탄소년단",
+      "Halsey"
+    ],
+    "featuring": [
+      "Halsey"
     ],
     "tagged_members": [
       "yun-jihong",
@@ -245714,7 +245770,8 @@
     "thumbnail_url": "https://i.ytimg.com/vi/YjiVrcBsbDI/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "bts"
+      "bts",
+      "halsey"
     ]
   },
   {

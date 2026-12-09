@@ -134,3 +134,15 @@ node scripts/artists/migrate-ids.mjs --apply --accept-short   # videos.json 에 
 ```
 
 연결이 틀린 파트는 `src/data/artists/person-overrides.json`에 `{ youtube_id, member_id, covered_member, person }`로 적으면 그 값을 우선합니다.
+
+## 피처링 (`videos.json`의 `featuring`)
+
+피처링한 가수는 `covered_group`에 태그로 넣어서 그 가수의 개인 곡으로도 세고, 같은 이름을 `featuring`에도 적습니다.
+
+```json
+"covered_group": ["싸이", "SUGA"],
+"featuring": ["SUGA"]
+```
+
+- 사이트의 성별 집계는 `featuring`에 적힌 가수를 빼고 메인 아티스트 기준으로 정합니다.
+- 그 외 집계(아티스트별 영상 수, 사람별 보기 등)에는 피처링 가수도 포함됩니다.

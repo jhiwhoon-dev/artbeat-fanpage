@@ -176,14 +176,19 @@ export function createMembersOfAct(lookup) {
 
 /**
  * 영상 하나의 커버 성별: 'F' | 'M' | 'X'(혼성) | 'U'(미분류) | ''(커버 태그 없음)
+ * 피처링 가수(featuring 칸)도 빼고 메인 아티스트 기준으로 정함.
  * 프로그램 태그(예: 스트릿 월드 파이터)는 무대의 출처일 뿐이라, 다른 아티스트 태그가 있으면 성별 판단에서 뺌.
  * 프로그램 태그만 있으면 그 프로그램의 성별(없으면 미분류).
  */
 export function videoGender(v, lookup) {
   const all = videoArtists(v, lookup);
   if (!all.length) return '';
-  const nonProgram = all.filter((a) => a.type !== 'program');
-  const list = nonProgram.length ? nonProgram : all;
+  // 피처링 가수(영상의 featuring 칸에 적힌 이름)는 성별 판단에서 뺌 — 메인 아티스트 기준
+  const featured = new Set((v.featuring ?? []).flatMap((n) => splitTag(n).map((p) => idOfPiece(p, lookup)).filter(Boolean)));
+  const main = all.filter((a) => !(a.id && featured.has(a.id)));
+  const base = main.length ? main : all;
+  const nonProgram = base.filter((a) => a.type !== 'program');
+  const list = nonProgram.length ? nonProgram : base;
   const set = new Set(list.map((a) => a.gender ?? 'U'));
   if (set.has('U')) return 'U';
   if (set.has('X') || (set.has('F') && set.has('M'))) return 'X';

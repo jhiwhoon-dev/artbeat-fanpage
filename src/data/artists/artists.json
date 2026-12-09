@@ -3216,6 +3216,19 @@
         "아이린 슬기 카리나 윈터"
       ],
       "note": "Red Velvet 아이린·슬기, aespa 카리나·윈터 프로젝트 (Chu~♡)"
+    },
+    {
+      "id": "halsey",
+      "name": "Halsey",
+      "label": "Halsey",
+      "type": "solo",
+      "gender": "F",
+      "aliases": [
+        "Halsey",
+        "홀지",
+        "할시"
+      ],
+      "note": "방탄소년단 Boy With Luv 피처링"
     }
   ],
   "people": [
