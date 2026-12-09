@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import allVideos from '../data/videos.json';
+import { createArtistLookup, artistTagPaths } from '../lib/analytics.mjs';
+import artistRegistry from '../data/artists/artists.json';
+const artistLookup = createArtistLookup(artistRegistry);
 import members from '../data/members.json';
 import liveStatus from '../data/live_status.json';
 import contentSeriesDict from '../data/content_series.json';
@@ -22,7 +25,7 @@ const videosData = videos.map((v) => ({
   id: v.youtube_id,
   title: v.title,
   thumbnailUrl: v.thumbnail_url ?? null,
-  groups: v.covered_group ?? [],
+  groups: artistTagPaths(v, artistLookup), // 등록부 ID 기준 "상위::하위" 경로 (ID 없는 영상은 이름 태그)
   series: v.content_series ?? [],
   members: v.tagged_members ?? [],
   specialDancers: v.special_dancers ?? [],

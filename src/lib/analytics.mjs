@@ -75,6 +75,34 @@ export function splitTag(tag) {
     });
 }
 
+// ───────── 목록·상세 페이지용 태그 경로 ─────────
+// 화면의 그룹 필터 트리는 "상위::하위" 문자열을 씀 (예: "NCT::NCT DREAM").
+// 등록부의 상위 관계(유닛 → 그룹, 팀 → 프로그램)와 표시 이름으로 이 문자열을 만듦.
+
+/** act ID → "상위::…::자기" 표시 경로 */
+export function actPath(id, lookup) {
+  const chain = [];
+  for (let cur = id, guard = 0; cur && guard < 6; cur = lookup.parentOf(cur), guard++) chain.unshift(lookup.labelOf(cur));
+  return chain.join('::');
+}
+
+/** 영상의 그룹 태그 경로 목록. covered_artists가 없는 영상은 이름 태그를 그대로 씀 */
+export function artistTagPaths(v, lookup) {
+  if (!Array.isArray(v.covered_artists)) return v.covered_group ?? [];
+  return [...new Set(v.covered_artists.map((id) => actPath(id, lookup)))];
+}
+
+/** role_mapping 한 줄의 그룹 태그 경로. 정하지 못하면 적힌 이름 그대로 */
+export function roleTagPath(v, rm, lookup) {
+  const tag = rm.covered_group ?? '';
+  const pieces = splitTag(tag);
+  if (pieces.length !== 1) return tag;
+  let id = idOfPiece(pieces[0], lookup);
+  // 직접 지정(tag-overrides)으로 영상의 아티스트가 바뀐 경우: 영상에 아티스트가 하나뿐이면 그걸 따름
+  if (Array.isArray(v.covered_artists) && v.covered_artists.length === 1 && !(id && v.covered_artists.includes(id))) id = v.covered_artists[0];
+  return id ? actPath(id, lookup) : tag;
+}
+
 /**
  * 영상 하나의 커버 성별: 'F' | 'M' | 'X'(혼성) | 'U'(미분류) | ''(커버 태그 없음)
  * 프로그램 태그(예: 스트릿 월드 파이터)는 무대의 출처일 뿐이라, 다른 아티스트 태그가 있으면 성별 판단에서 뺌.
