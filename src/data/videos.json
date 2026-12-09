@@ -65,7 +65,10 @@
     "duration_seconds": 19,
     "has_captions": false,
     "thumbnail_url": "https://i.ytimg.com/vi/ibeBDsAiX_k/maxresdefault.jpg",
-    "privacy_status": "public"
+    "privacy_status": "public",
+    "covered_artists": [
+      "txt"
+    ]
   },
   {
     "youtube_id": "wndDm01pK1Q",
@@ -76032,7 +76035,7 @@
     "youtube_id": "mx_N05lOR78",
     "title": "#윤수 '호시X우지 (SEVENTEEN) - ECHO! (Prod. WOOZI)' Dance Cover #Yunsu",
     "covered_group": [
-      "세븐틴::호시 × 우지"
+      "세븐틴::호시X우지"
     ],
     "tagged_members": [
       "chae-yunsu"
@@ -76047,8 +76050,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/mx_N05lOR78/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "hoshi",
-      "woozi"
+      "hoshi-woozi"
     ]
   },
   {
@@ -90554,7 +90556,7 @@
     "youtube_id": "i8nYnNU0HuU",
     "title": "#서아 #주연 '호시X우지 (SEVENTEEN) - 동갑내기' Dance Cover #Seoa #Jooyeon",
     "covered_group": [
-      "세븐틴::호시 × 우지"
+      "세븐틴::호시X우지"
     ],
     "tagged_members": [
       "bang-jooyeon",
@@ -90570,8 +90572,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/i8nYnNU0HuU/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "hoshi",
-      "woozi"
+      "hoshi-woozi"
     ]
   },
   {
@@ -90777,7 +90778,7 @@
     "youtube_id": "yaxb6v6x5tM",
     "title": "#태환 #윤수 '호시X우지 (SEVENTEEN) - 동갑내기' Dance Cover #Taehwan #Yunsu",
     "covered_group": [
-      "세븐틴::호시 × 우지"
+      "세븐틴::호시X우지"
     ],
     "tagged_members": [
       "kim-taehwan",
@@ -90793,8 +90794,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/yaxb6v6x5tM/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "hoshi",
-      "woozi"
+      "hoshi-woozi"
     ]
   },
   {
@@ -91914,7 +91914,7 @@
     "youtube_id": "ST5CCucFvyo",
     "title": "#환희 #서아 '호시X우지 (SEVENTEEN) - STUPID IDIOT' Dance Cover #Hwanhee #Seoa",
     "covered_group": [
-      "세븐틴::호시 × 우지"
+      "세븐틴::호시X우지"
     ],
     "tagged_members": [
       "yang-hwanhee",
@@ -91930,8 +91930,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/ST5CCucFvyo/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "hoshi",
-      "woozi"
+      "hoshi-woozi"
     ]
   },
   {
@@ -92749,7 +92748,7 @@
     "youtube_id": "0uGsd4Hf1_w",
     "title": "#동훈 #대현 '호시X우지 (SEVENTEEN) - 동갑내기' Dance Cover #Donghun #Daehyeon",
     "covered_group": [
-      "세븐틴::호시 × 우지"
+      "세븐틴::호시X우지"
     ],
     "tagged_members": [
       "lim-donghun",
@@ -92765,8 +92764,7 @@
     "thumbnail_url": "https://i.ytimg.com/vi/0uGsd4Hf1_w/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "hoshi",
-      "woozi"
+      "hoshi-woozi"
     ]
   },
   {

@@ -3188,6 +3188,21 @@
         "SGF"
       ],
       "note": "Mnet 댄스 프로그램. ITZY Weapon 스걸파 버전처럼 크루 안무를 커버한 영상의 파트 이름"
+    },
+    {
+      "id": "hoshi-woozi",
+      "name": "호시X우지",
+      "label": "호시X우지",
+      "type": "unit",
+      "gender": "M",
+      "parent": "seventeen",
+      "aliases": [
+        "호시X우지",
+        "호시 X 우지",
+        "HOSHI X WOOZI",
+        "HOSHIXWOOZI"
+      ],
+      "note": "SEVENTEEN 호시·우지 유닛 (동갑내기, STUPID IDIOT 등)"
     }
   ],
   "people": [
@@ -5070,6 +5085,11 @@
           "act": "seventeen",
           "from": "2015-05",
           "to": null
+        },
+        {
+          "act": "hoshi-woozi",
+          "from": null,
+          "to": null
         }
       ],
       "solo": "woozi",
@@ -6837,6 +6857,11 @@
         {
           "act": "bss",
           "from": "2018-03",
+          "to": null
+        },
+        {
+          "act": "hoshi-woozi",
+          "from": null,
           "to": null
         }
       ],
