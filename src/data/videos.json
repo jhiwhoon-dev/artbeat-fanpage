@@ -2,8 +2,12 @@
   {
     "youtube_id": "qKbwNHURQtk",
     "title": "내가 연애 못 하는 이유가 뭘까 #연애의조건 #세인 #Sein",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "BESTie"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "jang-sein"
     ],
@@ -25,8 +29,12 @@
   {
     "youtube_id": "0lIpVrPYtwU",
     "title": "난 그런 남자가 좋더라 #연애의조건 #정희 #Jeonghee",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "BESTie"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "lee-jeonghee"
     ],
@@ -48,8 +56,12 @@
   {
     "youtube_id": "I7tqDrQ3BCc",
     "title": "으른여자의 돌핀팬츠🥵 #연애의조건 #유화 #Yuwha",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "BESTie"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "jeong-yoojin"
     ],
@@ -71,11 +83,14 @@
   {
     "youtube_id": "Xsj63QWjLSM",
     "title": "저 반지 좋아해여😆 #연애의조건 #선우 #SeonU",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "BESTie"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "lee-seonu",
-      "choi-sunwoo"
+      "lee-seonu"
     ],
     "ads": [],
     "sponsors": [],
@@ -95,22 +110,44 @@
   {
     "youtube_id": "sEvUygn9JLk",
     "title": "베스티 BESTie - 연애의 조건 Love Options | Dance Practice",
-    "covered_group": [],
+    "covered_group": [
+      "BESTie"
+    ],
     "content_series": [
-      "AB PRACTICE"
+      "AB PRACTICE::2026y"
     ],
     "tagged_members": [
-      "jang-sein",
       "jeong-yoojin",
-      "lee-jeonghee",
+      "jang-sein",
       "lee-seonu",
-      "choi-sunwoo"
+      "lee-jeonghee"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "jeong-yoojin",
+        "covered_group": "BESTie",
+        "covered_member": "다혜"
+      },
+      {
+        "member_id": "jang-sein",
+        "covered_group": "BESTie",
+        "covered_member": "유지"
+      },
+      {
+        "member_id": "lee-seonu",
+        "covered_group": "BESTie",
+        "covered_member": "혜령"
+      },
+      {
+        "member_id": "lee-jeonghee",
+        "covered_group": "BESTie",
+        "covered_member": "혜연"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-10",
     "content_type": "video",
@@ -124,9 +161,18 @@
   {
     "youtube_id": "w_SOPCDV_es",
     "title": "내 성격 받아줄 남자 찾습니다 #연애의조건 #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "BESTie"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "jeong-yoojin",
+      "jang-sein",
+      "lee-seonu",
+      "lee-jeonghee"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -145,9 +191,18 @@
   {
     "youtube_id": "9tU1E0wg4Fs",
     "title": "저 별로 바라는 거 없어요 (아님) #연애의조건 #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "BESTie"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "jeong-yoojin",
+      "jang-sein",
+      "lee-seonu",
+      "lee-jeonghee"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -166,9 +221,18 @@
   {
     "youtube_id": "eny9Zg7MJtQ",
     "title": "홍대에 으른여자들 떴다 #연애의조건 #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "BESTie"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "jeong-yoojin",
+      "jang-sein",
+      "lee-seonu",
+      "lee-jeonghee"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -187,21 +251,44 @@
   {
     "youtube_id": "1QYyLBU6PHk",
     "title": "[여기서요?] 베스티 BESTie - 연애의 조건 Love Options | 커버댄스 Dance Cover",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "BESTie"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
     "tagged_members": [
-      "jang-sein",
-      "kim-chan",
       "jeong-yoojin",
-      "lee-jeonghee",
+      "jang-sein",
       "lee-seonu",
-      "choi-sunwoo"
+      "lee-jeonghee"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "jeong-yoojin",
+        "covered_group": "BESTie",
+        "covered_member": "다혜"
+      },
+      {
+        "member_id": "jang-sein",
+        "covered_group": "BESTie",
+        "covered_member": "유지"
+      },
+      {
+        "member_id": "lee-seonu",
+        "covered_group": "BESTie",
+        "covered_member": "혜령"
+      },
+      {
+        "member_id": "lee-jeonghee",
+        "covered_group": "BESTie",
+        "covered_member": "혜연"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-09",
     "content_type": "video",
@@ -245,7 +332,9 @@
     "title": "[🛜AB:감독쓰 라이브] Help me develop a live translation feature",
     "covered_group": [],
     "content_series": [],
-    "tagged_members": [],
+    "tagged_members": [
+      "kim-junseok"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -264,9 +353,18 @@
   {
     "youtube_id": "IB5szse4bnA",
     "title": "반지는 준비했어?💍 #연애의조건 #릴레이댄스 #relaydance",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "BESTie"
+    ],
+    "content_series": [
+      "릴레이 댄스::2026y"
+    ],
+    "tagged_members": [
+      "jeong-yoojin",
+      "jang-sein",
+      "lee-seonu",
+      "lee-jeonghee"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -288,10 +386,11 @@
     "covered_group": [
       "투모로우바이투게더"
     ],
-    "content_series": [],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "jeong-hyeonchang",
-      "kim-chan"
+      "jeong-hyeonchang"
     ],
     "ads": [],
     "sponsors": [],
@@ -315,8 +414,7 @@
     "youtube_id": "wndDm01pK1Q",
     "title": "신입 잠금해제 🔓 'NCT 127 - Pinata' #지모 #Jimo",
     "covered_group": [
-      "NCT",
-      "NCT 127"
+      "NCT::NCT 127"
     ],
     "content_series": [],
     "tagged_members": [
@@ -345,9 +443,11 @@
     "youtube_id": "37rYpc9d4S4",
     "title": "저 키가 몇인것 같아요? #AngelBite #용현 #Yonghyeon",
     "covered_group": [
-      "키"
+      "투모로우바이투게더"
     ],
-    "content_series": [],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "kim-yonghyeon"
     ],
@@ -372,8 +472,12 @@
   {
     "youtube_id": "PtulP7rUZnc",
     "title": "퀭한 컨셉이라면 맡겨주세여 #AngelBite #환희 #Hwanhee",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "투모로우바이투게더"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "yang-hwanhee"
     ],
@@ -395,10 +499,14 @@
   {
     "youtube_id": "55nawzzcobg",
     "title": "내 이름을 불러줘 #AngelBite #유민 #Yumin",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "투모로우바이투게더"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "min"
+      "lee-yoobin"
     ],
     "ads": [],
     "sponsors": [],
@@ -418,8 +526,12 @@
   {
     "youtube_id": "AR4jLQ5u-ns",
     "title": "등짝이 멋있는 남자 #AngelBite #지호 #Jiho",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "투모로우바이투게더"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "hwang-jiho"
     ],
@@ -441,8 +553,12 @@
   {
     "youtube_id": "hWmwCd1UvG8",
     "title": "무표정으로 뛰쳐나와 #AngelBite #성운 #Seongwoon",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "투모로우바이투게더"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "kang-seongwoon"
     ],
@@ -468,14 +584,46 @@
       "투모로우바이투게더"
     ],
     "content_series": [
-      "AB PRACTICE"
+      "AB PRACTICE::2026y"
     ],
-    "tagged_members": [],
+    "tagged_members": [
+      "kang-seongwoon",
+      "lee-yoobin",
+      "hwang-jiho",
+      "yang-hwanhee",
+      "kim-yonghyeon"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "kang-seongwoon",
+        "covered_group": "투모로우바이투게더",
+        "covered_member": "범규"
+      },
+      {
+        "member_id": "lee-yoobin",
+        "covered_group": "투모로우바이투게더",
+        "covered_member": "수빈"
+      },
+      {
+        "member_id": "hwang-jiho",
+        "covered_group": "투모로우바이투게더",
+        "covered_member": "연준"
+      },
+      {
+        "member_id": "yang-hwanhee",
+        "covered_group": "투모로우바이투게더",
+        "covered_member": "태현"
+      },
+      {
+        "member_id": "kim-yonghyeon",
+        "covered_group": "투모로우바이투게더",
+        "covered_member": "휴닝카이"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-05",
     "content_type": "short",
@@ -492,9 +640,19 @@
   {
     "youtube_id": "08e0b8u16_0",
     "title": "뭣도 없어도 너랑 있고 싶은걸 #AngelBite #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "투모로우바이투게더"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "kang-seongwoon",
+      "lee-yoobin",
+      "hwang-jiho",
+      "yang-hwanhee",
+      "kim-yonghyeon"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -513,9 +671,19 @@
   {
     "youtube_id": "OVM27qNrj3M",
     "title": "홍대에 누워서 추는 춤 #AngelBite #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "투모로우바이투게더"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "kang-seongwoon",
+      "lee-yoobin",
+      "hwang-jiho",
+      "yang-hwanhee",
+      "kim-yonghyeon"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -535,30 +703,49 @@
     "youtube_id": "YI8zFwAOuVM",
     "title": "[여기서요?] TXT - Angel Bite | 커버댄스 Dance Cover @홍대",
     "covered_group": [
-      "YEONJUN",
-      "카이",
       "투모로우바이투게더"
     ],
     "content_series": [
-      "여기서요?"
+      "여기서요?::2026y"
     ],
     "tagged_members": [
-      "hwang-jiho",
-      "kang-taehyun",
-      "yang-hwanhee",
-      "kim-chan",
-      "kim-yonghyeon",
       "kang-seongwoon",
-      "kim-suvin",
-      "soobin",
-      "park-subin",
-      "min"
+      "lee-yoobin",
+      "hwang-jiho",
+      "yang-hwanhee",
+      "kim-yonghyeon"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "kang-seongwoon",
+        "covered_group": "투모로우바이투게더",
+        "covered_member": "범규"
+      },
+      {
+        "member_id": "lee-yoobin",
+        "covered_group": "투모로우바이투게더",
+        "covered_member": "수빈"
+      },
+      {
+        "member_id": "hwang-jiho",
+        "covered_group": "투모로우바이투게더",
+        "covered_member": "연준"
+      },
+      {
+        "member_id": "yang-hwanhee",
+        "covered_group": "투모로우바이투게더",
+        "covered_member": "태현"
+      },
+      {
+        "member_id": "kim-yonghyeon",
+        "covered_group": "투모로우바이투게더",
+        "covered_member": "휴닝카이"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-04",
     "content_type": "video",
@@ -569,17 +756,25 @@
     "thumbnail_url": "https://i.ytimg.com/vi/YI8zFwAOuVM/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "yeonjun",
-      "kai",
       "txt"
     ]
   },
   {
     "youtube_id": "5tqTureV7eQ",
     "title": "어디 한번 깨물어볼까🪽 #AngelBite #릴레이댄스 #relaydance",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "투모로우바이투게더"
+    ],
+    "content_series": [
+      "릴레이 댄스::2026y"
+    ],
+    "tagged_members": [
+      "kang-seongwoon",
+      "lee-yoobin",
+      "hwang-jiho",
+      "yang-hwanhee",
+      "kim-yonghyeon"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -627,7 +822,9 @@
   {
     "youtube_id": "arIq0eL3JGA",
     "title": "벌써 크리스마스가 코앞이야🎄 '채령 - Lovesick' #가은 #Gaeun",
-    "covered_group": [],
+    "covered_group": [
+      "채령"
+    ],
     "content_series": [],
     "tagged_members": [
       "lee-gaeun"
