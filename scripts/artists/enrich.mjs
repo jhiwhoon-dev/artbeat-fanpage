@@ -368,7 +368,9 @@ async function main() {
         if (entry.wikidata?.mbid) {
           group = await mbGroup(entry.wikidata.mbid);
           how = 'wikidata';
-        } else {
+          if (!group) entry.notes.push(`Wikidata에 적힌 MusicBrainz ID(${entry.wikidata.mbid})가 MusicBrainz에 없음 — 이름으로 검색`);
+        }
+        if (!group) {
           // Wikidata에 없으면 이름으로 검색해서 멤버가 가장 많이 겹치는 그룹
           const seen = new Set();
           let best = null;
@@ -384,6 +386,7 @@ async function main() {
           }
           if (best && (best.score > 0 || !(membersOf.get(a.id) ?? []).length)) { group = best.g; how = 'search'; }
           else if (best) entry.notes.push(`MusicBrainz 검색 결과가 있지만 멤버가 겹치지 않아 건너뜀 (${best.g.name})`);
+          else entry.notes.push('MusicBrainz에서 찾지 못함');
         }
         if (group) {
           // 짝이 안 지어진 멤버와, 본명이 비어 있는 사람은 별칭(본명 포함)을 더 받아 다시 비교
