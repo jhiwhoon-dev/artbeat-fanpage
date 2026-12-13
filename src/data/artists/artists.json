@@ -1482,7 +1482,7 @@
       "id": "say-my-name",
       "name": "Say My Name",
       "label": "Say My Name",
-      "type": "project",
+      "type": "group",
       "gender": "F",
       "aliases": [
         "Say My Name",
