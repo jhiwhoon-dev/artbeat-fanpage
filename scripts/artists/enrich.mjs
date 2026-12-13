@@ -64,14 +64,20 @@ async function request(url, { body = null, accept = 'application/json', mb = fal
       continue;
     }
     if (res.status === 404) { fs.writeFileSync(file, 'null'); return null; }
-    if (res.status === 429 || res.status >= 500) {
+    if (res.status === 429 || res.status === 503 || (res.status >= 500 && attempt < 2)) {
       const ra = Number(res.headers.get('retry-after'));
-      const wait = Number.isFinite(ra) && ra > 0 ? ra * 1000 : 2000 * 2 ** attempt;
-      log(`  ! ${res.status} 응답 — ${Math.round(wait / 1000)}초 후 재시도`);
+      const wait = Number.isFinite(ra) && ra > 0 ? ra * 1000 : 3000 * 2 ** attempt;
+      const text = res.status === 500 ? ' ' + (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160) : '';
+      log(`  ! ${res.status} 응답 — ${Math.round(wait / 1000)}초 후 재시도${text}`);
       await sleep(wait);
       continue;
     }
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText}: ${url.slice(0, 120)}`);
+    if (!res.ok) {
+      // Wikidata는 질의 오류·시간 초과도 500으로 돌려줌 → 본문 앞부분을 보여 줌
+      const text = (await res.text().catch(() => '')).replace(/\s+/g, ' ');
+      const hint = /TimeoutException/.test(text) ? '질의 시간 초과' : text.slice(0, 300);
+      throw new Error(`${res.status} ${res.statusText} — ${hint}`);
+    }
     const data = await res.json();
     fs.writeFileSync(file, JSON.stringify(data));
     return data;
@@ -155,32 +161,46 @@ async function wdFindGroups(acts) {
     nameToActs.get(n).add(a.id);
   }
   const names = [...nameToActs.keys()];
-  const found = new Map(); // actId → Map(qid → {qid, mbid, label})
-  const BATCH = 50;
+  const found = new Map(); // actId → Map(qid → {qid, mbid, label, types})
+  const BATCH = 25;
   for (let i = 0; i < names.length; i += BATCH) {
     const chunk = names.slice(i, i + BATCH);
     const values = chunk.flatMap((n) => LANGS.map((l) => `${lit(n)}@${l}`)).join(' ');
     log(`  Wikidata 그룹 검색 ${Math.min(i + BATCH, names.length)}/${names.length}`);
-    const rows = await sparql(`SELECT DISTINCT ?item ?name ?mbid ?label WHERE {
+    const rows = await sparql(`SELECT DISTINCT ?item ?name ?type ?mbid WHERE {
   VALUES ?name { ${values} }
   ?item rdfs:label|skos:altLabel ?name .
-  ?item wdt:P31/wdt:P279* wd:Q215380 .
-  hint:Prior hint:runLast true .
+  ?item wdt:P31 ?type .
   OPTIONAL { ?item wdt:P434 ?mbid }
-  OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") }
 }`);
     for (const r of rows) {
       const n = r.name.value;
       for (const actId of nameToActs.get(n) ?? []) {
         if (!found.has(actId)) found.set(actId, new Map());
         const q = qid(r.item.value);
-        const cur = found.get(actId).get(q) ?? { qid: q, mbid: null, label: null };
+        const cur = found.get(actId).get(q) ?? { qid: q, mbid: null, label: n, types: new Set() };
         cur.mbid ??= r.mbid?.value ?? null;
-        cur.label ??= r.label?.value ?? null;
+        cur.types.add(qid(r.type.value));
         found.get(actId).set(q, cur);
       }
     }
   }
+  // 그룹 종류(음악 그룹 Q215380의 하위 분류)인 항목만 남김 — 분류 확인은 따로 한 번에
+  const types = [...new Set([...found.values()].flatMap((m) => [...m.values()].flatMap((c) => [...c.types])))];
+  const groupTypes = new Set(['Q215380']);
+  for (let i = 0; i < types.length; i += 150) {
+    const chunk = types.slice(i, i + 150);
+    const rows = await sparql(`SELECT DISTINCT ?t WHERE {
+  VALUES ?t { ${chunk.map((q) => 'wd:' + q).join(' ')} }
+  ?t wdt:P279* wd:Q215380 .
+}`);
+    for (const r of rows) groupTypes.add(qid(r.t.value));
+  }
+  for (const [actId, m] of found) {
+    for (const [q, c] of m) if (![...c.types].some((t) => groupTypes.has(t))) m.delete(q);
+    if (!m.size) found.delete(actId);
+  }
+  log(`  그룹으로 확인된 후보: ${found.size}개 그룹`);
   return found;
 }
 
