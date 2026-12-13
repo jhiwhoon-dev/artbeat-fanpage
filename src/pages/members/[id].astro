@@ -4,7 +4,7 @@ import MemberAvatar from '../../components/MemberAvatar.astro';
 import PlatformIcon from '../../components/PlatformIcon.astro';
 import members from '../../data/members.json';
 import allVideos from '../../data/videos.json';
-import { createArtistLookup, artistTagPaths, roleTagPath } from '../../lib/analytics.mjs';
+import { createArtistLookup, artistPathIds, artistTagPaths, roleTagPath } from '../../lib/analytics.mjs';
 import artistRegistry from '../../data/artists/artists.json';
 import contentSeriesDict from '../../data/content_series.json';
 import fs from 'node:fs';
@@ -554,6 +554,7 @@ const pageBg = resolveBg(m.page_bg_filename, m.page_bg_fit, m.page_bg_position);
 
   <script type="application/json" id="videos-data" set:html={safeJson(taggedVideosData)} />
   <script type="application/json" id="member-map-data" set:html={safeJson(memberMap)} />
+  <script type="application/json" id="artist-ids-data" set:html={safeJson(artistPathIds(allVideos, artistLookup))} />
   <script type="application/json" id="base-data" set:html={safeJson(base)} />
   <script type="application/json" id="series-status-data" set:html={safeJson(seriesStatusMap)} />
   <script type="application/json" id="tagged-dates-data" set:html={safeJson(taggedDates)} />
@@ -587,6 +588,8 @@ const pageBg = resolveBg(m.page_bg_filename, m.page_bg_fit, m.page_bg_position);
 
   const DATA: VideoItem[] = JSON.parse(document.getElementById('videos-data')!.textContent!);
   const MEMBER_MAP: Record<string, string> = JSON.parse(document.getElementById('member-map-data')!.textContent!);
+  // 그룹 태그 경로 → 아티스트 ID (태그를 누르면 아티스트 페이지로)
+  const ARTIST_IDS: Record<string, string> = JSON.parse(document.getElementById('artist-ids-data')?.textContent ?? '{}');
   const BASE: string = JSON.parse(document.getElementById('base-data')!.textContent!);
   const SERIES_STATUS: Record<string, string> = JSON.parse(document.getElementById('series-status-data')!.textContent!);
 
@@ -885,7 +888,7 @@ const pageBg = resolveBg(m.page_bg_filename, m.page_bg_fit, m.page_bg_position);
   }
 
   function cardHTML(v: VideoItem): string {
-    const groupTags = v.groups.map((g) => `<span class="tag tag-group">${escapeHtml(displayTagPath(g))}</span>`).join('');
+    const groupTags = v.groups.map((g) => (ARTIST_IDS[g] ? `<a class="tag tag-group" href="${BASE}/artists/${ARTIST_IDS[g]}">${escapeHtml(displayTagPath(g))}</a>` : `<span class="tag tag-group">${escapeHtml(displayTagPath(g))}</span>`)).join('');
     const choreoTags = v.choreography
       .filter((id) => MEMBER_MAP[id])
       .map((id) => `<a class="tag tag-choreo" href="${BASE}/members/${id}">안무: ${escapeHtml(MEMBER_MAP[id])}</a>`)
@@ -1782,6 +1785,7 @@ const pageBg = resolveBg(m.page_bg_filename, m.page_bg_fit, m.page_bg_position);
     text-decoration: none;
   }
   .tag-group { color: var(--muted); border: 1px solid var(--line); }
+  a.tag-group:hover { color: var(--ink); border-color: var(--ink); }
   .tag-series { color: var(--ink); border: 1px solid var(--ink); }
   .tag-member { color: var(--ink); background: var(--line); }
   .tag-choreo {
