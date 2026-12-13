@@ -155,3 +155,20 @@ node scripts/artists/migrate-ids.mjs --apply --accept-short   # videos.json 에 
 
 - 사이트의 성별 집계는 `featuring`에 적힌 가수를 빼고 메인 아티스트 기준으로 정합니다.
 - 그 외 집계(아티스트별 영상 수, 사람별 보기 등)에는 피처링 가수도 포함됩니다.
+
+## 외부 데이터로 보충하기 (`scripts/artists/enrich.mjs`)
+
+Wikidata(SPARQL)와 MusicBrainz(API)에서 그룹 멤버, 합류·탈퇴 시기, 본명을 찾아 `enrich_result.json`에 저장한다. **등록부는 바꾸지 않는다.** 결과는 검토용 엑셀로 만들어 확인한 것만 반영한다.
+
+```
+node scripts/artists/enrich.mjs                 # 그룹·유닛·프로젝트 전체
+node scripts/artists/enrich.mjs --only ive,nct  # 일부만
+node scripts/artists/enrich.mjs --no-mb         # Wikidata만 (빠름)
+node scripts/artists/enrich.mjs --refresh       # 캐시 무시하고 다시 받기
+```
+
+- 그룹은 Wikidata에서 이름(ko/en/ja/mul)으로 찾고, 후보가 여럿이면 등록부 멤버와 이름이 가장 많이 겹치는 항목을 고른다.
+- MusicBrainz는 Wikidata에 적힌 MusicBrainz ID로 바로 조회하고, 없으면 이름으로 검색한다. 초당 1회 제한이 있어 요청마다 1.1초 쉰다.
+- 외부 멤버는 등록부 사람과 이름(활동명·영문·본명·이전 활동명·별칭)이 정확히 한 명과 겹칠 때만 짝짓는다.
+- 응답은 `.cache/enrich/`에 저장돼서, 중간에 멈춰도 다시 실행하면 이어서 진행된다. 캐시와 결과 파일은 `.gitignore`에 들어 있다.
+- 쓰는 데이터는 두 곳 모두 CC0 핵심 데이터(멤버 관계·날짜·이름)뿐이다. MusicBrainz API는 비상업 이용 기준으로 무료이고, 상업 사이트가 되면 데이터 덤프나 상업용 플랜으로 바꿔야 한다.
