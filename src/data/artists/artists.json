@@ -2656,6 +2656,18 @@
       }
     },
     {
+      "id": "bb-girls",
+      "name": "브브걸",
+      "label": "브브걸",
+      "type": "group",
+      "gender": "F",
+      "aliases": [
+        "브브걸",
+        "BB GIRLS",
+        "BBGIRLS"
+      ]
+    },
+    {
       "id": "sanha",
       "name": "산하",
       "label": "산하",
@@ -7942,7 +7954,7 @@
         {
           "act": "trouble-maker",
           "from": "2011-12",
-          "to": null
+          "to": "2018-10"
         }
       ],
       "solo": "hyuna",
@@ -11064,7 +11076,7 @@
         {
           "act": "gfriend",
           "from": "2015-01",
-          "to": null
+          "to": "2021-05"
         }
       ],
       "solo": null,
@@ -11088,7 +11100,7 @@
         {
           "act": "gfriend",
           "from": "2015-01",
-          "to": null
+          "to": "2021-05"
         }
       ],
       "solo": null,
@@ -11112,7 +11124,7 @@
         {
           "act": "gfriend",
           "from": "2015-01",
-          "to": null
+          "to": "2021-05"
         },
         {
           "act": "viviz",
@@ -11141,7 +11153,7 @@
         {
           "act": "gfriend",
           "from": "2015-01",
-          "to": null
+          "to": "2021-05"
         }
       ],
       "solo": null,
@@ -11165,7 +11177,7 @@
         {
           "act": "gfriend",
           "from": "2015-01",
-          "to": null
+          "to": "2021-05"
         },
         {
           "act": "viviz",
@@ -11194,7 +11206,7 @@
         {
           "act": "gfriend",
           "from": "2015-01",
-          "to": null
+          "to": "2021-05"
         },
         {
           "act": "viviz",
@@ -11948,12 +11960,12 @@
         {
           "act": "wjsn",
           "from": "2016-02",
-          "to": null
+          "to": "2023-03"
         },
         {
           "act": "wjsn-chocome",
           "from": "2020-04",
-          "to": null
+          "to": "2023-03"
         }
       ],
       "solo": null,
@@ -11977,7 +11989,7 @@
         {
           "act": "wjsn",
           "from": "2016-02",
-          "to": null
+          "to": "2023-03"
         }
       ],
       "solo": null,
@@ -13049,6 +13061,11 @@
         {
           "act": "brave-girls",
           "from": "2016-02",
+          "to": "2023-02"
+        },
+        {
+          "act": "bb-girls",
+          "from": "2023-08",
           "to": null
         }
       ],
@@ -13072,7 +13089,12 @@
         {
           "act": "brave-girls",
           "from": "2016-02",
-          "to": null
+          "to": "2023-02"
+        },
+        {
+          "act": "bb-girls",
+          "from": "2023-08",
+          "to": "2024-04"
         }
       ],
       "solo": null,
@@ -13095,6 +13117,11 @@
         {
           "act": "brave-girls",
           "from": "2016-02",
+          "to": "2023-02"
+        },
+        {
+          "act": "bb-girls",
+          "from": "2023-08",
           "to": null
         }
       ],
@@ -13119,6 +13146,11 @@
         {
           "act": "brave-girls",
           "from": "2016-02",
+          "to": "2023-02"
+        },
+        {
+          "act": "bb-girls",
+          "from": "2023-08",
           "to": null
         }
       ],
@@ -14090,7 +14122,7 @@
         {
           "act": "loona",
           "from": "2018-08",
-          "to": null
+          "to": "2023-06"
         }
       ],
       "solo": null,
@@ -14406,7 +14438,7 @@
         {
           "act": "momoland",
           "from": "2016-11",
-          "to": null
+          "to": "2023-01"
         }
       ],
       "solo": null,
@@ -14455,7 +14487,7 @@
         {
           "act": "momoland",
           "from": "2016-11",
-          "to": null
+          "to": "2023-01"
         }
       ],
       "solo": null,
@@ -14479,7 +14511,7 @@
         {
           "act": "momoland",
           "from": "2016-11",
-          "to": null
+          "to": "2023-01"
         }
       ],
       "solo": null,
@@ -14503,7 +14535,7 @@
         {
           "act": "momoland",
           "from": "2016-11",
-          "to": null
+          "to": "2023-01"
         }
       ],
       "solo": null,
@@ -14528,7 +14560,7 @@
         {
           "act": "momoland",
           "from": "2016-11",
-          "to": null
+          "to": "2023-01"
         }
       ],
       "solo": null,
@@ -14552,7 +14584,7 @@
         {
           "act": "momoland",
           "from": "2016-11",
-          "to": null
+          "to": "2023-01"
         }
       ],
       "solo": null,
@@ -14577,7 +14609,7 @@
         {
           "act": "momoland",
           "from": "2017-03",
-          "to": null
+          "to": "2020-05"
         }
       ],
       "solo": null,
@@ -15602,7 +15634,7 @@
         {
           "act": "f-x",
           "from": "2009-09",
-          "to": null
+          "to": "2019-09"
         }
       ],
       "solo": null,
@@ -15626,7 +15658,7 @@
         {
           "act": "f-x",
           "from": "2009-09",
-          "to": null
+          "to": "2019-09"
         }
       ],
       "solo": null,
@@ -15650,7 +15682,7 @@
         {
           "act": "f-x",
           "from": "2009-09",
-          "to": null
+          "to": "2019-09"
         }
       ],
       "solo": null,
@@ -15698,7 +15730,7 @@
         {
           "act": "f-x",
           "from": "2009-09",
-          "to": null
+          "to": "2020-10"
         }
       ],
       "solo": null,
@@ -15768,7 +15800,7 @@
         {
           "act": "aoa",
           "from": "2012-07",
-          "to": null
+          "to": "2021-01"
         }
       ],
       "solo": null,
@@ -15837,7 +15869,7 @@
         {
           "act": "aoa",
           "from": "2012-07",
-          "to": null
+          "to": "2022-10"
         }
       ],
       "solo": null,
@@ -16599,7 +16631,7 @@
         {
           "act": "clc",
           "from": "2015-03",
-          "to": null
+          "to": "2021-11"
         }
       ],
       "solo": null,
@@ -17067,7 +17099,7 @@
         {
           "act": "weeekly",
           "from": "2020-06",
-          "to": null
+          "to": "2025-02"
         }
       ],
       "solo": null,
@@ -17115,7 +17147,7 @@
         {
           "act": "weeekly",
           "from": "2020-06",
-          "to": null
+          "to": "2025-02"
         }
       ],
       "solo": null,
@@ -17139,7 +17171,7 @@
         {
           "act": "weeekly",
           "from": "2020-06",
-          "to": null
+          "to": "2025-02"
         }
       ],
       "solo": null,
@@ -17163,7 +17195,7 @@
         {
           "act": "weeekly",
           "from": "2020-06",
-          "to": null
+          "to": "2025-02"
         }
       ],
       "solo": null,
@@ -17187,7 +17219,7 @@
         {
           "act": "weeekly",
           "from": "2020-06",
-          "to": null
+          "to": "2025-02"
         }
       ],
       "solo": null,
@@ -17281,7 +17313,7 @@
         {
           "act": "weki-meki",
           "from": "2017-08",
-          "to": null
+          "to": "2024-08"
         }
       ],
       "solo": null,
@@ -17359,7 +17391,7 @@
         {
           "act": "weki-meki",
           "from": "2017-08",
-          "to": null
+          "to": "2024-08"
         }
       ],
       "solo": null,
@@ -17384,7 +17416,7 @@
         {
           "act": "weki-meki",
           "from": "2017-08",
-          "to": null
+          "to": "2024-08"
         }
       ],
       "solo": null,
@@ -17409,7 +17441,7 @@
         {
           "act": "weki-meki",
           "from": "2017-08",
-          "to": null
+          "to": "2024-08"
         }
       ],
       "solo": null,
@@ -17434,7 +17466,7 @@
         {
           "act": "weki-meki",
           "from": "2017-08",
-          "to": null
+          "to": "2024-08"
         }
       ],
       "solo": null,
@@ -20035,8 +20067,8 @@
       "memberships": [
         {
           "act": "nine-muses",
-          "from": "2010-08",
-          "to": null
+          "from": "2012-01",
+          "to": "2019-02"
         }
       ],
       "solo": null,
@@ -20060,7 +20092,7 @@
         {
           "act": "nine-muses",
           "from": "2010-08",
-          "to": null
+          "to": "2016-06"
         }
       ],
       "solo": null,
@@ -20134,8 +20166,8 @@
       "memberships": [
         {
           "act": "nine-muses",
-          "from": "2010-08",
-          "to": null
+          "from": "2013-01",
+          "to": "2019-02"
         }
       ],
       "solo": null,
@@ -20159,7 +20191,7 @@
         {
           "act": "nine-muses",
           "from": "2010-08",
-          "to": null
+          "to": "2019-02"
         }
       ],
       "solo": null,
@@ -20184,7 +20216,7 @@
         {
           "act": "nine-muses",
           "from": "2010-08",
-          "to": null
+          "to": "2016-06"
         }
       ],
       "solo": null,
@@ -20207,8 +20239,8 @@
       "memberships": [
         {
           "act": "nine-muses",
-          "from": "2010-08",
-          "to": null
+          "from": "2015-01",
+          "to": "2019-02"
         }
       ],
       "solo": null,
@@ -21166,7 +21198,7 @@
         {
           "act": "purple-kiss",
           "from": "2021-03",
-          "to": null
+          "to": "2022-11"
         }
       ],
       "solo": null,
@@ -21360,7 +21392,7 @@
         {
           "act": "3ye",
           "from": "2019-05",
-          "to": null
+          "to": "2024-08"
         }
       ],
       "solo": null,
@@ -21385,7 +21417,7 @@
         {
           "act": "3ye",
           "from": "2019-05",
-          "to": null
+          "to": "2024-08"
         }
       ],
       "solo": null,
@@ -21410,7 +21442,7 @@
         {
           "act": "3ye",
           "from": "2019-05",
-          "to": null
+          "to": "2024-08"
         }
       ],
       "solo": null,
@@ -21695,7 +21727,7 @@
         {
           "act": "boys-planet-en-butter",
           "from": "2023-02",
-          "to": null
+          "to": "2023-03"
         }
       ],
       "solo": null,
@@ -21720,7 +21752,7 @@
         {
           "act": "boys-planet-en-butter",
           "from": "2023-02",
-          "to": null
+          "to": "2023-03"
         }
       ],
       "solo": null,
@@ -21744,7 +21776,7 @@
         {
           "act": "boys-planet-en-butter",
           "from": "2023-02",
-          "to": null
+          "to": "2023-03"
         }
       ],
       "solo": null,
@@ -21768,7 +21800,7 @@
         {
           "act": "boys-planet-say-yes",
           "from": "2023-02",
-          "to": null
+          "to": "2023-03"
         }
       ],
       "solo": null,
@@ -21897,7 +21929,7 @@
         {
           "act": "girls-on-top",
           "from": "2016-04",
-          "to": null
+          "to": "2016-04"
         }
       ],
       "solo": null,
@@ -21919,7 +21951,7 @@
         {
           "act": "girls-on-top",
           "from": "2016-04",
-          "to": null
+          "to": "2016-04"
         }
       ],
       "solo": null,
@@ -21942,7 +21974,7 @@
         {
           "act": "girls-on-top",
           "from": "2016-04",
-          "to": null
+          "to": "2016-04"
         }
       ],
       "solo": null,
@@ -21966,7 +21998,7 @@
         {
           "act": "girls-on-top",
           "from": "2016-04",
-          "to": null
+          "to": "2016-04"
         }
       ],
       "solo": null,
