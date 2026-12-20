@@ -4,3 +4,8 @@ dist/
 .DS_Store
 # 멤버 원본 엑셀(생년월일 등 개인정보 포함) — 저장소에 올리지 않음
 /artbeat_claude*.xlsx
+
+# 외부 데이터 조회(scripts/artists/enrich.mjs) 캐시·결과 — 저장소에 올리지 않음
+/.cache/
+/enrich_result.json
+/enrich_review.xlsx
