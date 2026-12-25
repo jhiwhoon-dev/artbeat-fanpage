@@ -9,3 +9,4 @@ dist/
 /.cache/
 /enrich_result.json
 /enrich_review.xlsx
+/member_add.xlsx
