@@ -234,7 +234,7 @@ async function wdMembers(qids) {
 
 // ───────── 1-3. Wikidata: 사람 이름·본명 ─────────
 async function wdPeople(qids) {
-  const out = new Map(qids.map((q) => [q, { qid: q, labels: [], birthNames: [], nativeNames: [], citizenship: [], mbid: null }]));
+  const out = new Map(qids.map((q) => [q, { qid: q, labels: [], labelsByLang: {}, birthNames: [], nativeNames: [], citizenship: [], mbid: null }]));
   const BATCH = 80;
   for (let i = 0; i < qids.length; i += BATCH) {
     const chunk = qids.slice(i, i + BATCH);
@@ -258,7 +258,7 @@ async function wdPeople(qids) {
       const p = out.get(qid(r.p.value));
       const v = r.val.value;
       const lang = r.val['xml:lang'] ?? null;
-      if (r.kind.value === 'label') p.labels.push(v);
+      if (r.kind.value === 'label') { p.labels.push(v); (p.labelsByLang[lang ?? '?'] ??= []).push(v); }
       else if (r.kind.value === 'birth') p.birthNames.push({ text: v, lang });
       else if (r.kind.value === 'native') p.nativeNames.push({ text: v, lang });
       else if (r.kind.value === 'mbid') p.mbid ??= v;
@@ -267,6 +267,7 @@ async function wdPeople(qids) {
   }
   for (const p of out.values()) {
     p.labels = [...new Set(p.labels)];
+    for (const k of Object.keys(p.labelsByLang)) p.labelsByLang[k] = [...new Set(p.labelsByLang[k])];
     p.citizenship = [...new Set(p.citizenship)];
   }
   return out;
@@ -320,7 +321,9 @@ async function main() {
     return [...(p?.labels ?? []), ...(p?.birthNames ?? []).map((b) => b.text), ...(p?.nativeNames ?? []).map((b) => b.text)];
   };
 
-  const result = { generatedAt: new Date().toISOString(), sources: ['wikidata', ...(NO_MB ? [] : ['musicbrainz'])], acts: [], people: {} };
+  const result = { generatedAt: new Date().toISOString(), sources: ['wikidata', ...(NO_MB ? [] : ['musicbrainz'])], acts: [], people: {}, externalPeople: { wikidata: {}, musicbrainz: {} } };
+  // 등록부와 짝지어지지 않은 사람까지 외부 정보를 모두 저장 (새 멤버 등록용)
+  for (const [q, p] of wdPpl) result.externalPeople.wikidata[q] = { labels: p.labelsByLang, birthNames: p.birthNames, nativeNames: p.nativeNames, citizenship: p.citizenship, mbid: p.mbid };
   const personOut = (id) => (result.people[id] ??= { wikidata: null, musicbrainz: null });
 
   for (const a of acts) {
@@ -392,13 +395,16 @@ async function main() {
           // 짝이 안 지어진 멤버와, 본명이 비어 있는 사람은 별칭(본명 포함)을 더 받아 다시 비교
           let members = matchMembers(a.id, group.members.map((m) => ({ ...m, names: [m.name, m.sortName] })));
           const matchedIds = new Set(members.map((m) => m.personId).filter(Boolean));
-          const oursLeft = (membersOf.get(a.id) ?? []).some((p) => !matchedIds.has(p.id)); // 등록부에 아직 짝 없는 사람이 있을 때만 더 비교
           for (const m of members) {
             const noRealName = m.personId && (() => { const rn = people.get(m.personId)?.real_name; return !rn?.ko && !rn?.en && !rn?.native; })();
-            const needAliases = (!m.personId && oursLeft) || noRealName;
+            const needAliases = !m.personId || noRealName; // 짝 없는 멤버는 새 등록 후보라 별칭(한글 이름·본명)을 받아 둠
             if (!needAliases) continue;
             const al = await mbPersonAliases(m.mbid);
-            if (al) { m.aliases = al.aliases; m.names = [m.name, m.sortName, ...al.aliases.map((x) => x.name)]; }
+            if (al) {
+              m.aliases = al.aliases;
+              m.names = [m.name, m.sortName, ...al.aliases.map((x) => x.name)];
+              result.externalPeople.musicbrainz[m.mbid] = { name: al.name, sortName: al.sortName, aliases: al.aliases };
+            }
           }
           members = matchMembers(a.id, members);
           entry.musicbrainz = {
