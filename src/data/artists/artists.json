@@ -4486,7 +4486,14 @@
       "name_en": "MARK",
       "real_name": {
         "ko": "이민형",
-        "en": "Mark Lee"
+        "en": "Mark Lee",
+        "alt": [
+          {
+            "ko": "마크 리",
+            "en": "Mark Lee",
+            "note": "캐나다 이름"
+          }
+        ]
       },
       "former_names": [],
       "gender": "M",
@@ -4502,19 +4509,24 @@
           "to": "2026-04"
         },
         {
+          "act": "superm",
+          "from": "2019-08",
+          "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": "2016-04",
+          "to": "2026-04"
+        },
+        {
           "act": "nct-dream",
           "from": "2016-08",
           "to": "2018-12"
         },
         {
           "act": "nct-dream",
-          "from": "2020-08",
+          "from": "2020-10",
           "to": "2026-04"
-        },
-        {
-          "act": "superm",
-          "from": "2019-08",
-          "to": null
         }
       ],
       "solo": "mark-lee",
@@ -5122,6 +5134,11 @@
           "act": "riize",
           "from": "2023-09",
           "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": null,
+          "to": null
         }
       ],
       "solo": null,
@@ -5271,6 +5288,11 @@
           "act": "riize",
           "from": "2023-09",
           "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": "2020-10",
+          "to": "2023-05"
         }
       ],
       "solo": null,
@@ -5827,6 +5849,11 @@
           "act": "allday-project",
           "from": "2025-06",
           "to": null
+        },
+        {
+          "act": "illit",
+          "from": "2023-09",
+          "to": "2024-01"
         }
       ],
       "solo": null,
@@ -6459,6 +6486,11 @@
           "act": "nct-dream",
           "from": "2016-08",
           "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": "2020-10",
+          "to": null
         }
       ],
       "solo": null,
@@ -6925,6 +6957,11 @@
           "act": "nct-dream",
           "from": "2016-08",
           "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": null,
+          "to": null
         }
       ],
       "solo": null,
@@ -7218,6 +7255,11 @@
         {
           "act": "nct-dream",
           "from": "2016-08",
+          "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": null,
           "to": null
         }
       ],
@@ -7613,6 +7655,11 @@
           "act": "superm",
           "from": "2019-08",
           "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": "2016-04",
+          "to": null
         }
       ],
       "solo": "taeyong",
@@ -7665,6 +7712,11 @@
         {
           "act": "superm",
           "from": "2019-08",
+          "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": "2016-04",
           "to": null
         }
       ],
@@ -7897,6 +7949,11 @@
         {
           "act": "nct-dream",
           "from": "2016-08",
+          "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": null,
           "to": null
         }
       ],
@@ -10063,6 +10120,11 @@
           "act": "nct-127",
           "from": "2016-07",
           "to": "2024-08"
+        },
+        {
+          "act": "nct-u",
+          "from": "2016-04",
+          "to": "2024-08"
         }
       ],
       "solo": null,
@@ -10091,6 +10153,11 @@
         {
           "act": "nct-127",
           "from": "2017-01",
+          "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": null,
           "to": null
         }
       ],
@@ -10121,6 +10188,11 @@
         {
           "act": "nct-127",
           "from": "2016-07",
+          "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": null,
           "to": null
         }
       ],
@@ -10156,6 +10228,11 @@
           "act": "nct-dojaejung",
           "from": "2023-08",
           "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": "2016-04",
+          "to": null
         }
       ],
       "solo": null,
@@ -10190,6 +10267,11 @@
           "act": "nct-dojaejung",
           "from": "2023-08",
           "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": "2016-04",
+          "to": null
         }
       ],
       "solo": null,
@@ -10220,6 +10302,11 @@
           "act": "nct-127",
           "from": "2016-07",
           "to": "2026-07"
+        },
+        {
+          "act": "nct-u",
+          "from": "2018-02",
+          "to": null
         }
       ],
       "solo": null,
@@ -10253,6 +10340,11 @@
         {
           "act": "nct-dojaejung",
           "from": "2023-08",
+          "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": "2018-02",
           "to": null
         }
       ],
@@ -12072,12 +12164,18 @@
           "act": "girls-on-top",
           "from": "2016-03",
           "to": "2016-04"
+        },
+        {
+          "act": "ioi",
+          "from": "2016-04",
+          "to": "2017-01"
         }
       ],
       "solo": null,
       "verified": false,
       "external": {
-        "musicbrainz": "6a09f147-314b-4e5c-a43f-62d7df7c82b1"
+        "musicbrainz": "6a09f147-314b-4e5c-a43f-62d7df7c82b1",
+        "wikidata": "Q26710986"
       }
     },
     {
@@ -14171,6 +14269,11 @@
           "act": "treasure",
           "from": "2020-08",
           "to": null
+        },
+        {
+          "act": "treasure-t5",
+          "from": "2023-06",
+          "to": null
         }
       ],
       "solo": null,
@@ -14220,6 +14323,11 @@
           "act": "treasure",
           "from": "2020-08",
           "to": null
+        },
+        {
+          "act": "treasure-t5",
+          "from": "2023-06",
+          "to": null
         }
       ],
       "solo": null,
@@ -14268,6 +14376,11 @@
         {
           "act": "treasure",
           "from": "2020-08",
+          "to": null
+        },
+        {
+          "act": "treasure-t5",
+          "from": "2023-06",
           "to": null
         }
       ],
@@ -14342,6 +14455,11 @@
           "act": "treasure",
           "from": "2020-08",
           "to": null
+        },
+        {
+          "act": "treasure-t5",
+          "from": "2023-06",
+          "to": null
         }
       ],
       "solo": null,
@@ -14414,6 +14532,11 @@
         {
           "act": "treasure",
           "from": "2020-08",
+          "to": null
+        },
+        {
+          "act": "treasure-t5",
+          "from": "2023-06",
           "to": null
         }
       ],
@@ -15033,6 +15156,11 @@
           "act": "x1",
           "from": "2019-08",
           "to": "2020-01"
+        },
+        {
+          "act": "cravity",
+          "from": "2020-04",
+          "to": null
         }
       ],
       "solo": null,
@@ -15091,6 +15219,11 @@
           "act": "x1",
           "from": "2019-08",
           "to": "2020-01"
+        },
+        {
+          "act": "cravity",
+          "from": "2020-04",
+          "to": null
         }
       ],
       "solo": null,
@@ -15239,10 +15372,19 @@
           "act": "produce101-crayons",
           "from": "2019-05",
           "to": "2019-07"
+        },
+        {
+          "act": "cravity",
+          "from": "2020-04",
+          "to": null
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "wikidata": "Q97301241",
+        "musicbrainz": "6b64162a-0b3d-4f28-a508-8e979ef2709a"
+      }
     },
     {
       "id": "lee-jinwoo-px",
@@ -15279,10 +15421,19 @@
           "act": "produce101-crayons",
           "from": "2019-05",
           "to": "2019-07"
+        },
+        {
+          "act": "cravity",
+          "from": "2020-04",
+          "to": null
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "wikidata": "Q97301190",
+        "musicbrainz": "38e92b84-e55f-4899-93f3-530a54a13ca3"
+      }
     },
     {
       "id": "junkei-2pm",
@@ -15539,6 +15690,16 @@
           "act": "sistar",
           "from": "2010-06",
           "to": "2017-05"
+        },
+        {
+          "act": "sistar19",
+          "from": "2011-05",
+          "to": "2017-05"
+        },
+        {
+          "act": "sistar19",
+          "from": "2023-11",
+          "to": null
         }
       ],
       "solo": null,
@@ -16176,7 +16337,15 @@
       "name_en": "NICOLE",
       "real_name": {
         "ko": "정니콜",
-        "en": "Nicole Jung"
+        "en": "Nicole Jung",
+        "alt": [
+          {
+            "ko": "정용주",
+            "en": "Jung Yong-ju",
+            "native": "鄭龍珠",
+            "note": "한국 이름"
+          }
+        ]
       },
       "former_names": [],
       "gender": "F",
@@ -16184,11 +16353,20 @@
         {
           "act": "kara",
           "from": "2007-03",
+          "to": "2014-01"
+        },
+        {
+          "act": "kara",
+          "from": "2022-09",
           "to": null
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "wikidata": "Q494992",
+        "musicbrainz": "fc6e235b-12ad-4369-839d-735ec1d941e1"
+      }
     },
     {
       "id": "guhara-kara",
@@ -16227,11 +16405,20 @@
         {
           "act": "kara",
           "from": "2008-07",
+          "to": "2014-04"
+        },
+        {
+          "act": "kara",
+          "from": "2022-09",
           "to": null
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "wikidata": "Q495009",
+        "musicbrainz": "f806a64c-6c1b-468e-83b3-1b27c66e80ad"
+      }
     },
     {
       "id": "jinyeong-b1a4",
@@ -16368,6 +16555,11 @@
           "act": "nuest",
           "from": "2012-03",
           "to": "2022-03"
+        },
+        {
+          "act": "produce101-national-son",
+          "from": null,
+          "to": null
         }
       ],
       "solo": null,
@@ -16440,6 +16632,16 @@
           "act": "nuest",
           "from": "2012-03",
           "to": "2022-03"
+        },
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        },
+        {
+          "act": "produce101-national-son",
+          "from": null,
+          "to": null
         }
       ],
       "solo": null,
@@ -16993,6 +17195,11 @@
           "act": "nct",
           "from": "2019-01",
           "to": null
+        },
+        {
+          "act": "nct-u",
+          "from": "2020-10",
+          "to": null
         }
       ],
       "solo": null,
@@ -17076,6 +17283,11 @@
           "act": "superm",
           "from": "2019-08",
           "to": "2023-05"
+        },
+        {
+          "act": "nct-u",
+          "from": "2018-02",
+          "to": "2023-05"
         }
       ],
       "solo": null,
@@ -17135,13 +17347,15 @@
     },
     {
       "id": "meondei-weeekly",
-      "name": "먼데이",
-      "name_en": "MONDAY",
+      "name": "루네디",
+      "name_en": "LUNEDI",
       "real_name": {
         "ko": "김지민",
         "en": "Kim Ji-min"
       },
-      "former_names": [],
+      "former_names": [
+        "먼데이"
+      ],
       "gender": "F",
       "memberships": [
         {
@@ -17338,6 +17552,11 @@
           "act": "weki-meki",
           "from": "2017-08",
           "to": "2024-08"
+        },
+        {
+          "act": "ioi",
+          "from": "2016-05",
+          "to": "2017-01"
         }
       ],
       "solo": null,
@@ -17367,6 +17586,11 @@
           "act": "girls-on-top",
           "from": "2016-03",
           "to": "2016-04"
+        },
+        {
+          "act": "ioi",
+          "from": "2016-05",
+          "to": "2017-01"
         }
       ],
       "solo": null,
@@ -18828,7 +19052,10 @@
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "musicbrainz": "68b550bc-9838-4f90-b351-aec8ad2f840c"
+      }
     },
     {
       "id": "ryul-lngshot",
@@ -18849,7 +19076,10 @@
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "musicbrainz": "43d68c11-5499-4eeb-95da-08fe8f8adc3d"
+      }
     },
     {
       "id": "ujin-lngshot",
@@ -18870,7 +19100,10 @@
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "musicbrainz": "0c1d700e-608c-4641-8e22-8b2cbb0fbdbe"
+      }
     },
     {
       "id": "rui-lngshot",
@@ -18897,7 +19130,10 @@
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "musicbrainz": "08618633-933b-4fad-96a5-c04f798e866c"
+      }
     },
     {
       "id": "jurin-xg",
@@ -19490,7 +19726,8 @@
       "solo": null,
       "verified": false,
       "external": {
-        "musicbrainz": "8e733b6f-ea9c-42f3-b1db-78c46944f3bc"
+        "musicbrainz": "8e733b6f-ea9c-42f3-b1db-78c46944f3bc",
+        "wikidata": "Q141301185"
       }
     },
     {
@@ -21909,10 +22146,19 @@
           "act": "girls-on-top",
           "from": "2016-04",
           "to": null
+        },
+        {
+          "act": "ioi",
+          "from": "2016-04",
+          "to": "2017-01"
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "wikidata": "Q26214035",
+        "musicbrainz": "417d790a-148c-458e-aca5-e768bc0cae32"
+      }
     },
     {
       "id": "gimsohui-girls-on-top",
@@ -22044,10 +22290,19 @@
           "act": "pinkfantasy-shy",
           "from": "2019-03",
           "to": "2024-07"
+        },
+        {
+          "act": "pinkfantasy",
+          "from": "2018-10",
+          "to": "2024-05"
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "wikidata": "Q107523172",
+        "musicbrainz": "c2c192dd-007e-4669-8ba5-ada017c62403"
+      }
     },
     {
       "id": "harin-pinkfantasy-shy",
@@ -22065,10 +22320,4659 @@
           "act": "pinkfantasy-shy",
           "from": "2019-03",
           "to": "2024-07"
+        },
+        {
+          "act": "pinkfantasy",
+          "from": "2018-10",
+          "to": "2024-01"
         }
       ],
       "solo": null,
-      "verified": false
+      "verified": false,
+      "external": {
+        "wikidata": "Q111307945"
+      }
+    },
+    {
+      "id": "nicholas-wang-andteam",
+      "name": "니콜라스",
+      "name_en": "Nicholas Wang",
+      "real_name": {
+        "native": "王奕翔"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "andteam",
+          "from": "2022-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q104723121",
+        "musicbrainz": "5a0daa26-c68d-40cd-b7e5-3b59f710aa1d"
+      }
+    },
+    {
+      "id": "riki-mauss-andteam",
+      "name": "마키",
+      "name_en": "Riki Mauss",
+      "real_name": {
+        "en": "Riki Maus",
+        "native": "マウス リキ"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "andteam",
+          "from": "2022-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q116226150",
+        "musicbrainz": "74964e45-c7f5-4427-928c-60a4ffc75af4"
+      }
+    },
+    {
+      "id": "yudai-koga-andteam",
+      "name": "케이",
+      "name_en": "Yudai Koga",
+      "real_name": {
+        "native": "古賀 祐大"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "andteam",
+          "from": "2022-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q116226143",
+        "musicbrainz": "d1c2c72f-c7b9-4852-9cb1-276bf64197af"
+      }
+    },
+    {
+      "id": "harua-shigeta-andteam",
+      "name": "하루아",
+      "name_en": "Harua Shigeta",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "andteam",
+          "from": "2022-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q117746551",
+        "musicbrainz": "92a9c7b8-259e-466f-80f7-79043252133e"
+      }
+    },
+    {
+      "id": "ej-andteam",
+      "name": "의주",
+      "name_en": "EJ",
+      "real_name": {
+        "ko": "변의주"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "andteam",
+          "from": "2022-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q127427815",
+        "musicbrainz": "05a02a13-4999-41a0-a329-d0e837a52bfa"
+      }
+    },
+    {
+      "id": "jo-asakura-andteam",
+      "name": "죠",
+      "name_en": "Jo Asakura",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "andteam",
+          "from": "2022-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q116226149",
+        "musicbrainz": "994496ef-081e-43fa-8c95-fdd5b3cdc506"
+      }
+    },
+    {
+      "id": "fuma-murata-andteam",
+      "name": "후마",
+      "name_en": "Fuma Murata",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "andteam",
+          "from": "2022-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q116226147",
+        "musicbrainz": "fd7371c6-a43e-48c0-bd40-a58dd22f734d"
+      }
+    },
+    {
+      "id": "riki-takayama-andteam",
+      "name": "타키",
+      "name_en": "Riki Takayama",
+      "real_name": {
+        "native": "高山 浬希"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "andteam",
+          "from": "2022-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q120696543",
+        "musicbrainz": "8c2fe620-539b-454a-9673-838a9b17b963"
+      }
+    },
+    {
+      "id": "yuma-nakakita-andteam",
+      "name": "유마",
+      "name_en": "Yuma Nakakita",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "andteam",
+          "from": "2022-09",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q116226148",
+        "musicbrainz": "a8f2eada-cccf-4a87-91f6-4e21f9e91072"
+      }
+    },
+    {
+      "id": "cl-2ne1",
+      "name": "씨엘",
+      "name_en": "CL",
+      "real_name": {
+        "ko": "이채린",
+        "en": "Lee Chae-rin"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "2ne1",
+          "from": "2009-05",
+          "to": "2016-11"
+        },
+        {
+          "act": "2ne1",
+          "from": "2024-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q483683",
+        "musicbrainz": "549c659d-bd39-4acd-b664-d0691036e71a"
+      }
+    },
+    {
+      "id": "minzy-2ne1",
+      "name": "공민지",
+      "name_en": "Minzy",
+      "real_name": {
+        "ko": "공민지",
+        "en": "Gong Min-ji"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "2ne1",
+          "from": "2009-05",
+          "to": "2016-04"
+        },
+        {
+          "act": "2ne1",
+          "from": "2024-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q483842",
+        "musicbrainz": "f1824424-0985-4c85-bab4-789c1fabedb1"
+      }
+    },
+    {
+      "id": "park-bom-2ne1",
+      "name": "박봄",
+      "name_en": "Park Bom",
+      "real_name": {
+        "ko": "박봄",
+        "en": "Park Bom"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "2ne1",
+          "from": "2009-05",
+          "to": "2016-11"
+        },
+        {
+          "act": "2ne1",
+          "from": "2024-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q494154",
+        "musicbrainz": "df8b2247-0ec1-42f6-9a5b-97e0b120ba0d"
+      }
+    },
+    {
+      "id": "sandara-park-2ne1",
+      "name": "다라",
+      "name_en": "Sandara Park",
+      "real_name": {
+        "ko": "박산다라",
+        "en": "Sandara Park"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "2ne1",
+          "from": "2009-05",
+          "to": "2016-11"
+        },
+        {
+          "act": "2ne1",
+          "from": "2024-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q496170",
+        "musicbrainz": "e8cfbf58-95cc-42f3-92e8-c616b66b02c0"
+      }
+    },
+    {
+      "id": "alure-a2o-soul",
+      "name": "알루어",
+      "name_en": "ALURE",
+      "real_name": {
+        "ko": "이싸라 차이씨리",
+        "en": "Issara Chaisiri",
+        "native": "อิสระ ไชยศิริ"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "ecb940d1-709e-4965-851d-dded6c2de394"
+      }
+    },
+    {
+      "id": "ayden-a2o-soul",
+      "name": "에이든",
+      "name_en": "AYDEN",
+      "real_name": {
+        "ko": "덩민촨",
+        "en": "Deng Minchuan",
+        "native": "邓忞川"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "4d30b02c-219e-4eaf-9ad7-e9a09982c0a1"
+      }
+    },
+    {
+      "id": "gaku-a2o-soul",
+      "name": "가쿠",
+      "name_en": "GAKU",
+      "real_name": {
+        "ko": "카지하라 가쿠",
+        "en": "Kajihara Gaku",
+        "native": "梶原 楽"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "9fb8b0e5-f51f-4299-8403-316187ccb5b6"
+      }
+    },
+    {
+      "id": "hansung-a2o-soul",
+      "name": "한성",
+      "name_en": "HANSUNG",
+      "real_name": {
+        "ko": "한지성",
+        "en": "Han Jisung",
+        "native": "韓知成"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "f024d833-2fd7-40ca-b0c7-f7785cbb9e24"
+      }
+    },
+    {
+      "id": "june-a2o-soul",
+      "name": "준",
+      "name_en": "JUNE",
+      "real_name": {
+        "ko": "황쥔린",
+        "en": "Huang Junlin",
+        "native": "黄俊霖"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "881fbe05-e906-4781-bfca-3bc9261e6829"
+      }
+    },
+    {
+      "id": "lucien-a2o-soul",
+      "name": "루시엔 캐롤리",
+      "name_en": "LUCIEN",
+      "real_name": {
+        "ko": "루시엔 현성 캐롤리",
+        "en": "Lucien Hyeon-seong Karoly"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "ac1ad35e-6858-45f6-814d-0aae9ee1225a"
+      }
+    },
+    {
+      "id": "moon-a2o-soul",
+      "name": "문지찬",
+      "name_en": "MOON",
+      "real_name": {
+        "ko": "문지찬",
+        "en": "Moon Jichan"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "656f0ce7-f51c-4b47-8254-df46e777c9ea"
+      }
+    },
+    {
+      "id": "see-one-a2o-soul",
+      "name": "문시원",
+      "name_en": "SEE-ONE",
+      "real_name": {
+        "ko": "문시원",
+        "en": "Moon Siwon",
+        "native": "文詩苑",
+        "alt": [
+          {
+            "ko": "가토 시온",
+            "en": "Kato Shion",
+            "native": "加藤 詩苑",
+            "note": "일본 이름"
+          }
+        ]
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "ba28d140-f61a-44b6-b09e-8adf541bdbb6"
+      }
+    },
+    {
+      "id": "seoha-a2o-soul",
+      "name": "강서하",
+      "name_en": "SEOHA",
+      "real_name": {
+        "ko": "강서하",
+        "en": "Kang Seoha"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "7659e391-1faf-4458-907a-ee364841d75a"
+      }
+    },
+    {
+      "id": "sono-a2o-soul",
+      "name": "소노",
+      "name_en": "SONO",
+      "real_name": {
+        "ko": "카지하라 소노",
+        "en": "Kajihara Sono",
+        "native": "梶原 園"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "7b26ee4c-f11b-42a3-a630-c25f65f91b98"
+      }
+    },
+    {
+      "id": "sora-a2o-soul",
+      "name": "소라",
+      "name_en": "SORA",
+      "real_name": {
+        "ko": "니시구치 소라",
+        "en": "Nishiguchi Sora",
+        "native": "西口 空良"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "01791306-cfb0-42e7-a8be-b7f71bda6990"
+      }
+    },
+    {
+      "id": "tai-a2o-soul",
+      "name": "타이",
+      "name_en": "TAI",
+      "real_name": {
+        "ko": "츠시타이",
+        "en": "Chi Xitai",
+        "native": "池析泰"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "1981617f-1ad7-4be3-a1c6-e1803f9c4d1a"
+      }
+    },
+    {
+      "id": "teo-a2o-soul",
+      "name": "테오",
+      "name_en": "TEO",
+      "real_name": {
+        "ko": "마오팅쉬안",
+        "en": "Mao Tingxuan",
+        "native": "毛廷瑄"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "ca9aba15-1b01-4bc3-93a4-331af5a7b40b"
+      }
+    },
+    {
+      "id": "zai-a2o-soul",
+      "name": "자이",
+      "name_en": "ZAI",
+      "real_name": {
+        "ko": "두자이",
+        "en": "Du Jiayi",
+        "native": "杜嘉一"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "3802ab1c-aa88-4801-8708-294c5556dfcf"
+      }
+    },
+    {
+      "id": "zet-a2o-soul",
+      "name": "제트",
+      "name_en": "ZET",
+      "real_name": {
+        "ko": "류한쩌",
+        "en": "Liu Hanze",
+        "native": "刘瀚泽"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "a2o-soul",
+          "from": "2026-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "93583550-c059-4184-aa34-26d38cc9453d"
+      }
+    },
+    {
+      "id": "chien-chih-en-ahof",
+      "name": "즈언",
+      "name_en": "CHIHEN",
+      "real_name": {
+        "ko": "젠즈언",
+        "en": "Chien Chih-En"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "ahof",
+          "from": "2025-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q132076840"
+      }
+    },
+    {
+      "id": "cha-woong-ki-ahof",
+      "name": "차웅기",
+      "name_en": "Cha Woong Ki",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "ahof",
+          "from": "2025-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q12618529",
+        "musicbrainz": "e43e3813-cb64-4ddb-a8a3-e0fcc4a4e39b"
+      }
+    },
+    {
+      "id": "jl-ahof",
+      "name": "제이엘",
+      "name_en": "JL",
+      "real_name": {
+        "ko": "제이 로렌스 개스퍼",
+        "en": "Jay Lawrence Gaspar"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "ahof",
+          "from": "2025-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q131920148"
+      }
+    },
+    {
+      "id": "zhang-shuaibo-ahof",
+      "name": "장슈아이보",
+      "name_en": "Zhang Shuaibo",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "ahof",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q126684219"
+      }
+    },
+    {
+      "id": "park-se-rim-cravity",
+      "name": "세림",
+      "name_en": "Park Se Rim",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "cravity",
+          "from": "2020-04",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q105463572",
+        "musicbrainz": "ddb840a7-bad4-40f3-b3ce-5353754b8faf"
+      }
+    },
+    {
+      "id": "allen-cravity",
+      "name": "앨런",
+      "name_en": "ALLEN",
+      "real_name": {
+        "native": "馬蒔權"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "cravity",
+          "from": "2020-04",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q123582474",
+        "musicbrainz": "fff36364-2dbd-4442-8d43-026b11886b87"
+      }
+    },
+    {
+      "id": "woobin-cravity",
+      "name": "우빈",
+      "name_en": "Woobin",
+      "real_name": {
+        "ko": "서우빈",
+        "en": "Seo Woobin",
+        "native": "徐宇璸"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "cravity",
+          "from": "2020-04",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q97300555",
+        "musicbrainz": "9096b7ca-fe5c-4d8f-8140-b096c1dcd6ef"
+      }
+    },
+    {
+      "id": "kim-tae-young-cravity",
+      "name": "태영",
+      "name_en": "TAEYOUNG",
+      "real_name": {
+        "ko": "김태영",
+        "en": "Kim Taeyoung",
+        "native": "金太榮"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "cravity",
+          "from": "2020-04",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q97320161",
+        "musicbrainz": "94eebbbd-e336-413c-9ac4-6f5a12b0b71c"
+      }
+    },
+    {
+      "id": "ahn-seong-min-cravity",
+      "name": "성민",
+      "name_en": "SEONGMIN",
+      "real_name": {
+        "ko": "안성민",
+        "en": "An Seongmin",
+        "native": "安性珉"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "cravity",
+          "from": "2020-04",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q97319761",
+        "musicbrainz": "4e1744f5-5738-405d-b9ba-dbd2787adf23"
+      }
+    },
+    {
+      "id": "jack-patterson-clean-bandit",
+      "name": "잭 패터슨",
+      "name_en": "Jack Patterson",
+      "real_name": {
+        "ko": "잭 로버트 패터슨",
+        "en": "Jack Robert Patterson"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "clean-bandit",
+          "from": "2008",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q64754197",
+        "musicbrainz": "452b1e7d-9a64-408b-8c13-f29d25534662"
+      }
+    },
+    {
+      "id": "grace-chatto-clean-bandit",
+      "name": "그레이스 차토",
+      "name_en": "Grace Chatto",
+      "real_name": {
+        "ko": "그레이스 엘리자베스 차토",
+        "en": "Grace Elizabeth Chatto",
+        "native": "Grace Elizabeth Chatto"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "clean-bandit",
+          "from": "2008",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q29033349",
+        "musicbrainz": "678f6664-93cc-4bf1-ad14-9025d1b23b7f"
+      }
+    },
+    {
+      "id": "neil-amin-smith-clean-bandit",
+      "name": "닐 아민-스미스",
+      "name_en": "Neil Amin-Smith",
+      "real_name": {
+        "ko": "닐 밀란 아민-스미스",
+        "en": "Neil Milan Amin-Smith"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "clean-bandit",
+          "from": "2008",
+          "to": "2016-10"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "ec31aa43-ccf4-4a2a-8392-c2782232061d"
+      }
+    },
+    {
+      "id": "luke-patterson-clean-bandit",
+      "name": "루크 패터슨",
+      "name_en": "Luke Patterson",
+      "real_name": {
+        "ko": "루크 조지 패터슨",
+        "en": "Luke George Patterson"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "clean-bandit",
+          "from": "2008",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "398abf03-9d98-4095-91bb-341ecb8bd1af"
+      }
+    },
+    {
+      "id": "stephanie-benedetti-clean-bandit",
+      "name": "스테파니 베네데티",
+      "name_en": "Stephanie Benedetti",
+      "real_name": {
+        "ko": "스테파니 베네데티",
+        "en": "Stephanie Benedetti"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "clean-bandit",
+          "from": "2016-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "87d0014d-299a-49d2-a0e0-51784fd5280b"
+      }
+    },
+    {
+      "id": "kim-joo-hyoung-daily-direction",
+      "name": "김주형",
+      "name_en": "KIM JOO HYOUNG",
+      "real_name": {
+        "ko": "김주형"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "daily-direction",
+          "from": "2026-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q137883937",
+        "musicbrainz": "89dbe363-ce97-4b18-941f-6fbd616248a2"
+      }
+    },
+    {
+      "id": "e-van-daily-direction",
+      "name": "장유빈",
+      "name_en": "E-VAN",
+      "real_name": {
+        "ko": "장유빈"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "daily-direction",
+          "from": "2026-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q137883959",
+        "musicbrainz": "ec50a698-0f66-44bc-9485-ae4fb505479e"
+      }
+    },
+    {
+      "id": "en-kim-daily-direction",
+      "name": "김민수",
+      "name_en": "EN-KIM",
+      "real_name": {
+        "ko": "김민수"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "daily-direction",
+          "from": "2026-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "68acfca5-7350-4372-b4ab-9398a003c69b"
+      }
+    },
+    {
+      "id": "jang-yoon-seok-daily-direction",
+      "name": "장윤석",
+      "name_en": "JANG YOON SEOK",
+      "real_name": {
+        "ko": "장윤석"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "daily-direction",
+          "from": "2026-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "7050e9ed-10ee-41da-80f4-55a31783a703"
+      }
+    },
+    {
+      "id": "lee-won-woo-daily-direction",
+      "name": "이원우",
+      "name_en": "LEE WON WOO",
+      "real_name": {
+        "ko": "이원우"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "daily-direction",
+          "from": "2026-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "5703b29d-0c06-4a08-88d6-f1ec5dc25068"
+      }
+    },
+    {
+      "id": "lim-ji-hwan-daily-direction",
+      "name": "임지환",
+      "name_en": "LIM JI HWAN",
+      "real_name": {
+        "ko": "임지환"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "daily-direction",
+          "from": "2026-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "452a3126-f683-40e6-a5fd-39eaee6f549e"
+      }
+    },
+    {
+      "id": "camila-cabello-fifth-harmony",
+      "name": "카밀라 카베요",
+      "name_en": "Camila Cabello",
+      "real_name": {
+        "en": "Karla Camila Cabello Estrabao",
+        "native": "Karla Camila Cabello Estrabao"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifth-harmony",
+          "from": "2012-07",
+          "to": "2016-12"
+        },
+        {
+          "act": "fifth-harmony",
+          "from": null,
+          "to": "2016-12"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q18810940",
+        "musicbrainz": "01b8b5bf-06cb-45da-85fb-61ada72fcd69"
+      }
+    },
+    {
+      "id": "lauren-jauregui-fifth-harmony",
+      "name": "로렌 하우레기",
+      "name_en": "Lauren Jauregui",
+      "real_name": {
+        "native": "Lauren Michelle Jauregui Morgado"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifth-harmony",
+          "from": "2012-07",
+          "to": "2018-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q18921974",
+        "musicbrainz": "911eced6-eeb5-43c4-81d5-94e152072108"
+      }
+    },
+    {
+      "id": "ally-brooke-fifth-harmony",
+      "name": "앨리 브룩",
+      "name_en": "Ally Brooke",
+      "real_name": {
+        "en": "Allyson Brooke Hernandez"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifth-harmony",
+          "from": "2012-07",
+          "to": "2018-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q22965780",
+        "musicbrainz": "a4ee23b5-3c30-4cbe-9b9c-5fd7e2709d16"
+      }
+    },
+    {
+      "id": "dinah-jane-fifth-harmony",
+      "name": "다이너 제인",
+      "name_en": "Dinah Jane",
+      "real_name": {
+        "en": "Dinah Jane Hansen"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifth-harmony",
+          "from": "2012-07",
+          "to": "2018-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q28065951",
+        "musicbrainz": "2015ac37-b6a9-4eef-946d-595e9b06a832"
+      }
+    },
+    {
+      "id": "normani-fifth-harmony",
+      "name": "노르마니",
+      "name_en": "Normani",
+      "real_name": {
+        "en": "Normani Kordei Hamilton",
+        "native": "Normani Kordei Hamilton"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifth-harmony",
+          "from": "2012-07",
+          "to": "2018-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q28148022",
+        "musicbrainz": "04d93730-f81c-450c-8441-d5f5fcf98485"
+      }
+    },
+    {
+      "id": "hana-fifty-fifty",
+      "name": "하나",
+      "name_en": "Hana",
+      "real_name": {
+        "ko": "임하람",
+        "en": "Lim Haram",
+        "native": "林하람"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifty-fifty",
+          "from": "2024-08",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q129548220",
+        "musicbrainz": "5cc1e5c7-323d-4ac3-8933-ef55f2673540"
+      }
+    },
+    {
+      "id": "chanelle-moon-fifty-fifty",
+      "name": "문샤넬",
+      "name_en": "Chanelle Moon",
+      "real_name": {
+        "ko": "토마스샤넬문",
+        "en": "Chanelle Moon Thomas",
+        "alt": [
+          {
+            "ko": "샤넬 문 토마스",
+            "en": "Chanelle Moon Thomas",
+            "note": "미국 여권 이름"
+          }
+        ]
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifty-fifty",
+          "from": "2024-08",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q129547871",
+        "musicbrainz": "cf7a87a7-e04d-4229-b62e-4719f4df205e"
+      }
+    },
+    {
+      "id": "yewon-fifty-fifty",
+      "name": "예원",
+      "name_en": "YEWON",
+      "real_name": {
+        "ko": "손예원",
+        "en": "Son Yewon",
+        "native": "孫叡源"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifty-fifty",
+          "from": "2024-08",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q129548065",
+        "musicbrainz": "2516e1b5-6ccd-4e9a-b690-68474843be3e"
+      }
+    },
+    {
+      "id": "keena-fifty-fifty",
+      "name": "키나",
+      "name_en": "KEENA",
+      "real_name": {
+        "ko": "송유니",
+        "en": "Song Yuni",
+        "native": "宋流馜",
+        "alt": [
+          {
+            "ko": "송자경",
+            "note": "개명 전 본명"
+          }
+        ]
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifty-fifty",
+          "from": "2022-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q117178583",
+        "musicbrainz": "5822b73a-daa5-42d9-bd15-8c852b0c4b37"
+      }
+    },
+    {
+      "id": "athena-fifty-fifty",
+      "name": "아테나",
+      "name_en": "ATHENA",
+      "real_name": {
+        "ko": "아테나 양",
+        "en": "Athena Yang",
+        "alt": [
+          {
+            "ko": "양쯔셴",
+            "en": "Yang Tzu-hsien",
+            "native": "楊子嫻",
+            "note": "대만 이름"
+          }
+        ]
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifty-fifty",
+          "from": "2024-08",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q129548317",
+        "musicbrainz": "bc3a16b4-a085-4293-9419-3e768213ead9"
+      }
+    },
+    {
+      "id": "aran-fifty-fifty",
+      "name": "아란",
+      "name_en": "Aran",
+      "real_name": {
+        "ko": "정은아",
+        "en": "Jeong Eunah"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifty-fifty",
+          "from": "2022-11",
+          "to": "2023-10"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "9b986a47-8030-4138-b9c9-de8b9b4e932d"
+      }
+    },
+    {
+      "id": "saena-fifty-fifty",
+      "name": "새나",
+      "name_en": "Saena",
+      "real_name": {
+        "ko": "정세현",
+        "en": "Jeong Sehyun",
+        "native": "鄭洗弦"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifty-fifty",
+          "from": "2022-11",
+          "to": "2023-10"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "605a07db-b02f-4f6a-a0a2-13c05b914e04"
+      }
+    },
+    {
+      "id": "sio-fifty-fifty",
+      "name": "시오",
+      "name_en": "Sio",
+      "real_name": {
+        "ko": "정지호",
+        "en": "Jeong Jiho",
+        "native": "鄭支淏"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "fifty-fifty",
+          "from": "2022-11",
+          "to": "2023-10"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "104a95c0-2d1f-44fb-bd82-2f7b6c58f0d9"
+      }
+    },
+    {
+      "id": "samantha-gongol-marian-hill",
+      "name": "사만다 공골",
+      "name_en": "Samantha Gongol",
+      "real_name": {
+        "ko": "사만다 리 공골",
+        "en": "Samantha Lee Gongol"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "marian-hill",
+          "from": "2013",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q140937081",
+        "musicbrainz": "68a80eaa-808a-4cad-9987-2d6cd1aee6a2"
+      }
+    },
+    {
+      "id": "jeremy-lloyd-marian-hill",
+      "name": "제레미 로이드",
+      "name_en": "Jeremy Lloyd",
+      "real_name": {
+        "ko": "제레미 로이드",
+        "en": "Jeremy Lloyd"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "marian-hill",
+          "from": "2013",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30189878",
+        "musicbrainz": "c9e4b645-c36b-49cb-8245-d59857a7f15f"
+      }
+    },
+    {
+      "id": "nina-niziu",
+      "name": "니나",
+      "name_en": "NINA",
+      "real_name": {
+        "en": "Nina Makino-Hillman"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "niziu",
+          "from": "2020-12",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q100493495",
+        "musicbrainz": "df787b57-d428-4dad-9665-6eb4d288dd46"
+      }
+    },
+    {
+      "id": "mako-niziu",
+      "name": "마코",
+      "name_en": "Mako",
+      "real_name": {
+        "native": "山口真子"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "niziu",
+          "from": "2020-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q106918546",
+        "musicbrainz": "de3ecd7a-a5bd-4fcc-a37e-83cf7959912f"
+      }
+    },
+    {
+      "id": "rio-niziu",
+      "name": "리오",
+      "name_en": "RIO",
+      "real_name": {
+        "ko": "하나바시 리오",
+        "en": "Hanabashi Rio",
+        "native": "花橋梨緒"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "niziu",
+          "from": "2020-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q106923586",
+        "musicbrainz": "6c12db49-8fe5-4ffd-8838-3614743f6936"
+      }
+    },
+    {
+      "id": "maya-niziu",
+      "name": "마야",
+      "name_en": "MAYA",
+      "real_name": {
+        "ko": "카츠무라 마야",
+        "en": "Katsumura Maya",
+        "native": "勝村摩耶"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "niziu",
+          "from": "2020-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q106925309",
+        "musicbrainz": "fd6f55af-77a7-45fa-a548-4955106de102"
+      }
+    },
+    {
+      "id": "riku-niziu",
+      "name": "리쿠",
+      "name_en": "RIKU",
+      "real_name": {
+        "ko": "오에 리쿠",
+        "en": "Oe Riku",
+        "native": "大江梨久"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "niziu",
+          "from": "2020-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q106926179",
+        "musicbrainz": "a2eb25cd-77f7-4fba-a739-0ab2c034d69a"
+      }
+    },
+    {
+      "id": "ayaka-arai-niziu",
+      "name": "아야카",
+      "name_en": "Ayaka Arai",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "niziu",
+          "from": "2020-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q106926437",
+        "musicbrainz": "1ccc2ba3-20e7-479d-bd23-b0460ef5f473"
+      }
+    },
+    {
+      "id": "mayuka-ogou-niziu",
+      "name": "마유카",
+      "name_en": "Mayuka Ogou",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "niziu",
+          "from": "2020-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q106940477",
+        "musicbrainz": "32165ad3-095e-473e-866b-6cf185b47e75"
+      }
+    },
+    {
+      "id": "rima-yokoi-niziu",
+      "name": "리마",
+      "name_en": "Rima Yokoi",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "niziu",
+          "from": "2020-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q106940564",
+        "musicbrainz": "dd986000-dbd7-4e7b-9cab-2d1e69512245"
+      }
+    },
+    {
+      "id": "miihi-niziu",
+      "name": "미이히",
+      "name_en": "MIIHI",
+      "real_name": {
+        "native": "鈴野 未光"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "niziu",
+          "from": "2020-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q106940664",
+        "musicbrainz": "cf8aea83-b352-4ea2-b59b-c9e2988c5b35"
+      }
+    },
+    {
+      "id": "ayaka-arai-niziu-2",
+      "name": "아라이 아야카",
+      "name_en": "Ayaka Arai",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "niziu",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q138005079"
+      }
+    },
+    {
+      "id": "nayoung-pristin",
+      "name": "나영",
+      "name_en": "NAYOUNG",
+      "real_name": {
+        "ko": "임나영",
+        "en": "Lim Na-young",
+        "native": "林娜榮"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pristin",
+          "from": "2017-03",
+          "to": "2019-05"
+        },
+        {
+          "act": "ioi",
+          "from": "2016-05",
+          "to": "2017-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q24832146",
+        "musicbrainz": "dc3d4ae5-aa42-45f5-823e-bcb6b118110c"
+      }
+    },
+    {
+      "id": "zhou-jieqiong-pristin",
+      "name": "결경",
+      "name_en": "Zhou Jieqiong",
+      "real_name": {
+        "native": "周潔瓊"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pristin",
+          "from": "2016-03",
+          "to": "2019-05"
+        },
+        {
+          "act": "ioi",
+          "from": "2016-04",
+          "to": "2017-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q24833180",
+        "musicbrainz": "8a25eed8-057d-44f0-b16b-c432a5914ed5"
+      }
+    },
+    {
+      "id": "xiyeon-pristin",
+      "name": "시연",
+      "name_en": "Xiyeon",
+      "real_name": {
+        "ko": "박정현"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pristin",
+          "from": "2017-03",
+          "to": "2019-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q27953988",
+        "musicbrainz": "d6a6a486-47ee-45c7-bc17-ec5b42e70a24"
+      }
+    },
+    {
+      "id": "kyla-pristin",
+      "name": "카일라",
+      "name_en": "Kyla",
+      "real_name": {
+        "ko": "카일라 솔희 매시",
+        "en": "Kyla Solhee Massie"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pristin",
+          "from": "2016-03",
+          "to": "2019-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q28970744",
+        "musicbrainz": "12ea0b31-20fb-499b-b200-4002bd7cdbfa"
+      }
+    },
+    {
+      "id": "eunwoo-pristin",
+      "name": "은우",
+      "name_en": "Eunwoo",
+      "real_name": {
+        "ko": "정은우"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pristin",
+          "from": "2016-03",
+          "to": "2019-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q27952338",
+        "musicbrainz": "8a50dfb2-faf4-4394-8072-37e12be45497"
+      }
+    },
+    {
+      "id": "kim-minkyeung-pristin",
+      "name": "민경",
+      "name_en": "Kim Minkyeung",
+      "real_name": {
+        "ko": "김민경"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pristin",
+          "from": "2016-03",
+          "to": "2019-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q27953983",
+        "musicbrainz": "b797ae51-0b89-4360-8b58-d4c1176fd566"
+      }
+    },
+    {
+      "id": "yuha-pristin",
+      "name": "경원",
+      "name_en": "KYUNGWON",
+      "real_name": {
+        "ko": "강경원",
+        "en": "Kang Kyung-won",
+        "native": "姜京元"
+      },
+      "former_names": [
+        "유하"
+      ],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pristin",
+          "from": "2016-03",
+          "to": "2019-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q27953985",
+        "musicbrainz": "68fc7bfa-79b7-43e6-80fd-760039066b0c"
+      }
+    },
+    {
+      "id": "bae-sung-yeon-pristin",
+      "name": "성연",
+      "name_en": "Bae Sung-yeon",
+      "real_name": {
+        "ko": "배성연"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pristin",
+          "from": "2016-03",
+          "to": "2019-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q27951936",
+        "musicbrainz": "917db695-9ae2-47c1-85ca-5b074e5cbd75"
+      }
+    },
+    {
+      "id": "yehana-pristin",
+      "name": "예하나",
+      "name_en": "Yehana",
+      "real_name": {
+        "ko": "김예원",
+        "en": "Kim Ye-won",
+        "native": "金譽媛"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pristin",
+          "from": "2016-03",
+          "to": "2019-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q48893617",
+        "musicbrainz": "21ef4cae-0e93-41aa-9803-b23606c3ebb9"
+      }
+    },
+    {
+      "id": "kang-yae-bin-pristin",
+      "name": "예빈",
+      "name_en": "Kang Yae-bin",
+      "real_name": {
+        "ko": "강예빈"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pristin",
+          "from": "2016-03",
+          "to": "2019-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q27953986",
+        "musicbrainz": "c2c1d3ce-7d17-46b5-96c2-c8bd21f903c6"
+      }
+    },
+    {
+      "id": "kimberly-wyatt-the-pussycat-dolls",
+      "name": "킴벌리 와이어트",
+      "name_en": "Kimberly Wyatt",
+      "real_name": {
+        "en": "Kimberly Kaye Wyatt",
+        "native": "Kimberly Wyatt"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "the-pussycat-dolls",
+          "from": "2019-09",
+          "to": null
+        },
+        {
+          "act": "the-pussycat-dolls",
+          "from": null,
+          "to": "2010-02"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q229697",
+        "musicbrainz": "2e41060f-9de9-4bf5-b453-697caa59084f"
+      }
+    },
+    {
+      "id": "carmit-bachar-the-pussycat-dolls",
+      "name": "카밋 버처",
+      "name_en": "Carmit Bachar",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "the-pussycat-dolls",
+          "from": "2019-09",
+          "to": null
+        },
+        {
+          "act": "the-pussycat-dolls",
+          "from": null,
+          "to": "2008-03"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q233291",
+        "musicbrainz": "d7fd1193-54e8-4ae6-8e98-c5b7ab8cba9c"
+      }
+    },
+    {
+      "id": "jessica-sutta-the-pussycat-dolls",
+      "name": "제시카 수타",
+      "name_en": "Jessica Sutta",
+      "real_name": {
+        "en": "Jessica Lynn Sutta"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "the-pussycat-dolls",
+          "from": "2019-09",
+          "to": null
+        },
+        {
+          "act": "the-pussycat-dolls",
+          "from": null,
+          "to": "2010-02"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q202662",
+        "musicbrainz": "1a20bf2d-08ee-4a20-a8cb-d95426835515"
+      }
+    },
+    {
+      "id": "ashley-roberts-the-pussycat-dolls",
+      "name": "애슐리 로버츠",
+      "name_en": "Ashley Roberts",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "the-pussycat-dolls",
+          "from": "2019-09",
+          "to": null
+        },
+        {
+          "act": "the-pussycat-dolls",
+          "from": null,
+          "to": "2010-02"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q230990",
+        "musicbrainz": "64f177b1-00c4-46d5-b04f-84b00f27483f"
+      }
+    },
+    {
+      "id": "nicole-scherzinger-the-pussycat-dolls",
+      "name": "니콜 셰르징거",
+      "name_en": "Nicole Scherzinger",
+      "real_name": {
+        "en": "Nicole Prascovia Elikolani Valiente"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "the-pussycat-dolls",
+          "from": "2019-09",
+          "to": null
+        },
+        {
+          "act": "the-pussycat-dolls",
+          "from": null,
+          "to": "2010-12"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q167696",
+        "musicbrainz": "0f7534a6-dc5f-46ca-a2e0-13d214cdd52b"
+      }
+    },
+    {
+      "id": "melody-thornton-the-pussycat-dolls",
+      "name": "멜로디 숀튼",
+      "name_en": "Melody Thornton",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "the-pussycat-dolls",
+          "from": null,
+          "to": "2010-02"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q143286",
+        "musicbrainz": "afe27070-de01-4043-b669-2fde3f338b4a"
+      }
+    },
+    {
+      "id": "kaya-jones-the-pussycat-dolls",
+      "name": "카야 존스",
+      "name_en": "Kaya Jones",
+      "real_name": {
+        "en": "Chrystal Charisse Neria"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "the-pussycat-dolls",
+          "from": null,
+          "to": "2004-09"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "a61575e3-86e3-4c94-a554-8263a9e83960"
+      }
+    },
+    {
+      "id": "kang-yuchan-unb",
+      "name": "강유찬",
+      "name_en": "KANG YUCHAN",
+      "real_name": {
+        "ko": "강유찬"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "unb",
+          "from": "2018-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q113357150",
+        "musicbrainz": "abdba573-0567-45b3-82a2-a4d5087289ba"
+      }
+    },
+    {
+      "id": "feeldog-unb",
+      "name": "필독",
+      "name_en": "Feeldog",
+      "real_name": {
+        "ko": "오광석"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "unb",
+          "from": "2018-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q27951527",
+        "musicbrainz": "6afe2d2a-83e6-4b0e-9c38-86efffd3d866"
+      }
+    },
+    {
+      "id": "lee-eui-jin-unb",
+      "name": "의진",
+      "name_en": "Lee Eui-jin",
+      "real_name": {
+        "en": "Lee Eui-jin"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "unb",
+          "from": "2018-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q51884158",
+        "musicbrainz": "be007e3e-2d1e-49d4-b54d-573c7b1b8890"
+      }
+    },
+    {
+      "id": "kijung-unb",
+      "name": "기중",
+      "name_en": "Kijung",
+      "real_name": {
+        "ko": "김기중"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "unb",
+          "from": "2018-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q112021346",
+        "musicbrainz": "149da934-a03b-4490-b63e-a3559bc29607"
+      }
+    },
+    {
+      "id": "ji-hansol-unb",
+      "name": "한솔",
+      "name_en": "Ji Hansol",
+      "real_name": {
+        "ko": "지한솔"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "unb",
+          "from": "2018-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q41513728",
+        "musicbrainz": "dec6e1ab-0070-44bc-a593-a75deba779eb"
+      }
+    },
+    {
+      "id": "jun-unb",
+      "name": "준",
+      "name_en": "JUN",
+      "real_name": {
+        "ko": "이준영",
+        "en": "Lee Jun-young",
+        "native": "李濬榮"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "unb",
+          "from": "2018-02",
+          "to": "2019-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q49580130",
+        "musicbrainz": "6cbdb556-46ba-4641-9fce-0e5151413be0"
+      }
+    },
+    {
+      "id": "ko-ho-jung-unb",
+      "name": "호정",
+      "name_en": "Ko Ho-jung",
+      "real_name": {
+        "ko": "고호정"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "unb",
+          "from": "2018-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q55727455",
+        "musicbrainz": "5b2da982-cf24-41d1-a223-498e6f606d13"
+      }
+    },
+    {
+      "id": "daewon-unb",
+      "name": "대원",
+      "name_en": "Daewon",
+      "real_name": {
+        "ko": "박대원"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "unb",
+          "from": "2018-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q55736873",
+        "musicbrainz": "38f17cfa-8767-41cc-9027-edd9b73a2c31"
+      }
+    },
+    {
+      "id": "marco-unb",
+      "name": "마르코",
+      "name_en": "Marco",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "unb",
+          "from": "2018-02",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "55a88a92-43f8-4ef5-b797-5ee20609d29b"
+      }
+    },
+    {
+      "id": "ko-ho-jung-unb-2",
+      "name": "고호정",
+      "name_en": null,
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "unb",
+          "from": "2018-03",
+          "to": "2019-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "3da18dc0-0699-4706-9c36-47fe01e478a3"
+      }
+    },
+    {
+      "id": "elisia-unis",
+      "name": "엘리시아",
+      "name_en": "Elisia",
+      "real_name": {
+        "en": "Elisia Lyrisse Cabais Parmisano"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "unis",
+          "from": "2024-01",
+          "to": "2026-09"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q124283321",
+        "musicbrainz": "5933a9e9-116d-4e15-86b3-f2ff05f66dc7"
+      }
+    },
+    {
+      "id": "gehlee-dangca-unis",
+      "name": "당카 젤리",
+      "name_en": "Gehlee Dangca",
+      "real_name": {
+        "en": "Gehlee Gimena Dangca"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "unis",
+          "from": "2024-01",
+          "to": "2026-09"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q124295849",
+        "musicbrainz": "a887a52d-56b4-4078-881a-e141bcd033d3"
+      }
+    },
+    {
+      "id": "kotoko-unis",
+      "name": "코토코",
+      "name_en": "Kotoko",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "unis",
+          "from": "2024-01",
+          "to": "2026-09"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q125222461",
+        "musicbrainz": "2b7c9893-7eeb-4b3e-852c-058545cb86d0"
+      }
+    },
+    {
+      "id": "lim-seo-won-unis",
+      "name": "임서원",
+      "name_en": "Lim Seo-won",
+      "real_name": {
+        "ko": "임서원"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "unis",
+          "from": "2024-01",
+          "to": "2026-09"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q125223945",
+        "musicbrainz": "b8885c4c-936e-4871-8af9-241e90004d08"
+      }
+    },
+    {
+      "id": "nana-unis",
+      "name": "나나",
+      "name_en": "Nana",
+      "real_name": {
+        "ko": "에자키 나나",
+        "en": "Ezaki Nana",
+        "native": "江崎菜々"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "unis",
+          "from": "2024-01",
+          "to": "2026-09"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q125221721",
+        "musicbrainz": "a1baad4a-e601-47f7-938c-857b7bad9494"
+      }
+    },
+    {
+      "id": "oh-yoon-a-unis",
+      "name": "오윤아",
+      "name_en": "Oh Yoon-a",
+      "real_name": {
+        "ko": "오윤아"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "unis",
+          "from": "2024-01",
+          "to": "2026-09"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q125223559",
+        "musicbrainz": "2e010493-669b-4af5-b7ef-4378eeeb3e7c"
+      }
+    },
+    {
+      "id": "bang-yun-ha-unis",
+      "name": "방윤하",
+      "name_en": "Bang Yun-ha",
+      "real_name": {
+        "ko": "방윤하"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "unis",
+          "from": "2024-01",
+          "to": "2026-09"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q125223001",
+        "musicbrainz": "2f01ffa9-1b2f-4b96-8bd0-7cd90a8444f4"
+      }
+    },
+    {
+      "id": "jin-hyeonju-unis",
+      "name": "진현주",
+      "name_en": "JIN HYEONJU",
+      "real_name": {
+        "ko": "진현주",
+        "en": "Jin Hyeon-ju",
+        "native": "陳賢珠"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "unis",
+          "from": "2024-01",
+          "to": "2026-09"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q84324505",
+        "musicbrainz": "d3e0e7ec-9cdd-4ba8-9715-707e47f07d3c"
+      }
+    },
+    {
+      "id": "park-jihoon-wanna-one",
+      "name": "박지훈",
+      "name_en": "PARK JIHOON",
+      "real_name": {
+        "ko": "박지훈",
+        "en": "Park Ji-hoon",
+        "native": "朴志訓"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30114466",
+        "musicbrainz": "788e77a2-00bd-452b-8196-330c64826a35"
+      }
+    },
+    {
+      "id": "kangdaniel-wanna-one",
+      "name": "강다니엘",
+      "name_en": "KANGDANIEL",
+      "real_name": {
+        "ko": "강의건",
+        "en": "Daniel Kang"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30243777",
+        "musicbrainz": "43a65e0c-98eb-4b6b-8931-1ea3dab0e8eb"
+      }
+    },
+    {
+      "id": "kim-jae-hwan-wanna-one",
+      "name": "김재환",
+      "name_en": "Kim Jae Hwan",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        },
+        {
+          "act": "produce101-national-son",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30311663",
+        "musicbrainz": "174fe0a5-2861-44d0-8bb8-0f6d639b91ef"
+      }
+    },
+    {
+      "id": "lai-kuan-li-wanna-one",
+      "name": "라이관린",
+      "name_en": "Lai Kuan-li",
+      "real_name": {
+        "native": "賴冠霖"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        },
+        {
+          "act": "produce101-national-son",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30311684",
+        "musicbrainz": "adef559e-db36-4ae1-b365-4c54627f83d0"
+      }
+    },
+    {
+      "id": "park-woojin-wanna-one",
+      "name": "박우진",
+      "name_en": "Park Woojin",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        },
+        {
+          "act": "produce101-national-son",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30311706",
+        "musicbrainz": "df25ea5f-1a4d-4234-a844-41697e0e7f5e"
+      }
+    },
+    {
+      "id": "ong-seongwu-wanna-one",
+      "name": "옹성우",
+      "name_en": "Ong Seongwu",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        },
+        {
+          "act": "produce101-national-son",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30311753",
+        "musicbrainz": "0a2cc98f-257e-47b0-b3a4-0effca9402d8"
+      }
+    },
+    {
+      "id": "yoon-ji-sung-wanna-one",
+      "name": "윤지성",
+      "name_en": "Yoon Ji-sung",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30311766",
+        "musicbrainz": "0fc94bbf-d10e-4b43-96ac-6a992b781d7a"
+      }
+    },
+    {
+      "id": "lee-dae-hwi-wanna-one",
+      "name": "이대휘",
+      "name_en": "Lee Dae-hwi",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        },
+        {
+          "act": "produce101-national-son",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30311778",
+        "musicbrainz": "ed5f9c5f-36dd-41ae-ab90-61168eec248e"
+      }
+    },
+    {
+      "id": "bae-jinyoung-wanna-one",
+      "name": "배진영",
+      "name_en": "BAE JINYOUNG",
+      "real_name": {
+        "ko": "배진영",
+        "en": "Bae Jin-young",
+        "native": "裵珍映"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30313912",
+        "musicbrainz": "ea7bdd1d-df83-4414-82e0-627d5f30036c"
+      }
+    },
+    {
+      "id": "ha-sung-woon-wanna-one",
+      "name": "하성운",
+      "name_en": "Ha Sung-woon",
+      "real_name": null,
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "wanna-one",
+          "from": "2017-06",
+          "to": "2019-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q30313948",
+        "musicbrainz": "199b8c86-4aff-4e97-9534-ee8f2677077a"
+      }
+    },
+    {
+      "id": "kei-lovelyz",
+      "name": "케이",
+      "name_en": "Kei",
+      "real_name": {
+        "ko": "김지연",
+        "en": "Kim Ji-yeon",
+        "native": "金志姸"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "lovelyz",
+          "from": "2014-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q12588803",
+        "musicbrainz": "d16ff77c-b09f-4c73-83df-263ed68a3af3"
+      }
+    },
+    {
+      "id": "yoo-ji-ae-lovelyz",
+      "name": "유지애",
+      "name_en": "Yoo Ji-ae",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "lovelyz",
+          "from": "2014-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q13428840",
+        "musicbrainz": "972534d5-90db-4205-9cc0-3a089456d94c"
+      }
+    },
+    {
+      "id": "lee-su-jeong-lovelyz",
+      "name": "베이비 소울",
+      "name_en": "Lee Su Jeong",
+      "real_name": {
+        "ko": "이수정"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "lovelyz",
+          "from": "2014-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q16181012",
+        "musicbrainz": "32bddcee-6858-4256-80e0-8761f1de1dfc"
+      }
+    },
+    {
+      "id": "jin-lovelyz",
+      "name": "진",
+      "name_en": "JIN",
+      "real_name": {
+        "ko": "박명은",
+        "en": "Park Myung-eun",
+        "native": "朴明恩",
+        "alt": [
+          {
+            "ko": "박지우",
+            "en": "Park Ji-woo",
+            "note": "개명 후 본명"
+          }
+        ]
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "lovelyz",
+          "from": "2014-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q18381209",
+        "musicbrainz": "81b9e86a-8064-4695-a83c-c5b640eebe90"
+      }
+    },
+    {
+      "id": "seo-ji-soo-lovelyz",
+      "name": "서지수",
+      "name_en": "Seo Ji-soo",
+      "real_name": {
+        "ko": "서지수",
+        "en": "Seo Ji-soo",
+        "native": "徐智秀"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "lovelyz",
+          "from": "2014-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q18531271",
+        "musicbrainz": "a6bfccd5-dae7-4902-9055-528ccaf03806"
+      }
+    },
+    {
+      "id": "yein-lovelyz",
+      "name": "정예인",
+      "name_en": "Yein",
+      "real_name": {
+        "ko": "정예인",
+        "en": "Jeong Ye-in"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "lovelyz",
+          "from": "2014-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q21012418",
+        "musicbrainz": "b5c0209a-2068-4cea-b966-896d4b9e03dd"
+      }
+    },
+    {
+      "id": "mijoo-lovelyz",
+      "name": "이승아",
+      "name_en": "MIJOO",
+      "real_name": {
+        "ko": "이미주"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "lovelyz",
+          "from": "2014-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q21059878",
+        "musicbrainz": "bb385616-64eb-462b-a80e-abd7763c0f17"
+      }
+    },
+    {
+      "id": "ryu-su-jeong-lovelyz",
+      "name": "류수정",
+      "name_en": "Ryu Su-jeong",
+      "real_name": {
+        "ko": "류수정",
+        "en": "Ryu Su-jeong"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "lovelyz",
+          "from": "2014-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q20946085",
+        "musicbrainz": "c547d043-c7f4-4f87-a587-0924be4cebaf"
+      }
+    },
+    {
+      "id": "dami-bestie",
+      "name": "혜연",
+      "name_en": "Dami",
+      "real_name": {
+        "ko": "강혜연"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "bestie",
+          "from": "2013-07",
+          "to": null
+        },
+        {
+          "act": "exid",
+          "from": "2012-02",
+          "to": "2012-04"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q16766832",
+        "musicbrainz": "b3f0d11a-b0fc-4a37-8baf-4f9577e1f072"
+      }
+    },
+    {
+      "id": "haeryung-bestie",
+      "name": "해령",
+      "name_en": "Haeryung",
+      "real_name": {
+        "ko": "나해령"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "bestie",
+          "from": "2013-07",
+          "to": null
+        },
+        {
+          "act": "exid",
+          "from": "2012-02",
+          "to": "2012-04"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q16767981",
+        "musicbrainz": "477af55d-042f-4e54-93e4-edcf4aed32be"
+      }
+    },
+    {
+      "id": "dahye-bestie",
+      "name": "다혜",
+      "name_en": "Dahye",
+      "real_name": {
+        "ko": "송다헤"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "bestie",
+          "from": "2013-07",
+          "to": "2017-09"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q20687781",
+        "musicbrainz": "754496d2-5ba3-470e-9b80-015b63f10562"
+      }
+    },
+    {
+      "id": "uji-bestie",
+      "name": "유지",
+      "name_en": "U·JI",
+      "real_name": {
+        "ko": "정유지",
+        "en": "Jung Yoo-ji",
+        "native": "鄭有智"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "bestie",
+          "from": "2013-07",
+          "to": "2017-09"
+        },
+        {
+          "act": "exid",
+          "from": "2012-02",
+          "to": "2012-04"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q24855952",
+        "musicbrainz": "bff3ea20-ab85-4f65-8987-88895a6e74a3"
+      }
+    },
+    {
+      "id": "shin-bong-sun-celeb-five",
+      "name": "신봉선",
+      "name_en": "Shin Bong-sun",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "celeb-five",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q12604290"
+      }
+    },
+    {
+      "id": "ahn-young-mi-celeb-five",
+      "name": "안영미",
+      "name_en": "Ahn Young-mi",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "celeb-five",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q12605767"
+      }
+    },
+    {
+      "id": "song-eun-i-celeb-five",
+      "name": "송은이",
+      "name_en": "Song Eun-i",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "celeb-five",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q6820702"
+      }
+    },
+    {
+      "id": "kim-shin-young-celeb-five",
+      "name": "김신영",
+      "name_en": "Kim Shin-young",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "celeb-five",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q624068"
+      }
+    },
+    {
+      "id": "seen-hyun-hee-shin-hyunhee-and-kimroot",
+      "name": "신현희",
+      "name_en": "Seen Hyun Hee",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "shin-hyunhee-and-kimroot",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "e3bf72e2-d57f-4af5-9817-70a67ac04577"
+      }
+    },
+    {
+      "id": "tablo-epik-high",
+      "name": "이선웅",
+      "name_en": "Tablo",
+      "real_name": {
+        "ko": "이선웅",
+        "en": "Daniel Armand Lee"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "epik-high",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q18800",
+        "musicbrainz": "0fad358b-6147-46fc-be41-032500786ed1"
+      }
+    },
+    {
+      "id": "dj-tukutz-epik-high",
+      "name": "DJ 투것",
+      "name_en": "DJ Tukutz",
+      "real_name": {
+        "ko": "김정식",
+        "en": "Kim Jeong-sik"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "epik-high",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q50593",
+        "musicbrainz": "e3b65f52-c41a-479c-94e5-371902acd2a8"
+      }
+    },
+    {
+      "id": "mithra-jin-epik-high",
+      "name": "미쓰라 진",
+      "name_en": "Mithra Jin",
+      "real_name": {
+        "ko": "최진",
+        "en": "Choi Jin"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "epik-high",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q50594",
+        "musicbrainz": "9e0346de-34fc-4ec6-bcb7-c5b6c72340f4"
+      }
+    },
+    {
+      "id": "raina-orange-caramel",
+      "name": "레이나",
+      "name_en": "Raina",
+      "real_name": {
+        "ko": "오혜린",
+        "en": "Oh Hye-rin"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "orange-caramel",
+          "from": "2010-06",
+          "to": "2019-12"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q596923",
+        "musicbrainz": "f9f84fc1-2940-4c8a-8641-656a676c7baf"
+      }
+    },
+    {
+      "id": "lizzy-orange-caramel",
+      "name": "리지",
+      "name_en": "Lizzy",
+      "real_name": {
+        "ko": "박수영",
+        "en": "Park Soo-young",
+        "native": "朴修映",
+        "alt": [
+          {
+            "ko": "박수아",
+            "en": "Park Soo-ah",
+            "note": "개명 후 본명"
+          }
+        ]
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "orange-caramel",
+          "from": "2010-06",
+          "to": "2018-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q486196",
+        "musicbrainz": "0c82e0fc-51c1-4415-8db8-3cb68b63e451"
+      }
+    },
+    {
+      "id": "nana-orange-caramel",
+      "name": "나나",
+      "name_en": "NANA",
+      "real_name": {
+        "ko": "임진아",
+        "en": "Im Jin-ah",
+        "native": "林珍兒"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "orange-caramel",
+          "from": "2010-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q491515",
+        "musicbrainz": "daa1afd8-fe30-4465-acd9-e9725ca217ad"
+      }
+    },
+    {
+      "id": "lee-areum-t-ara",
+      "name": "이아름",
+      "name_en": "Lee Areum",
+      "real_name": {
+        "ko": "이아름"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "t-ara",
+          "from": "2012-07",
+          "to": "2013-07"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q1093105",
+        "musicbrainz": "30958292-91e9-4b95-8910-7a55a4f94be7"
+      }
+    },
+    {
+      "id": "soyeon-t-ara",
+      "name": "소연",
+      "name_en": "SOYEON",
+      "real_name": {
+        "ko": "박소연",
+        "en": "Park So-yeon",
+        "native": "朴昭姸",
+        "alt": [
+          {
+            "ko": "박인정",
+            "note": "개명 후 본명"
+          }
+        ]
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "t-ara",
+          "from": "2009-07",
+          "to": "2017-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q484886",
+        "musicbrainz": "8187583f-e083-4e87-98a8-d1ab1c52f5e0"
+      }
+    },
+    {
+      "id": "jeon-bo-ram-t-ara",
+      "name": "보람",
+      "name_en": "Jeon Bo-ram",
+      "real_name": {
+        "ko": "전보람"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "t-ara",
+          "from": "2009-07",
+          "to": "2017-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q486074",
+        "musicbrainz": "06be07ac-da3a-4e67-bb4a-5e882362ed14"
+      }
+    },
+    {
+      "id": "ryu-hwa-young-t-ara",
+      "name": "화영",
+      "name_en": "Ryu Hwa-young",
+      "real_name": {
+        "ko": "류화영"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "t-ara",
+          "from": null,
+          "to": "2012-07"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q486995",
+        "musicbrainz": "27c0f77a-3c53-4885-b237-82f0a899ae19"
+      }
+    },
+    {
+      "id": "kim-dani-t-ara",
+      "name": "다니",
+      "name_en": "Kim Dani",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "t-ara",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q12590780"
+      }
+    },
+    {
+      "id": "elsie-t-ara",
+      "name": "은정",
+      "name_en": "Elsie",
+      "real_name": {
+        "ko": "함은정"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "t-ara",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q140099",
+        "musicbrainz": "13c7a818-4041-4892-88f3-90c94c1914ab"
+      }
+    },
+    {
+      "id": "hyomin-t-ara",
+      "name": "효민",
+      "name_en": "HYOMIN",
+      "real_name": {
+        "ko": "박선영",
+        "en": "Park Sun-young",
+        "native": "朴宣映"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "t-ara",
+          "from": "2009-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q263279",
+        "musicbrainz": "c32e5c67-88f9-4111-b94c-ba28a36ea074"
+      }
+    },
+    {
+      "id": "jiyeon-park-t-ara",
+      "name": "지연",
+      "name_en": "Jiyeon Park",
+      "real_name": {
+        "ko": "박지연"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "t-ara",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q483563",
+        "musicbrainz": "34ae1dbe-3d91-4b5d-8cf8-9f054402849e"
+      }
+    },
+    {
+      "id": "qri-t-ara",
+      "name": "큐리",
+      "name_en": "Qri",
+      "real_name": {
+        "en": "Lee Ji-hyun"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "t-ara",
+          "from": "2009-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q487897",
+        "musicbrainz": "efc39620-b31e-4a51-bf6e-3c7247277509"
+      }
+    },
+    {
+      "id": "yang-ji-won-t-ara",
+      "name": "양지원",
+      "name_en": "Yang Ji-won",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "t-ara",
+          "from": null,
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "c62327fb-7383-452b-a319-2cc5ec2983ca"
+      }
+    },
+    {
+      "id": "kim-yechan-pinkfantasy",
+      "name": "예찬",
+      "name_en": "Kim Yechan",
+      "real_name": {
+        "ko": "김예찬",
+        "en": "Kim Yechan"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pinkfantasy",
+          "from": "2018-10",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q109818242",
+        "musicbrainz": "3efb70e0-30e1-4c02-85fb-62f300923182"
+      }
+    },
+    {
+      "id": "momoka-matsuda-pinkfantasy",
+      "name": "모모카",
+      "name_en": "Momoka Matsuda",
+      "real_name": {
+        "en": "Momoka Matsuda",
+        "native": "松田桃花"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pinkfantasy",
+          "from": "2021-12",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q111308973"
+      }
+    },
+    {
+      "id": "aini-pinkfantasy",
+      "name": "김희정",
+      "name_en": "Aini",
+      "real_name": {
+        "ko": "김희정"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pinkfantasy",
+          "from": null,
+          "to": "2020-04"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q97303476"
+      }
+    },
+    {
+      "id": "arang-pinkfantasy",
+      "name": "아랑",
+      "name_en": "Arang",
+      "real_name": {
+        "ko": "박예림",
+        "en": "Park Ye-rim",
+        "native": "朴禮林"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pinkfantasy",
+          "from": "2018-10",
+          "to": "2024-07"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q111308055"
+      }
+    },
+    {
+      "id": "the-great-king-pinkfantasy",
+      "name": "대왕",
+      "name_en": "The Great King",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pinkfantasy",
+          "from": "2018-10",
+          "to": "2024-07"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q111308475"
+      }
+    },
+    {
+      "id": "heesun-pinkfantasy",
+      "name": "희선",
+      "name_en": "Heesun",
+      "real_name": {
+        "ko": "박희선",
+        "en": "Park Hee-sun",
+        "native": "朴熙宣"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pinkfantasy",
+          "from": "2018-10",
+          "to": "2019-10"
+        },
+        {
+          "act": "pinkfantasy",
+          "from": "2021-01",
+          "to": "2024-07"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q111785716"
+      }
+    },
+    {
+      "id": "katae-miku-pinkfantasy",
+      "name": "미쿠",
+      "name_en": "MIKU",
+      "real_name": {
+        "ko": "카타에 미쿠",
+        "en": "Katae Miku",
+        "native": "片衛美紅"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "pinkfantasy",
+          "from": "2021-06",
+          "to": "2024-07"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q111796303"
+      }
+    },
+    {
+      "id": "youkuyng-aoa",
+      "name": "유경",
+      "name_en": "Youkuyng",
+      "real_name": {
+        "ko": "서유경",
+        "en": "Seo Yu-kyung",
+        "native": "徐有慶"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "aoa",
+          "from": "2012-08",
+          "to": "2016-10"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "96974619-dd23-4dbd-bb40-51977a4f13f8"
+      }
+    },
+    {
+      "id": "t-o-p-bigbang",
+      "name": "최승현",
+      "name_en": "T.O.P",
+      "real_name": {
+        "ko": "최승현"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "bigbang",
+          "from": "2006-08",
+          "to": "2023-05"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q495571",
+        "musicbrainz": "bb7246a8-40b6-4397-8322-448aaa2d33a3"
+      }
+    },
+    {
+      "id": "victory-bigbang",
+      "name": "승리",
+      "name_en": "Victory",
+      "real_name": {
+        "ko": "이승현"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "bigbang",
+          "from": "2006-08",
+          "to": "2019-03"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q428490",
+        "musicbrainz": "55aaa2e0-1e56-4159-a409-58c6858ab272"
+      }
+    },
+    {
+      "id": "daesung-bigbang",
+      "name": "강대성",
+      "name_en": "Daesung",
+      "real_name": {
+        "ko": "강대성"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "bigbang",
+          "from": "2006-08",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q194798",
+        "musicbrainz": "268b782c-b6c7-41a4-b2ef-36cddd76b6ad"
+      }
+    },
+    {
+      "id": "kg-girlset",
+      "name": "케이지",
+      "name_en": "KG",
+      "real_name": {
+        "en": "Keira Grace"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "girlset",
+          "from": "2023-09",
+          "to": "2024-07"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "43833913-9e93-44cc-b3c4-532f111dee05"
+      }
+    },
+    {
+      "id": "kaylee-girlset",
+      "name": "이서희",
+      "name_en": "Kaylee",
+      "real_name": {
+        "ko": "이서희",
+        "en": "Kaylee Lee"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "girlset",
+          "from": "2023-09",
+          "to": "2025-07"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "4174c168-ae6c-43d6-878b-e9c5c86b9903"
+      }
+    },
+    {
+      "id": "jian-lightsum",
+      "name": "지안",
+      "name_en": "Jian",
+      "real_name": {
+        "ko": "김지안"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "lightsum",
+          "from": "2021-06",
+          "to": "2022-10"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q115588873",
+        "musicbrainz": "087744af-34bd-42ff-a6b0-d3c1f74b6c47"
+      }
+    },
+    {
+      "id": "huiyeon-lightsum",
+      "name": "휘연",
+      "name_en": "Huiyeon",
+      "real_name": {
+        "ko": "오휘연"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "lightsum",
+          "from": "2021-06",
+          "to": "2022-10"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q115588871",
+        "musicbrainz": "9ccbacd6-4c13-4247-9d64-acc3b6bd36c2"
+      }
+    },
+    {
+      "id": "jungmin-nct",
+      "name": "정민",
+      "name_en": "Jungmin",
+      "real_name": {
+        "ko": "임정민"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "nct",
+          "from": "2023-09",
+          "to": "2023-10"
+        },
+        {
+          "act": "nct-wish",
+          "from": "2023-09",
+          "to": "2023-10"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "e3b77183-1f9f-4fce-8369-48219a10b260"
+      }
+    },
+    {
+      "id": "geng-han-super-junior",
+      "name": "한경",
+      "name_en": "Geng Han",
+      "real_name": {
+        "native": "韓庚"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "super-junior",
+          "from": "2005-11",
+          "to": "2009-12"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q391429",
+        "musicbrainz": "7dc21a6a-25e2-471c-a181-c7f198d4012d"
+      }
+    },
+    {
+      "id": "kim-young-woon-super-junior",
+      "name": "강인",
+      "name_en": "Kim Young-woon",
+      "real_name": {
+        "ko": "김영운"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "super-junior",
+          "from": "2005-11",
+          "to": "2019-07"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q483175",
+        "musicbrainz": "3025a46a-2a0a-4ec7-a194-da7de810fb48"
+      }
+    },
+    {
+      "id": "kibum-super-junior",
+      "name": "기범",
+      "name_en": "KIBUM",
+      "real_name": {
+        "ko": "김기범",
+        "en": "Kim Ki-beom",
+        "native": "金起範",
+        "alt": [
+          {
+            "ko": "브라이언 트레버 킴",
+            "en": "Bryan Trevor Kim",
+            "note": "미국 이름"
+          }
+        ]
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "super-junior",
+          "from": "2005-11",
+          "to": "2015-08"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q483541",
+        "musicbrainz": "4749b401-db9d-4ec7-a3f0-5ece533c1841"
+      }
+    },
+    {
+      "id": "lee-sung-min-super-junior",
+      "name": "성민",
+      "name_en": "Lee Sung-min",
+      "real_name": {
+        "ko": "이성민"
+      },
+      "former_names": [],
+      "gender": "M",
+      "memberships": [
+        {
+          "act": "super-junior",
+          "from": "2005-11",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q494222",
+        "musicbrainz": "20b7e783-acf7-4a7b-9fb3-6e207166e96d"
+      }
+    },
+    {
+      "id": "shuie-say-my-name",
+      "name": "슈이",
+      "name_en": "Shuie",
+      "real_name": {
+        "en": "Yang Shumeng"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "say-my-name",
+          "from": "2025-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "eb5fcb47-a6cb-48b3-a2a5-16b48f131add"
+      }
+    },
+    {
+      "id": "gwak-yeonji-triples",
+      "name": "곽연지",
+      "name_en": "Gwak Yeonji",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2024-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q123156641",
+        "musicbrainz": "e9b984ee-2c50-4411-bbaf-bf6ecb4db080"
+      }
+    },
+    {
+      "id": "jiwoo-triples",
+      "name": "이지우",
+      "name_en": "JiWoo",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2022-06",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q125894490",
+        "musicbrainz": "b16860e6-0db0-47cf-902b-844663b3c7d1"
+      }
+    },
+    {
+      "id": "soomin-triples",
+      "name": "김수민",
+      "name_en": "SooMin",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2022-08",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q127042398",
+        "musicbrainz": "8e145399-8f30-4ef5-93fb-4b133f33d196"
+      }
+    },
+    {
+      "id": "xinyu-triples",
+      "name": "신위",
+      "name_en": "Xinyu",
+      "real_name": {
+        "en": "Zhou Xinyu",
+        "native": "周心语"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2023-07",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q127110705",
+        "musicbrainz": "98826915-ff78-40e4-bad8-708584248c07"
+      }
+    },
+    {
+      "id": "seo-da-hyun-triples",
+      "name": "서다현",
+      "name_en": "Seo Da-hyun",
+      "real_name": {
+        "ko": "서다현",
+        "en": "Seo Da-hyun",
+        "native": "徐多賢"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2022-12",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q123156639",
+        "musicbrainz": "6d54ab00-a6d8-4b7a-bcb4-3d8103bdf672"
+      }
+    },
+    {
+      "id": "seoyeon-triples",
+      "name": "윤서연",
+      "name_en": "SeoYeon",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2022-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q126684254",
+        "musicbrainz": "6d7ed791-332b-42ac-994c-6cf922260fa7"
+      }
+    },
+    {
+      "id": "kim-chae-won-triples",
+      "name": "김채원",
+      "name_en": "Kim Chae-won",
+      "real_name": {
+        "ko": "김채원",
+        "en": "Kim Chae-won",
+        "native": "金采湲"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2024-05",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q127038396",
+        "musicbrainz": "35c5e43e-c2e5-4a1e-a33d-863a5d33b84f"
+      }
+    },
+    {
+      "id": "kotone-triples",
+      "name": "코토네",
+      "name_en": "Kotone",
+      "real_name": {
+        "en": "Kamimoto Kotone"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2023-01",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "56532d14-0fc8-4078-bc81-2fc919b71c41"
+      }
+    },
+    {
+      "id": "lynn-triples",
+      "name": "린",
+      "name_en": "Lynn",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2023-12",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "11aa9114-9ea8-4723-bc9c-8efe6b30664d"
+      }
+    },
+    {
+      "id": "joobin-triples",
+      "name": "주빈",
+      "name_en": "JooBin",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2023-12",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "e05ab22c-9b11-4f9d-9d3c-8ad9c2d4df7f"
+      }
+    },
+    {
+      "id": "ji-suhyeon-triples",
+      "name": "지연",
+      "name_en": "Ji SuhYeon",
+      "real_name": {
+        "ko": "지서연"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "triples",
+          "from": "2024-04",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "823b99e5-1a26-4c2e-8bb4-de988b807bb1"
+      }
+    },
+    {
+      "id": "bini-nine-muses",
+      "name": "비니",
+      "name_en": "Bini",
+      "real_name": {
+        "ko": "이혜빈"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "nine-muses",
+          "from": "2010-08",
+          "to": "2011-08"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q16083125",
+        "musicbrainz": "1020aea5-3961-49a5-967c-6ffa35483130"
+      }
+    },
+    {
+      "id": "sera-ryu-nine-muses",
+      "name": "류세라",
+      "name_en": "Sera Ryu",
+      "real_name": {
+        "ko": "류세라"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "nine-muses",
+          "from": "2010-08",
+          "to": "2014-06"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q7385484",
+        "musicbrainz": "271c1826-e8c2-404a-8217-7ce3fb292735"
+      }
+    },
+    {
+      "id": "kim-ra-na-nine-muses",
+      "name": "김라나",
+      "name_en": "Kim Ra-na",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "nine-muses",
+          "from": "2010-08",
+          "to": "2011-02"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q12587301",
+        "musicbrainz": "4a901cac-f438-4795-a182-106ce9909fde"
+      }
+    },
+    {
+      "id": "park-eun-ji-nine-muses",
+      "name": "박은지",
+      "name_en": "Park Eun-ji",
+      "real_name": {
+        "ko": "박은지"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "nine-muses",
+          "from": "2010-08",
+          "to": "2014-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q16090686",
+        "musicbrainz": "145b20b3-452c-4aae-a72c-9cfddc23fd8d"
+      }
+    },
+    {
+      "id": "jae-kyung-nine-muses",
+      "name": "재경",
+      "name_en": null,
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "nine-muses",
+          "from": "2010-08",
+          "to": "2010-10"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "deb5c150-fd30-4e20-afa8-0662d09829d3"
+      }
+    },
+    {
+      "id": "lee-sem-nine-muses",
+      "name": "이샘",
+      "name_en": null,
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "nine-muses",
+          "from": "2010-08",
+          "to": "2014-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "8f7da60d-ed97-4990-9442-f2fca6d025da"
+      }
+    },
+    {
+      "id": "kim-se-jung-ioi",
+      "name": "김세정",
+      "name_en": "Kim Se-jung",
+      "real_name": {
+        "ko": "김세정"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "ioi",
+          "from": "2016-05",
+          "to": "2017-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q22911780",
+        "musicbrainz": "c41fab9f-c9ac-4d6f-9ccc-53f28656e987"
+      }
+    },
+    {
+      "id": "kang-mi-na-ioi",
+      "name": "강미나",
+      "name_en": "Kang Mi-na",
+      "real_name": {
+        "ko": "강미나",
+        "en": "Kang Mi-na"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "ioi",
+          "from": "2016-04",
+          "to": "2017-01"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q24663999",
+        "musicbrainz": "64fa6be7-15f1-4f85-b2cf-7d0fb6e69178"
+      }
+    },
+    {
+      "id": "chae-yeon-ioi",
+      "name": "정채연",
+      "name_en": "Chae-yeon",
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "ioi",
+          "from": "2016-05",
+          "to": "2017-02"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q24959134",
+        "musicbrainz": "56debc89-c729-43bc-ac37-1750497d4a47"
+      }
+    },
+    {
+      "id": "songyee-wooah",
+      "name": "송이",
+      "name_en": null,
+      "real_name": null,
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "wooah",
+          "from": "2020-05",
+          "to": "2020-08"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "musicbrainz": "5feae2d4-a51d-4fdb-871e-7344db4dd6b5"
+      }
+    },
+    {
+      "id": "heo-young-jee-kara",
+      "name": "허영지",
+      "name_en": "Heo Young Jee",
+      "real_name": {
+        "ko": "허영지"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "kara",
+          "from": "2014-08",
+          "to": null
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q17302045",
+        "musicbrainz": "8b35dca2-82f9-486a-a601-9efab578006a"
+      }
+    },
+    {
+      "id": "kim-sung-hee-kara",
+      "name": "김성희",
+      "name_en": "Kim Sung-hee",
+      "real_name": {
+        "ko": "김성희",
+        "en": "Kim Sung-hee",
+        "native": "金成熙"
+      },
+      "former_names": [],
+      "gender": "F",
+      "memberships": [
+        {
+          "act": "kara",
+          "from": "2007-03",
+          "to": "2008-02"
+        }
+      ],
+      "solo": null,
+      "verified": false,
+      "external": {
+        "wikidata": "Q498071",
+        "musicbrainz": "9cd5ad59-d1d0-46bd-aaf0-0381625e9d27"
+      }
     }
   ]
 }
