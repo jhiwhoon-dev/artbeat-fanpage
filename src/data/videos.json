@@ -2,7 +2,9 @@
   {
     "youtube_id": "sNgtDoe8WSk",
     "title": "다이아 목걸이랑 반지 준비했다🤓 #연애의조건 #성운 #주강 #Seongwoon #Jookhang",
-    "covered_group": [],
+    "covered_group": [
+      "투어스"
+    ],
     "content_series": [],
     "tagged_members": [
       "lee-jookhang",
@@ -26,8 +28,12 @@
   {
     "youtube_id": "2AGyaYSjM3g",
     "title": "키스앤텔 최애 구간!! #KissnTell #세영 #Seyoung",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "aespa"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "ha-seyoung"
     ],
@@ -49,8 +55,12 @@
   {
     "youtube_id": "cnDnH7_V9xY",
     "title": "오늘 도입부 요정 #KissnTell #하은 #Haeun",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "aespa"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "yun-haeun"
     ],
@@ -72,8 +82,12 @@
   {
     "youtube_id": "NMVWZGKV9fg",
     "title": "따뜻한 연말연시 보내기 #KissnTell #나경 #Nakyeong",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "aespa"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "kim-nakyeong"
     ],
@@ -95,11 +109,14 @@
   {
     "youtube_id": "DFu_UKAzuVA",
     "title": "연습실에서도 빛이 나~ #KissnTell #유빈 #Yubin",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "aespa"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "oh-yubin",
-      "lee-yoobin"
+      "oh-yubin"
     ],
     "ads": [],
     "sponsors": [],
@@ -119,9 +136,14 @@
   {
     "youtube_id": "ciuCyadrI3A",
     "title": "징글벨~🦌",
-    "covered_group": [],
+    "covered_group": [
+      "aespa"
+    ],
     "content_series": [],
-    "tagged_members": [],
+    "tagged_members": [
+      "ha-seyoung",
+      "yun-haeun"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -144,14 +166,44 @@
       "aespa"
     ],
     "content_series": [
-      "AB PRACTICE"
+      "AB PRACTICE::2026y"
     ],
-    "tagged_members": [],
+    "tagged_members": [
+      "oh-yubin",
+      "yun-haeun",
+      "kim-nakyeong",
+      "ha-seyoung"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "oh-yubin",
+        "covered_group": "aespa",
+        "covered_member": "닝닝",
+        "covered_person": "ningning"
+      },
+      {
+        "member_id": "yun-haeun",
+        "covered_group": "aespa",
+        "covered_member": "윈터",
+        "covered_person": "winter"
+      },
+      {
+        "member_id": "kim-nakyeong",
+        "covered_group": "aespa",
+        "covered_member": "지젤",
+        "covered_person": "giselle"
+      },
+      {
+        "member_id": "ha-seyoung",
+        "covered_group": "aespa",
+        "covered_member": "카리나",
+        "covered_person": "karina"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-24",
     "content_type": "short",
@@ -168,7 +220,9 @@
   {
     "youtube_id": "JyadsYrIVcY",
     "title": "진짜 어떻게 하됴? #유화 #혜경 #나경 #Yuwha #Hyegyeong #Nakyeong",
-    "covered_group": [],
+    "covered_group": [
+      "소녀시대"
+    ],
     "content_series": [],
     "tagged_members": [
       "kim-nakyeong",
@@ -193,9 +247,18 @@
   {
     "youtube_id": "PxDJ58CqVzQ",
     "title": "이거지 #KISSNTELL #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "aespa"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "oh-yubin",
+      "yun-haeun",
+      "kim-nakyeong",
+      "ha-seyoung"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -214,9 +277,18 @@
   {
     "youtube_id": "M0-L24yAMPc",
     "title": "I wanna kiss n tell~ #KISSNTELL #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "aespa"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "oh-yubin",
+      "yun-haeun",
+      "kim-nakyeong",
+      "ha-seyoung"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -235,9 +307,18 @@
   {
     "youtube_id": "R_5GTGNyz1k",
     "title": "(저희는 춥지만) 따뜻한 연말이 되세요~ #KISSNTELL #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "aespa"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "oh-yubin",
+      "yun-haeun",
+      "kim-nakyeong",
+      "ha-seyoung"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -257,27 +338,47 @@
     "youtube_id": "d0ZuFSXUAbY",
     "title": "[여기서요?] 에스파 aespa - KISS N TELL | 커버댄스 Dance Cover @홍대",
     "covered_group": [
-      "윈터",
-      "KARINA",
-      "aespa",
-      "GISELLE"
+      "aespa"
     ],
     "content_series": [
-      "여기서요?"
+      "여기서요?::2026y"
     ],
     "tagged_members": [
-      "yun-haeun",
-      "ha-seyoung",
       "oh-yubin",
-      "kim-chan",
+      "yun-haeun",
       "kim-nakyeong",
-      "lee-yoobin"
+      "ha-seyoung"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "oh-yubin",
+        "covered_group": "aespa",
+        "covered_member": "닝닝",
+        "covered_person": "ningning"
+      },
+      {
+        "member_id": "yun-haeun",
+        "covered_group": "aespa",
+        "covered_member": "윈터",
+        "covered_person": "winter"
+      },
+      {
+        "member_id": "kim-nakyeong",
+        "covered_group": "aespa",
+        "covered_member": "지젤",
+        "covered_person": "giselle"
+      },
+      {
+        "member_id": "ha-seyoung",
+        "covered_group": "aespa",
+        "covered_member": "카리나",
+        "covered_person": "karina"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-23",
     "content_type": "video",
@@ -288,19 +389,17 @@
     "thumbnail_url": "https://i.ytimg.com/vi/d0ZuFSXUAbY/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "winter",
-      "karina",
-      "aespa",
-      "giselle"
+      "aespa"
     ]
   },
   {
     "youtube_id": "Fuw5UTnW7Xc",
     "title": "Yellow Baby Angel~🐥 #BabyAngel #예진 #Yejin",
-    "covered_group": [],
+    "covered_group": [
+      "나연"
+    ],
     "content_series": [],
     "tagged_members": [
-      "won-jin",
       "kang-yejin"
     ],
     "ads": [],
@@ -321,9 +420,18 @@
   {
     "youtube_id": "KhJphmE-J8Y",
     "title": "Merry Christmas~🎄 #Kissntell #릴레이댄스 #relaydance",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "aespa"
+    ],
+    "content_series": [
+      "릴레이 댄스::2026y"
+    ],
+    "tagged_members": [
+      "oh-yubin",
+      "yun-haeun",
+      "kim-nakyeong",
+      "ha-seyoung"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -366,8 +474,12 @@
   {
     "youtube_id": "o-LwW0n4Prw",
     "title": "발이 안 보이지? #ISPY #도희 #Dohui",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "NCT::NCT WISH"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "lee-yejin"
     ],
@@ -389,11 +501,14 @@
   {
     "youtube_id": "3r427HgIm3w",
     "title": "마지막에 엔딩요정은 기본이잖아~👌 #ISPY #환희 #Hwanhee",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "NCT::NCT WISH"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "yang-hwanhee",
-      "jungeun"
+      "yang-hwanhee"
     ],
     "ads": [],
     "sponsors": [],
@@ -413,8 +528,12 @@
   {
     "youtube_id": "ySPl2hoXpg4",
     "title": "귀엽지만은 않다구~! #ISPY #윤아 #Yuna",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "NCT::NCT WISH"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "cho-yuna"
     ],
@@ -436,10 +555,13 @@
   {
     "youtube_id": "X0VJV_DaQQI",
     "title": "갑자기 내게 생긴 능력🕵🏻‍♀️ #ISPY #지나 #Jina",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "NCT::NCT WISH"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "won-jin",
       "baek-jina"
     ],
     "ads": [],
@@ -460,8 +582,12 @@
   {
     "youtube_id": "Tf6sGy0c47E",
     "title": "작두 파트 보여드릴게요 #ISPY #용현 #Yonghyeon",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "NCT::NCT WISH"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
       "kim-yonghyeon"
     ],
@@ -483,11 +609,14 @@
   {
     "youtube_id": "MvwIdR12K2g",
     "title": "찾았다 내 백구🐶 #ISPY #종민 #Jongmin",
-    "covered_group": [],
-    "content_series": [],
+    "covered_group": [
+      "NCT::NCT WISH"
+    ],
+    "content_series": [
+      "AB PRACTICE::2026y"
+    ],
     "tagged_members": [
-      "lee-jongmin",
-      "min"
+      "lee-jongmin"
     ],
     "ads": [],
     "sponsors": [],
@@ -508,19 +637,61 @@
     "youtube_id": "MEA7E7tmWdI",
     "title": "엔시티 위시 NCT WISH - I SPY | Dance Practice",
     "covered_group": [
-      "NCT",
-      "NCT::NCT WISH",
       "NCT::NCT WISH"
     ],
     "content_series": [
-      "AB PRACTICE"
+      "AB PRACTICE::2026y"
     ],
-    "tagged_members": [],
+    "tagged_members": [
+      "lee-jongmin",
+      "lee-yejin",
+      "cho-yuna",
+      "yang-hwanhee",
+      "baek-jina",
+      "kim-yonghyeon"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "lee-jongmin",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "료",
+        "covered_person": "ryo"
+      },
+      {
+        "member_id": "lee-yejin",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "리쿠",
+        "covered_person": "riku"
+      },
+      {
+        "member_id": "cho-yuna",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "사쿠야",
+        "covered_person": "sakuya"
+      },
+      {
+        "member_id": "yang-hwanhee",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "시온",
+        "covered_person": "sion"
+      },
+      {
+        "member_id": "baek-jina",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "유우시",
+        "covered_person": "yushi"
+      },
+      {
+        "member_id": "kim-yonghyeon",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "재희",
+        "covered_person": "jaehee"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-21",
     "content_type": "video",
@@ -531,7 +702,6 @@
     "thumbnail_url": "https://i.ytimg.com/vi/MEA7E7tmWdI/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "nct",
       "nct-wish"
     ]
   },
@@ -566,9 +736,20 @@
   {
     "youtube_id": "nE3ariCKl9o",
     "title": "너란 애가 궁금해💭 #iSPY #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "NCT::NCT WISH"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "lee-jongmin",
+      "lee-yejin",
+      "cho-yuna",
+      "yang-hwanhee",
+      "baek-jina",
+      "kim-yonghyeon"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -587,9 +768,20 @@
   {
     "youtube_id": "LVH9g5hb574",
     "title": "귀여운 생물체들이 스파이로 등장🕵🏻‍♀️ #iSPY #ARTBEAT #여기서요",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "NCT::NCT WISH"
+    ],
+    "content_series": [
+      "여기서요?::2026y"
+    ],
+    "tagged_members": [
+      "lee-jongmin",
+      "lee-yejin",
+      "cho-yuna",
+      "yang-hwanhee",
+      "baek-jina",
+      "kim-yonghyeon"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -609,30 +801,61 @@
     "youtube_id": "b7-gVF4-TJk",
     "title": "[여기서요?] 엔시티 위시 NCT WISH - I SPY | 커버댄스 Dance Cover @홍대",
     "covered_group": [
-      "NCT",
-      "NCT::NCT WISH",
       "NCT::NCT WISH"
     ],
     "content_series": [
-      "여기서요?"
+      "여기서요?::2026y"
     ],
     "tagged_members": [
-      "won-jin",
-      "yang-hwanhee",
-      "kim-chan",
-      "baek-jina",
+      "lee-jongmin",
       "lee-yejin",
       "cho-yuna",
-      "lee-jongmin",
-      "kim-yonghyeon",
-      "park-jaehee",
-      "min"
+      "yang-hwanhee",
+      "baek-jina",
+      "kim-yonghyeon"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "lee-jongmin",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "료",
+        "covered_person": "ryo"
+      },
+      {
+        "member_id": "lee-yejin",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "리쿠",
+        "covered_person": "riku"
+      },
+      {
+        "member_id": "cho-yuna",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "사쿠야",
+        "covered_person": "sakuya"
+      },
+      {
+        "member_id": "yang-hwanhee",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "시온",
+        "covered_person": "sion"
+      },
+      {
+        "member_id": "baek-jina",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "유우시",
+        "covered_person": "yushi"
+      },
+      {
+        "member_id": "kim-yonghyeon",
+        "covered_group": "NCT::NCT WISH",
+        "covered_member": "재희",
+        "covered_person": "jaehee"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-20",
     "content_type": "video",
@@ -643,7 +866,6 @@
     "thumbnail_url": "https://i.ytimg.com/vi/b7-gVF4-TJk/maxresdefault.jpg",
     "privacy_status": "public",
     "covered_artists": [
-      "nct",
       "nct-wish"
     ]
   },
@@ -654,7 +876,14 @@
       "NCT::NCT WISH"
     ],
     "content_series": [],
-    "tagged_members": [],
+    "tagged_members": [
+      "lee-jongmin",
+      "lee-yejin",
+      "cho-yuna",
+      "yang-hwanhee",
+      "baek-jina",
+      "kim-yonghyeon"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
