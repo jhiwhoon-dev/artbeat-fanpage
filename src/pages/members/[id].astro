@@ -97,9 +97,17 @@ const allGroupEvents = allStatsVideos.flatMap((v) => {
   return artistTagPaths(v, artistLookup).map((g) => ({ group: g, videoId: v.youtube_id, date: v.published_date }));
 });
 
-// "이 그룹을 실제로 몇 명이 나눠 맡았는지"(평균 담당 비율 계산용) — role_mapping 기준으로 그룹+멤버+영상을 나열
+// "이 그룹을 실제로 몇 명이 나눠 맡았는지"(참여율 계산용) — role_mapping 기준으로 그룹+멤버+영상을 나열.
+// role_mapping에 없는 메인 출연 멤버(파트 미지정)도 그 영상의 그룹을 커버한 것으로 함께 셈
 const allGroupRoleEvents = allStatsVideos.flatMap((v) => {
-  return (v.role_mapping ?? []).map((rm) => ({ group: roleTagPath(v, rm, artistLookup), memberId: rm.member_id, videoId: v.youtube_id, date: v.published_date }));
+  const events = (v.role_mapping ?? []).map((rm) => ({ group: roleTagPath(v, rm, artistLookup), memberId: rm.member_id, videoId: v.youtube_id, date: v.published_date }));
+  const withRole = new Set(events.map((e) => e.memberId));
+  const groups = artistTagPaths(v, artistLookup);
+  for (const id of v.tagged_members ?? []) {
+    if (withRole.has(id)) continue;
+    for (const g of groups) events.push({ group: g, memberId: id, videoId: v.youtube_id, date: v.published_date });
+  }
+  return events;
 });
 
 // 출연 영상 필터 엔진(videos.astro와 동일)에 넘길 데이터
@@ -119,7 +127,12 @@ const taggedVideosData = taggedVideos.map((v) => ({
   support: v.support ?? [], // 지원
   choreography: v.choreography ?? [], // 안무가
   contentType: getType(v), // 'video' | 'short' | 'live' — 타입별 숨기기 필터용
-  myRoles: (v.role_mapping ?? []).filter((rm) => rm.member_id === member.id).map((rm) => ({ group: roleTagPath(v, rm, artistLookup), member: rm.covered_member })), // 본인이 이 영상에서 맡은 역할 전부(그룹별로)
+  // 본인이 이 영상에서 맡은 역할 전부(그룹별로). whole = 그룹 이름으로 적힌 단체 파트
+  myRoles: (v.role_mapping ?? []).filter((rm) => rm.member_id === member.id).map((rm) => ({
+    group: roleTagPath(v, rm, artistLookup),
+    member: rm.covered_member,
+    whole: !rm.covered_person && !!artistLookup.idOfName(rm.covered_member),
+  })),
   date: v.published_date,
   views: v.view_count ?? 0,
 }));
@@ -581,7 +594,7 @@ const pageBg = resolveBg(m.page_bg_filename, m.page_bg_fit, m.page_bg_position);
     support: string[];
     choreography: string[];
     contentType: 'video' | 'short' | 'live';
-    myRoles: { group: string; member: string }[];
+    myRoles: { group: string; member: string; whole: boolean }[];
     date: string;
     views: number;
   }
@@ -1493,14 +1506,22 @@ const pageBg = resolveBg(m.page_bg_filename, m.page_bg_fit, m.page_bg_position);
       // 한 영상이 여러 그룹을 동시에 커버하고, 내가 각 그룹마다 다른 역할을 맡은 경우가 있어서
       // "지금 선택된 그룹과 일치하는 역할"만 골라 써야 함 (그냥 첫 번째 역할을 쓰면 다른 그룹 역할이 섞여버림).
       // role_mapping에 없어도 이 영상에서 백업 댄서(special_dancers)로 참여했으면 "백업"이라는 항목으로 따로 집계함.
+      // 파트를 특정할 수 없는 출연(role_mapping 없음)은 "파트 미지정", 그룹 이름으로 적힌 파트는 "단체 파트"로 셈.
+      // 한 영상에서 같은 그룹의 파트를 여러 개 맡았으면 각각 셈.
       const BACKUP_LABEL = '백업';
+      const UNSPECIFIED_LABEL = '파트 미지정';
+      const WHOLE_LABEL = '단체 파트';
+      const MUTED_LABELS = new Set([BACKUP_LABEL, UNSPECIFIED_LABEL, WHOLE_LABEL]);
       const roleCounts: Record<string, Set<string>> = {};
       for (const v of matched) {
-        const myMatch = v.myRoles.find((r) => matchesSelection(r.group, activeGroupPath));
-        const label = myMatch ? myMatch.member : v.isSelfSpecial ? BACKUP_LABEL : null;
-        if (!label) continue;
-        if (!roleCounts[label]) roleCounts[label] = new Set();
-        roleCounts[label].add(v.id);
+        const myMatches = v.myRoles.filter((r) => matchesSelection(r.group, activeGroupPath));
+        const labels = myMatches.length
+          ? [...new Set(myMatches.map((r) => (r.whole ? WHOLE_LABEL : r.member)))]
+          : [v.isSelfSpecial ? BACKUP_LABEL : UNSPECIFIED_LABEL];
+        for (const label of labels) {
+          if (!roleCounts[label]) roleCounts[label] = new Set();
+          roleCounts[label].add(v.id);
+        }
       }
       const roleTotal = Object.values(roleCounts).reduce((sum, set) => sum + set.size, 0);
 
@@ -1517,7 +1538,7 @@ const pageBg = resolveBg(m.page_bg_filename, m.page_bg_fit, m.page_bg_position);
           .map(([person, set]) => {
             const pct = ((set.size / roleTotal) * 100).toFixed(0);
             const widthPct = (set.size / roleMax) * 100;
-            const isBackup = person === BACKUP_LABEL;
+            const isBackup = MUTED_LABELS.has(person);
             const fillColor = isBackup ? 'var(--muted)' : '#22d3ee';
             return `
               <div class="role-bar-row">
