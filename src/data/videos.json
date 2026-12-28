@@ -509,8 +509,8 @@
     "title": "엔시티 위시 NCT WISH - I SPY | Dance Practice",
     "covered_group": [
       "NCT",
-      "NCT WISH",
-      "NCT WISH"
+      "NCT::NCT WISH",
+      "NCT::NCT WISH"
     ],
     "content_series": [
       "AB PRACTICE"
@@ -610,8 +610,8 @@
     "title": "[여기서요?] 엔시티 위시 NCT WISH - I SPY | 커버댄스 Dance Cover @홍대",
     "covered_group": [
       "NCT",
-      "NCT WISH",
-      "NCT WISH"
+      "NCT::NCT WISH",
+      "NCT::NCT WISH"
     ],
     "content_series": [
       "여기서요?"
@@ -650,7 +650,9 @@
   {
     "youtube_id": "_Nnf7-GWULo",
     "title": "다음 중 스파이는 누구일까요?🕵🏻‍♀️ #iSPY #릴레이댄스 #relaydance",
-    "covered_group": [],
+    "covered_group": [
+      "NCT::NCT WISH"
+    ],
     "content_series": [],
     "tagged_members": [],
     "ads": [],
@@ -675,16 +677,15 @@
       "ATEEZ"
     ],
     "content_series": [
-      "AB야 학교가자"
+      "AB야 학교가자::2026y"
     ],
     "tagged_members": [
       "won-jin",
-      "kang-taehyun",
-      "do-hyeonsung",
       "lee-garam",
-      "lee-jongmin",
+      "do-hyeonsung",
+      "kang-taehyun",
       "kang-seongwoon",
-      "min"
+      "lee-jongmin"
     ],
     "ads": [],
     "sponsors": [],
@@ -708,40 +709,57 @@
     "youtube_id": "cIvzT-mmI0o",
     "title": "[AB야 학교가자] aespa - WDA | 커버댄스 Dance Cover | 인천중앙여고",
     "covered_group": [
-      "윈터",
-      "KARINA",
-      "aespa",
-      "GISELLE"
+      "aespa"
     ],
     "content_series": [
-      "AB야 학교가자"
+      "AB야 학교가자::2026y"
     ],
     "tagged_members": [
-      "yun-haeun",
-      "ji-ayeong",
       "jeong-yoojin",
-      "yeo-gawoo"
+      "yun-haeun",
+      "yeo-gawoo",
+      "ji-ayeong"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "jeong-yoojin",
+        "covered_group": "aespa",
+        "covered_member": "카리나",
+        "covered_person": "karina"
+      },
+      {
+        "member_id": "yun-haeun",
+        "covered_group": "aespa",
+        "covered_member": "윈터",
+        "covered_person": "winter"
+      },
+      {
+        "member_id": "yeo-gawoo",
+        "covered_group": "aespa",
+        "covered_member": "닝닝",
+        "covered_person": "ningning"
+      },
+      {
+        "member_id": "ji-ayeong",
+        "covered_group": "aespa",
+        "covered_member": "지젤",
+        "covered_person": "giselle"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-18",
-    "content_type": "short",
+    "content_type": "video",
     "view_count": 67716,
     "like_count": 2027,
     "duration_seconds": 165,
     "has_captions": false,
     "thumbnail_url": "https://i.ytimg.com/vi/cIvzT-mmI0o/maxresdefault.jpg",
     "privacy_status": "public",
-    "covered_artists": [
-      "winter",
-      "karina",
-      "aespa",
-      "giselle"
-    ]
+    "covered_artists": []
   },
   {
     "youtube_id": "8Gv0gx3M5dQ",
@@ -774,7 +792,9 @@
   {
     "youtube_id": "ILJ3g7U4OgM",
     "title": "알디원 댄서가 말아주는 'Raw Flame' #경주 #KJ",
-    "covered_group": [],
+    "covered_group": [
+      "ALPHA DRIVE ONE"
+    ],
     "content_series": [],
     "tagged_members": [
       "kim-kyungju"
@@ -798,8 +818,16 @@
     "youtube_id": "e9fOFNdI3vI",
     "title": "저 이번에 팬콘 가요!",
     "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "content_series": [
+      "FAN CONCERT"
+    ],
+    "tagged_members": [
+      "oh-yubin",
+      "yun-haeun",
+      "lee-jeonghee",
+      "lee-gaeun",
+      "ahn-yoojin"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -823,8 +851,7 @@
     "tagged_members": [
       "yang-hwanhee",
       "lee-jongmin",
-      "kim-yonghyeon",
-      "min"
+      "kim-yonghyeon"
     ],
     "ads": [],
     "sponsors": [],
@@ -848,14 +875,58 @@
       "ENHYPEN"
     ],
     "content_series": [
-      "AB야 학교가자"
+      "AB야 학교가자::2026y"
     ],
-    "tagged_members": [],
+    "tagged_members": [
+      "won-jin",
+      "kang-seongwoon",
+      "lee-garam",
+      "do-hyeonsung",
+      "lee-jongmin",
+      "kang-taehyun"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
+    "role_mapping": [
+      {
+        "member_id": "won-jin",
+        "covered_group": "ENHYPEN",
+        "covered_member": "니키",
+        "covered_person": "ni-ki"
+      },
+      {
+        "member_id": "kang-seongwoon",
+        "covered_group": "ENHYPEN",
+        "covered_member": "선우",
+        "covered_person": "sunoo"
+      },
+      {
+        "member_id": "lee-garam",
+        "covered_group": "ENHYPEN",
+        "covered_member": "성훈",
+        "covered_person": "sunghoon"
+      },
+      {
+        "member_id": "do-hyeonsung",
+        "covered_group": "ENHYPEN",
+        "covered_member": "정원",
+        "covered_person": "ni-ki"
+      },
+      {
+        "member_id": "lee-jongmin",
+        "covered_group": "ENHYPEN",
+        "covered_member": "제이",
+        "covered_person": "jay-enhypen"
+      },
+      {
+        "member_id": "kang-taehyun",
+        "covered_group": "ENHYPEN",
+        "covered_member": "제이크",
+        "covered_person": "jake"
+      }
+    ],
     "special_dancers": [],
     "published_date": "2026-12-14",
     "content_type": "short",
@@ -872,9 +943,28 @@
   {
     "youtube_id": "a5ctufYERLU",
     "title": "여고생들의 함성은 거짓말을 하지 않는다ㅋㅋ",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "ATEEZ",
+      "aespa",
+      "DAYOUNG",
+      "박재범"
+    ],
+    "content_series": [
+      "AB야 학교가자::2026y"
+    ],
+    "tagged_members": [
+      "jeong-yoojin",
+      "yun-haeun",
+      "yeo-gawoo",
+      "ji-ayeong",
+      "won-jin",
+      "lee-garam",
+      "do-hyeonsung",
+      "kang-taehyun",
+      "kang-seongwoon",
+      "lee-jongmin",
+      "lee-jongmin"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -893,28 +983,89 @@
   {
     "youtube_id": "2RPWLr7cRow",
     "title": "[AB야 학교가자] FLIRTY & Guilty | 커버댄스 Dance Cover | 인천중앙여고",
-    "covered_group": [],
+    "covered_group": [
+      "DAYOUNG",
+      "박재범",
+      "태민"
+    ],
     "content_series": [
       "AB야 학교가자::2026y"
     ],
     "tagged_members": [
-      "kang-taehyun",
-      "do-hyeonsung",
-      "lee-garam",
       "yun-haeun",
       "ji-ayeong",
       "jeong-yoojin",
-      "lee-jongmin",
       "yeo-gawoo",
+      "do-hyeonsung",
+      "lee-jongmin",
+      "lee-garam",
       "kang-seongwoon",
-      "min"
+      "kang-taehyun"
     ],
     "ads": [],
     "sponsors": [],
     "support": [],
     "choreography": [],
-    "role_mapping": [],
-    "special_dancers": [],
+    "role_mapping": [
+      {
+        "member_id": "yun-haeun",
+        "covered_group": "DAYOUNG",
+        "covered_member": "DAYOUNG",
+        "covered_person": "dayoung"
+      },
+      {
+        "member_id": "do-hyeonsung",
+        "covered_group": "박재범",
+        "covered_member": "박재범",
+        "covered_person": "jay-park"
+      },
+      {
+        "member_id": "ji-ayeong",
+        "covered_group": "DAYOUNG",
+        "covered_member": "DAYOUNG",
+        "covered_person": "dayoung"
+      },
+      {
+        "member_id": "lee-jongmin",
+        "covered_group": "박재범",
+        "covered_member": "박재범",
+        "covered_person": "jay-park"
+      },
+      {
+        "member_id": "jeong-yoojin",
+        "covered_group": "DAYOUNG",
+        "covered_member": "DAYOUNG",
+        "covered_person": "dayoung"
+      },
+      {
+        "member_id": "lee-garam",
+        "covered_group": "박재범",
+        "covered_member": "박재범",
+        "covered_person": "jay-park"
+      },
+      {
+        "member_id": "yeo-gawoo",
+        "covered_group": "DAYOUNG",
+        "covered_member": "DAYOUNG",
+        "covered_person": "dayoung"
+      },
+      {
+        "member_id": "kang-seongwoon",
+        "covered_group": "박재범",
+        "covered_member": "박재범",
+        "covered_person": "jay-park"
+      },
+      {
+        "member_id": "kang-taehyun",
+        "covered_group": "태민",
+        "covered_member": "태민",
+        "covered_person": "taemin"
+      }
+    ],
+    "special_dancers": [
+      "jeong-yoojin",
+      "yun-haeun"
+    ],
     "published_date": "2026-12-14",
     "content_type": "video",
     "view_count": 121321,
