@@ -2,9 +2,18 @@
   {
     "youtube_id": "kFHW06BOh0s",
     "title": "그런 남자 여기 있잖아~ #연애의조건 #릴레이댄스 #relaydance",
-    "covered_group": [],
-    "content_series": [],
-    "tagged_members": [],
+    "covered_group": [
+      "투어스"
+    ],
+    "content_series": [
+      "릴레이 댄스::2026y"
+    ],
+    "tagged_members": [
+      "lee-yoobin",
+      "jeong-hyeonchang",
+      "hwang-jiho",
+      "kang-taehyun"
+    ],
     "ads": [],
     "sponsors": [],
     "support": [],
@@ -23,7 +32,9 @@
   {
     "youtube_id": "MMQk4y9DDls",
     "title": "캐치냐 뽀삐냐🐾  '예나 - Catch Catch' #가우 #Gawoo",
-    "covered_group": [],
+    "covered_group": [
+      "YENA"
+    ],
     "content_series": [],
     "tagged_members": [
       "yeo-gawoo"
